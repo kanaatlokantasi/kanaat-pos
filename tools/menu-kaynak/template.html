@@ -239,6 +239,9 @@ html[lang=ar] .ctitle,html[lang=zh] .ctitle,html[lang=ja] .ctitle,html[lang=ko] 
 .cfine{margin:8px 0 0;text-align:center;color:var(--muted);font-size:12px}
 .fwarn{margin:8px 0 0;background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600}
 .pwrap{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.curpick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px}
+.curpick button{font:inherit;font-size:13.5px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.curpick button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .pfx{color:var(--muted);font-size:12.5px;font-weight:400;white-space:nowrap}
 .fx{display:flex;justify-content:flex-end;gap:4px;color:var(--muted);font-size:13.5px;padding:2px 0 0}
 .fxnote{text-align:end;color:var(--muted);font-size:11.5px;margin:2px 0 0}
@@ -660,7 +663,7 @@ function render(){
   }
   $("cats").innerHTML=nav;
   $("menu").innerHTML=`<p class="avail">ℹ️ ${esc(availTxt())}</p>`+html;
-  $("langsheet").innerHTML=`<h3>${esc(L(UI.lang))}</h3>`+LANGS.map(([c,n,e])=>`<button type="button" data-lang="${c}" aria-current="${c===lang}"><span><span class="flag" aria-hidden="true">${FLAG[c]}</span>${n}</span>${c===lang?"✓":`<span class="en">${e}</span>`}</button>`).join("");
+  $("langsheet").innerHTML=`<h3>${esc(L(UI.lang))}</h3>`+LANGS.map(([c,n,e])=>`<button type="button" data-lang="${c}" aria-current="${c===lang}"><span><span class="flag" aria-hidden="true">${FLAG[c]}</span>${n}</span>${c===lang?"✓":`<span class="en">${e}</span>`}</button>`).join("")+(lang!=="tr"?`<div class="curpick">${[["auto","Auto"],["GBP","£ GBP"],["USD","$ USD"],["EUR","€ EUR"],["none","×"]].map(([v,t])=>`<button type="button" data-cur="${v}" aria-pressed="${CUR_PICK===v}"${v==="none"?` aria-label="Hide"`:""}>${t}</button>`).join("")}</div>`:"");
   filter();
   spy();
   if(typeof cartPaint==="function")cartPaint();
@@ -717,6 +720,9 @@ $("algov").addEventListener("click",e=>{
   if(f){fsel="x"+f.dataset.algf;document.querySelectorAll(".fbtn[data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===fsel));$("algov").classList.remove("open");filter();const m=$("menu");scrollTo({top:Math.max(0,m.getBoundingClientRect().top+scrollY-170)});return}
   if(e.target.closest("[data-algx]")||e.target===e.currentTarget)$("algov").classList.remove("open")});
 $("langov").addEventListener("click",e=>{
+  const cb=e.target.closest("button[data-cur]");
+  if(cb){CUR_PICK=cb.dataset.cur;try{localStorage.setItem("kanaat-cur",CUR_PICK)}catch(_){}
+    $("langov").classList.remove("open");cartPaint();return}
   const b=e.target.closest("button[data-lang]");
   if(b){lang=b.dataset.lang;ST.add("pick_"+lang);try{localStorage.setItem("kanaat-menu-lang",lang)}catch(_){ }
     const u=new URL(location.href);u.searchParams.delete("lang");history.replaceState(null,"",u);render();chefClose();availBlink();clearTimeout(window._chefT);window._chefT=setTimeout(()=>{if(chefItem()&&!document.querySelector(".chat.open,.calc.open,.cart.open"))chefOpen()},14000)}
@@ -1027,7 +1033,10 @@ fetch("../fx.json?t="+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.EUR>0&&j.US
 const LOC=g=>g==="zh"?"zh-CN":g;
 function fxText(tl,g){return pfx(tl,g)}
 const FX_CUR={en:"GBP",ar:"SAR",ru:"RUB",zh:"CNY",ja:"JPY",ko:"KRW",ro:"RON",sv:"SEK",da:"DKK",kk:"KZT"};
-function pfx(p,g){if(!FX||g==="tr"||!(p>0))return "";const c=FX_CUR[g]||"EUR",r=FX[c];if(!(r>0))return "";return "≈ "+new Intl.NumberFormat(LOC(g),{style:"currency",currency:c,minimumFractionDigits:0,maximumFractionDigits:2}).format(p/r)}
+const REG_CUR={US:"USD",GB:"GBP",SA:"SAR",RU:"RUB",CN:"CNY",JP:"JPY",KR:"KRW",RO:"RON",SE:"SEK",DK:"DKK",KZ:"KZT"};
+let CUR_PICK="auto";try{CUR_PICK=localStorage.getItem("kanaat-cur")||"auto"}catch(_){}
+function curFor(g){if(CUR_PICK==="none")return null;if(CUR_PICK!=="auto")return CUR_PICK;const reg=((navigator.language||"").split("-")[1]||"").toUpperCase();if(REG_CUR[reg])return REG_CUR[reg];return FX_CUR[g]||"EUR"}
+function pfx(p,g){if(!FX||g==="tr"||!(p>0))return "";const c=curFor(g);if(!c)return "";const r=FX[c];if(!(r>0))return "";return "≈ "+new Intl.NumberFormat(LOC(g),{style:"currency",currency:c,minimumFractionDigits:0,maximumFractionDigits:2}).format(p/r)}
 const fxNote=g=>FX?SPLIT_UI.fx[LI[g]].replace("{d}",FX.date||""):"";
 try{const s=JSON.parse(localStorage.getItem("kanaat-cart")||"{}");for(const k in s){if(k==="_tip"){const t=s[k];if(t&&(t.k==="p"||t.k==="m")&&t.v>0)TIP=t;continue}if(k==="_split"){SPLIT=Math.max(1,Math.min(30,s[k]|0));continue}const [c,v]=splitKey(k);if(BYCODE[c]&&vOk(BYCODE[c],v)&&s[k]>0)CART[k]=Math.min(99,s[k]|0)}}catch(_){}
 function cartSave(){try{const o={...CART};if(TIP)o._tip=TIP;if(SPLIT>1)o._split=SPLIT;localStorage.setItem("kanaat-cart",JSON.stringify(o))}catch(_){}}
