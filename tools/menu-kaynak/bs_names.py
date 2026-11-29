@@ -7,7 +7,7 @@ BS = {
 "Domatesli Pirinç Çorbası":"Juha od paradajza i pirinča",
 "Domates Çorbası":"Juha od paradajza",
 "Tavuk Suyu Şehriye Çorbası":"Pileća juha s rezancima",
-"Kadınbudu Köfte":"Pržene mesne okruglice od mljevenog mesa i pirinča, obložene griz brašnom i jajem",
+"Kadınbudu Köfte":"Pržene okruglice od mljevenog mesa i pirinča, obložene krupicom i jajetom",
 "İzmir Köfte":"Okruglice po izmirskom stilu s krompirom",
 "Ankara Köfte":"Okruglice po ankarskom stilu s krompirom",
 "Ekşili Köfte":"Okruglice u juhi s limunovim sosom",
