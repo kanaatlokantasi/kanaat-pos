@@ -5,7 +5,7 @@ root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
 out = {'source': 'TCMB', 'kind': 'ForexBuying', 'date': root.get('Tarih'), 'bulletin': root.get('Bulten_No')}
 for c in root.findall('Currency'):
     k = c.get('Kod')
-    if k in ('EUR', 'USD', 'GBP'):
+    if k in ('EUR', 'USD', 'GBP', 'SAR', 'RUB', 'CNY', 'JPY', 'KRW', 'RON', 'SEK', 'DKK', 'KZT'):
         unit = float(c.findtext('Unit') or 1)
         out[k] = round(float(c.findtext('ForexBuying')) / unit, 4)
 if not all(out.get(k) for k in ('EUR', 'USD', 'GBP')):
