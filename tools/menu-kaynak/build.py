@@ -99,8 +99,8 @@ def main():
         if img and make_thumb(it["loc"]): it["th"] = 1
         it.update({"kcal": int(kcal) if kcal else None, "meat": list(meat),
                    "alg": alg.split(",") if alg else [], "diet": diet_l,
-                   "notes": notes.split(",") if notes else [], "trn": trn, "t": f[10:51]})
-        assert len(it["t"]) == 41, (tr, len(it["t"]))
+                   "notes": notes.split(",") if notes else [], "trn": trn, "t": f[10:52]})
+        assert len(it["t"]) == 42, (tr, len(it["t"]))
         for k, v in az.get(tr, {}).items(): it[k] = v
         cats[cat].append(it)
     menu = [{"id": c, "items": cats[c]} for c in CATS if cats[c]]
