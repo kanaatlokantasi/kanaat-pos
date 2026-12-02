@@ -375,7 +375,7 @@ body.searching #menu{min-height:100vh}
     <p><a href="https://maps.google.com/?q=Kanaat+Lokantas%C4%B1+Selmanipak+Cad.+No:9+%C3%9Csk%C3%BCdar+%C4%B0stanbul" target="_blank" rel="noopener">Selmanipak Cad. No:9, Üsküdar, İstanbul</a></p>
     <p><a href="tel:+902163415444" dir="ltr">+90 216 341 54 44</a></p>
     <p><a class="igfoot" href="https://www.instagram.com/kanaatlokantasi1933/" target="_blank" rel="noopener" dir="ltr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kanaatlokantasi1933</a></p>
-    <p class="ver" dir="ltr">Sürüm 139 · 02.12.2026</p>
+    <p class="ver" dir="ltr">Sürüm 140 · 02.12.2026</p>
   </div>
 </footer>
 
@@ -736,7 +736,7 @@ $("menu").addEventListener("click",e=>{
   $("pimg").src=b.querySelector("img").currentSrc||b.querySelector("img").src;
   $("pname").textContent=lang==="tr"?it.tr:it.t[LI[lang]-1];
   $("pdesc").textContent=lang==="tr"?(it.trn||""):it.tr;
-  const pp=$("ppair"),pr=PAIRS[it.tr];if(pr&&pr.length){const ts=pr.map(findByName).filter(Boolean);ST.add("pairShow_"+it.c);pp.innerHTML=`<p>${esc(L(PAIR_UI))}</p><div class="dchips">${ts.map(t=>`<button type="button" data-pair="${t.id}" data-from="${it.c}">${thumb(t)}<span>${esc(lang==="tr"?t.tr:t.t[LI[lang]-1])}</span></button>`).join("")}</div>`;pp.classList.remove("hide")}else{pp.classList.add("hide");pp.innerHTML=""}
+  const pp=$("ppair"),pr=pairsFor(it.tr);if(pr&&pr.length){const ts=pr.map(findByName).filter(Boolean);ST.add("pairShow_"+it.c);pp.innerHTML=`<p>${esc(L(PAIR_UI))}</p><div class="dchips">${ts.map(t=>`<button type="button" data-pair="${t.id}" data-from="${it.c}">${thumb(t)}<span>${esc(lang==="tr"?t.tr:t.t[LI[lang]-1])}</span></button>`).join("")}</div>`;pp.classList.remove("hide")}else{pp.classList.add("hide");pp.innerHTML=""}
   const ps=$("psay");ps.classList.add("hide");if(CAN_SAY&&lang!=="tr"){ps.dataset.say=it.tr;ps.setAttribute("aria-label","🔊 "+it.tr);ps.classList.remove("hide")}
   $("photov").classList.add("open");ST.add("photo_"+it.c);
 });
@@ -755,6 +755,9 @@ const CHEF_REC=["Bu {d} şefin tavsiyesi", "This {d}, the chef recommends", "ت�
 const CHEF_WD={"ru": ["воскресенье", "понедельник", "вторник", "среду", "четверг", "пятницу", "субботу"], "lv": ["svētdienā", "pirmdienā", "otrdienā", "trešdienā", "ceturtdienā", "piektdienā", "sestdienā"], "fi": ["sunnuntaina", "maanantaina", "tiistaina", "keskiviikkona", "torstaina", "perjantaina", "lauantaina"]};
 const VOICE_LANG={tr:"tr-TR",en:"en-GB",ar:"ar-SA",ru:"ru-RU",es:"es-ES",fr:"fr-FR",zh:"zh-CN",de:"de-DE",ja:"ja-JP",ko:"ko-KR",lv:"lv-LV",fi:"fi-FI",pt:"pt-PT",it:"it-IT",el:"el-GR",ca:"ca-ES",fa:"fa-IR",nl:"nl-NL",ro:"ro-RO",pl:"pl-PL",he:"he-IL",bg:"bg-BG",sq:"sq-AL",hi:"hi-IN",prs:"fa-IR","zh-TW":"zh-TW",th:"th-TH",vi:"vi-VN",id:"id-ID",fil:"fil-PH",uk:"uk-UA",hu:"hu-HU",cs:"cs-CZ",sk:"sk-SK",hr:"hr-HR",lt:"lt-LT",sv:"sv-SE",da:"da-DK",uz:"uz-UZ",tk:"tk-TM",mn:"mn-MN",kk:"kk-KZ"};
 const TR_WD=["pazar","pazartesi","salı","çarşamba","perşembe","cuma","cumartesi"];
+// Salata önerisi mevsime göre: Kasım–Nisan Mevsim Salata, Mayıs–Ekim Çoban Salata (İstanbul saatiyle)
+function pairsFor(n){const p=PAIRS[n];if(!p)return p;const m=+ST.day().d.slice(5,7),kis=m>=11||m<=4,want=kis?"Mevsim Salata":"Çoban Salata",other=kis?"Çoban Salata":"Mevsim Salata";
+  return [...new Set(p.map(x=>x===other?want:x))]}
 function availTxt(){const t=L(AVAIL_UI.menu);if(lang!=="tr")return t;const wd=new Date(ST.day().d+"T12:00:00Z").getUTCDay();return t.replace("o gün","bu "+TR_WD[wd])}
 function chefLine(){const t=new Date(ST.day().d+"T12:00:00Z");let wd=CHEF_WD[lang]?CHEF_WD[lang][t.getUTCDay()]:t.toLocaleDateString(lang==="zh"?"zh-CN":lang,{weekday:"long",timeZone:"UTC"});return CL(CHEF_REC).replace("{d}",wd)}
 function sayChef(it,btn){try{const vs=speechSynthesis.getVoices(),q=[];
