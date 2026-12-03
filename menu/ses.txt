@@ -94,7 +94,6 @@
 71d10cea1b	Kuzu Tandır
 73d521c957	Etli Yaprak Sarma
 78a5d2a63d	Bir kiloluk çömlekte koyun yoğurdu.
-794fade408	Reçel ve Kaymak
 795c7977bb	Tavukgöğsü
 7c260bf825	Bir kiloluk irmik helvası.
 7ef890f87a	Bir kiloluk büyük aşure.
