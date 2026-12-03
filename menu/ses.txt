@@ -53,6 +53,7 @@
 466b907ed8	Tulumba
 470943f054	Zeytinyağlı Yaprak Sarma
 48281d4a73	Kuzu Kaburga Dolması
+493b39eddc	Amerikan Salatası
 4977482169	Kazandibi
 4a6c424407	Zeytinyağlı Pırasa
 4b27c8b99d	Armut Komposto
