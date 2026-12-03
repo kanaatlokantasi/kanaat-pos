@@ -454,6 +454,7 @@ const CNOTE={
  olive:["Soğuk servis edilir","Served cold","تُقدَّم باردة","Подаются холодными","Se sirven fríos","Servis froids"]
 };
 const NOTE={
+ fistik:["Fıstıklı dondurma kuruyemiş (Antep fıstığı) içerir", "Pistachio ice cream contains nuts (pistachio)", "آيس كريم الفستق يحتوي على المكسرات (الفستق الحلبي)", "Фисташковое мороженое содержит орехи (фисташки)", "El helado de pistacho contiene frutos secos (pistacho)", "La glace à la pistache contient des fruits à coque (pistache)", "开心果冰淇淋含坚果（开心果）", "Pistazieneis enthält Schalenfrüchte (Pistazien)", "ピスタチオアイスにはナッツ（ピスタチオ）が含まれます", "피스타치오 아이스크림에는 견과류(피스타치오)가 들어 있습니다", "Pistāciju saldējums satur riekstus (pistācijas)", "Pistaasijäätelö sisältää pähkinöitä (pistaasi)", "O gelado de pistácio contém frutos de casca rija (pistácio)", "Il gelato al pistacchio contiene frutta a guscio (pistacchio)", "Το παγωτό φιστίκι περιέχει ξηρούς καρπούς (φιστίκι Αιγίνης)", "El gelat de festuc conté fruits secs (festuc)", "بستنی پسته حاوی مغزها (پسته) است", "Pistache-ijs bevat noten (pistache)", "Înghețata de fistic conține fructe cu coajă (fistic)", "Lody pistacjowe zawierają orzechy (pistacje)", "גלידת פיסטוק מכילה אגוזים (פיסטוק)", "Сладоледът с шам-фъстък съдържа ядки (шам-фъстък)", "Akullorja me fistik përmban arra (fistik)", "पिस्ता आइसक्रीम में मेवे (पिस्ता) होते हैं", "بستنی پسته دارای مغز (پسته) است", "開心果冰淇淋含堅果（開心果）", "ไอศกรีมพิสตาชิโอมีถั่ว (พิสตาชิโอ)", "Kem hạt dẻ cười có chứa các loại hạt (hạt dẻ cười)", "Es krim pistachio mengandung kacang (pistachio)", "Ang pistachio ice cream ay may mani (pistachio)", "Фісташкове морозиво містить горіхи (фісташки)", "A pisztáciafagylalt diófélét (pisztácia) tartalmaz", "Pistáciová zmrzlina obsahuje ořechy (pistácie)", "Pistáciová zmrzlina obsahuje orechy (pistácie)", "Sladoled od pistacija sadrži orašaste plodove (pistacije)", "Pistacijų leduose yra riešutų (pistacijų)", "Pistageglass innehåller nötter (pistage)", "Pistacieis indeholder nødder (pistacie)", "Pista muzqaymog‘ida yong‘oq (pista) bor", "Pisse doňdurmasynda hoz (pisse) bar", "Пистачио зайрмаг самар (пистачио) агуулдаг", "Пісте балмұздағында жаңғақ (пісте) бар", "Sladoled od pistacija sadrži orašaste plodove (pistacije)"],
  tahin:["Tahinli dondurma susam içerir", "Tahini ice cream contains sesame", "آيس كريم الطحينة يحتوي على السمسم", "Мороженое с тахини содержит кунжут", "El helado de tahini contiene sésamo", "La glace au tahini contient du sésame", "芝麻酱冰淇淋含芝麻", "Tahini-Eis enthält Sesam", "タヒニアイスにはごまが含まれます", "타히니 아이스크림에는 참깨가 들어 있습니다", "Tahini saldējums satur sezamu", "Tahinijäätelö sisältää seesamia", "O gelado de tahini contém sésamo", "Il gelato al tahini contiene sesamo", "Το παγωτό ταχίνι περιέχει σουσάμι", "El gelat de tahina conté sèsam", "بستنی ارده حاوی کنجد است", "Tahini-ijs bevat sesam", "Înghețata cu tahini conține susan"],
  gv:["Sirke ve sarımsakla servis edilir","Served with garlic and vinegar sauce","يقدَّم مع صلصة الثوم والخل","Подаётся с чесночно-уксусным соусом","Se sirve con salsa de ajo y vinagre","Servi avec une sauce à l'ail et au vinaigre"],
  grill:["Izgarada hazırlanır, 15–20 dk","Grilled to order, 15–20 min","يُشوى عند الطلب، 15–20 دقيقة","Готовится на гриле под заказ, 15–20 мин","A la parrilla al momento, 15–20 min","Grillé à la commande, 15–20 min"],
@@ -587,6 +588,7 @@ function tags(it){
   for(const m of it.meat)h+=`<span class="t">${MEAT[m][0]} ${esc(Lt(MEAT[m]))}</span>`;
   for(const a of it.alg)h+=`<span class="t a">${ALG[a][0]} ${esc(Lt(ALG[a]))}</span>`;
   if(it.notes.includes("tahin"))h+=`<span class="t a">${ALG.S[0]} ${esc(L(NOTE.tahin))}</span>`;
+  if(it.notes.includes("fistik"))h+=`<span class="t a">${ALG.N[0]} ${esc(L(NOTE.fistik))}</span>`;
   for(const d of it.diet){ h+=`<span class="t d">${DIET[d][0]} ${esc(Lt(DIET[d]))}</span>`}
   if(it.kcal)h+=`<span class="kcal">${it.kcal} kcal</span>`;
   return h?`<div class="tags">${h}</div>`:"";
@@ -623,7 +625,7 @@ function headHTML(it){
 function itemDesc(it){
   const parts=[];
   if(lang==="tr"){ if(it.trn)parts.push(it.trn) }
-  for(const n of it.notes)if(n!=="tahin")parts.push(L(NOTE[n]));
+  for(const n of it.notes)if(n!=="tahin"&&n!=="fistik")parts.push(L(NOTE[n]));
   if(it.tek!=null&&typeof CART_UI!=="undefined")parts.push(L(CART_UI.p3));
   return parts;
 }
@@ -680,7 +682,7 @@ function filter(){
     for(const el of sec.querySelectorAll(".item")){
       const it=BYID[el.dataset.id];
       let ok=true;
-      if(fsel&&fsel[0]==="x")ok=!it.alg.includes(fsel[1]);
+      if(fsel&&fsel[0]==="x")ok=!it.alg.includes(fsel[1])&&!(fsel==="xN"&&it.notes.includes("fistik"));
       else if(fsel==="V")ok=it.diet.includes("V");
       else if(fsel==="v")ok=it.diet.includes("v")||it.diet.includes("V");
       else if(fsel)ok=it.meat.includes(fsel);
@@ -1018,8 +1020,8 @@ function algSheet(){
   const nm=it=>lang==="tr"?it.tr:it.t[LI[lang]-1];
   let h=`<div class="algh"><h3>${esc(L(ALGI.title))}</h3><button class="cx" type="button" data-algx aria-label="×">×</button></div><p class="algi">${esc(L(ALGI.intro))}</p><h4>${esc(L(ALGI.inm))}</h4>`;
   for(const a of ["G","M","E","N","C","F","S"]){
-    const ds=a==="S"?items.filter(it=>it.notes.includes("tahin")):items.filter(it=>it.alg.includes(a));
-    const list=ds.map(it=>`<li>${esc(nm(it))}</li>`).join("")+(a==="S"?`<li class="algnote">${esc(L(NOTE.tahin))}</li>`:"");
+    const ds=a==="S"?items.filter(it=>it.notes.includes("tahin")):items.filter(it=>it.alg.includes(a)||(a==="N"&&it.notes.includes("fistik")));
+    const list=ds.map(it=>`<li>${esc(nm(it))}</li>`).join("")+(a==="S"?`<li class="algnote">${esc(L(NOTE.tahin))}</li>`:a==="N"?`<li class="algnote">${esc(L(NOTE.fistik))}</li>`:"");
     h+=`<details class="algc"><summary><span class="ai">${ALG[a][0]}</span><b>${esc(Lt(ALG[a]))}</b><small>${esc(L(ALGI.cnt).replace("{n}",ds.length))}</small></summary><ul>${list}</ul>${a!=="S"?`<button class="addb" type="button" data-algf="${a}">${esc(L(ALGI.show))}</button>`:""}</details>`;
   }
   h+=`<h4>${esc(L(ALGI.out))}</h4><div class="algn">`+ALGI.absent.map(([ic,n])=>`<span><span class="ai">${ic}</span>${esc(L(n))}</span>`).join("")+`</div><p class="algi">⚠️ ${esc(L(UI.allergy))}</p>`;
