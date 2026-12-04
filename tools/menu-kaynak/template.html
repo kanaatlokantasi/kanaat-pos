@@ -350,6 +350,7 @@ body.searching #menu{min-height:100vh}
     <div class="filters">
       <button class="fbtn algb" id="algbtn" type="button"></button>
       <button class="fbtn" data-f="xG" type="button" aria-pressed="false"></button>
+      <button class="fbtn" data-f="pop" type="button" aria-pressed="false"></button>
       <button class="fbtn" data-f="l" type="button" aria-pressed="false"></button>
       <button class="fbtn" data-f="b" type="button" aria-pressed="false"></button>
       <button class="fbtn" data-f="c" type="button" aria-pressed="false"></button>
@@ -648,7 +649,7 @@ function render(){
   $("t-prices").textContent=L(UI.prices);
   $("t-hours").textContent=L(UI.hours);
   const XF={xG:["🌾",DIET.GF],xN:["🌰",DIET.NF],xM:["🥛",DIET.DF]};
-  document.querySelectorAll(".fbtn[data-f]").forEach(b=>{const k=b.dataset.f;if(XF[k]){b.textContent=XF[k][0]+" "+Lt(XF[k][1]);return}const src=MEAT[k]||DIET[k];b.textContent=src[0]+" "+Lt(src)});
+  document.querySelectorAll(".fbtn[data-f]").forEach(b=>{const k=b.dataset.f;if(k==="pop"){b.textContent="⭐ "+L(POP);return}if(XF[k]){b.textContent=XF[k][0]+" "+Lt(XF[k][1]);return}const src=MEAT[k]||DIET[k];b.textContent=src[0]+" "+Lt(src)});
   $("fwarn").textContent="⚠️ "+L(UI.allergy);
   $("legend").innerHTML=LEGEND_ALG.map(a=>`<span class="t a">${ALG[a][0]} ${esc(Lt(ALG[a]))}</span>`).join("")+
     ["V","v"].map(d=>`<span class="t d">${DIET[d][0]} ${esc(Lt(DIET[d]))}</span>`).join("");
@@ -686,6 +687,7 @@ function filter(){
       const it=BYID[el.dataset.id];
       let ok=true;
       if(fsel&&fsel[0]==="x")ok=!it.alg.includes(fsel[1])&&!(fsel==="xN"&&it.notes.includes("fistik"));
+      else if(fsel==="pop")ok=it.notes.includes("pop");
       else if(fsel==="V")ok=it.diet.includes("V");
       else if(fsel==="v")ok=it.diet.includes("v")||it.diet.includes("V");
       else if(fsel)ok=it.meat.includes(fsel);
