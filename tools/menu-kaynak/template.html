@@ -727,6 +727,7 @@ $("langov").addEventListener("click",e=>{
     $("langov").classList.remove("open");cartPaint();return}
   const b=e.target.closest("button[data-lang]");
   if(b){lang=b.dataset.lang;ST.add("pick_"+lang);try{localStorage.setItem("kanaat-menu-lang",lang)}catch(_){ }
+    if(lang!=="tr"&&lang!=="en"&&!LX[lang]){const u=new URL(location.href);u.searchParams.set("lang",lang);location.replace(u);return}
     const u=new URL(location.href);u.searchParams.delete("lang");history.replaceState(null,"",u);render();chefClose();availBlink();clearTimeout(window._chefT);window._chefT=setTimeout(()=>{if(chefItem()&&!document.querySelector(".chat.open,.calc.open,.cart.open"))chefOpen()},14000)}
   if(b||e.target===e.currentTarget)$("langov").classList.remove("open");
 });

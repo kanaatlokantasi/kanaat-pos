@@ -2,7 +2,7 @@
 # (15.11.2026'da yeniden yazıldı; çıktısı v103 ile birebir doğrulandı)
 import json, zlib, hashlib, os, re, sys
 
-VERSION = "155 · 03.12.2026"
+VERSION = "156 · 04.12.2026"
 REMOTE = "https://public.takeaseat.io/restaurants/7abc0ee3-bfdc-497b-91a6-ef20a58bacec/"
 B = os.path.dirname(os.path.abspath(__file__))
 ITEMS = os.environ.get("ITEMS", os.path.join(B, "items.txt"))
@@ -84,6 +84,46 @@ def make_thumb(loc):
     im.save(dst, "JPEG", quality=80, optimize=True, progressive=True)
     return True
 
+EXT_LANGS = {"EXT4": ["lv", "fi", "pt", "it"], "EXT5": ["el", "ca"], "EXT6": ["fa", "nl"], "EXT7": ["ro"],
+             "EXT8": ["pl", "he", "bg", "sq", "hi"], "EXT10": ["prs", "zh-TW", "th", "vi", "id", "fil"],
+             "EXT11": ["uk", "hu", "cs", "sk", "hr", "lt", "sv", "da", "uz", "tk", "mn", "kk"], "EXT12": ["bs"]}
+LAZY_EXT = ["EXT4", "EXT5", "EXT6", "EXT7", "EXT8", "EXT10", "EXT11", "EXT12"]
+def split_langs(html, codes, items, full_t):
+    """43 dilin metinlerini sayfadan çıkarıp menu/l/<dil>.js dosyalarına ayırır.
+    Sayfa açılırken sadece misafirin dili (ve garson ekranında misafirin dili) indirilir."""
+    per = {c: {"x": {}, "t": []} for c in codes[2:]}
+    for it in items:
+        for i, c in enumerate(codes[2:], start=1): per[c]["t"].append(full_t[it["c"]][i])
+    # EXT blokları: hangi dil hangi blokta, sıra LI'deki sırayla aynı
+    for name in LAZY_EXT:
+        k = html.index("const " + name + "=") + len("const " + name + "=")
+        obj, end = json.JSONDecoder().raw_decode(html[k:])
+        n = {len(v) for v in obj.values()}; assert len(n) == 1, name; n = n.pop()
+        langs = EXT_LANGS[name]; assert len(langs) == n, (name, langs, n)
+        keys = list(obj.keys())
+        for i, c in enumerate(langs):
+            per[c]["x"].update({kk: obj[kk][i] for kk in keys})
+        html = html[:k] + "LXE(" + json.dumps(keys, ensure_ascii=False, separators=(",", ":")) + "," + json.dumps(langs) + ")" + html[k + end:]
+    ldir = os.path.join(OUT, "l"); os.makedirs(ldir, exist_ok=True)
+    for f in os.listdir(ldir): os.remove(os.path.join(ldir, f))
+    for c, d in per.items():
+        open(os.path.join(ldir, c + ".js"), "w", encoding="utf-8").write(
+            "LX[" + json.dumps(c) + "]=" + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    boot = ("<script>/* dil paketi yükleyici */\n(function(){var C=" + json.dumps(codes) + ",ok=function(c){return C.indexOf(c)>=0},l=null,n={};"
+      "try{var u=new URLSearchParams(location.search).get('lang');if(u&&ok(u))l=u}catch(e){}"
+      "if(!l)try{var s=localStorage.getItem('kanaat-menu-lang');if(s&&ok(s))l=s}catch(e){}"
+      "if(!l){var a=navigator.languages||[navigator.language||'en'];for(var i=0;i<a.length;i++){var p=String(a[i]).toLowerCase().slice(0,2);if(ok(p)){l=p;break}}}"
+      "n[l||'en']=1;var h=location.hash;if(/^#[go]=/.test(h)){try{n[decodeURIComponent(h.slice(3)).split('.')[0]]=1}catch(e){}}"
+      "window.LX={};window.LXE=function(K,G){var o={};K.forEach(function(k){o[k]=G.map(function(c){var x=LX[c];return x&&x.x[k]!=null?x.x[k]:''})});return o};"
+      "for(var c in n)if(c!=='tr'&&c!=='en'&&ok(c))document.write('<script src=\"l/'+c+'.js?v=" + VERSION.split(" ")[0] + "\"><\\/script>')})();</script>\n")
+    a = "<script>\nconst REMOTE="
+    assert html.count(a) == 1
+    html = html.replace(a, boot + a)
+    a = "const LI={"
+    i = html.index(a); j = html.index("};", i) + 2
+    html = html[:j] + "\nfor(const c in LX){const i=LI[c]-1,T=LX[c].t;if(i>0&&T){let k=0;for(const g of MENU)for(const it of g.items){if(T[k]!=null)it.t[i]=T[k];k++}}}" + html[j:]
+    return html
+
 def main():
     az = json.load(open(os.path.join(B, "azrules.json"), encoding="utf-8"))
     cats = {c: [] for c in CATS}
@@ -112,9 +152,14 @@ def main():
         h = say_hash(it["tr"], text, model); sayh[it["tr"]] = h; rows[h] = (text, model)
 
     t = open(TEMPLATE, encoding="utf-8").read()
+    # Dil paketleri: her misafir sadece kendi dilini indirir (Türkçe ve İngilizce sayfanın içinde)
+    codes = [k.strip().strip('"') for k, _ in (x.split(":") for x in re.search(r"const LI=\{(.*?)\};", t).group(1).split(","))]
+    full_t = {it["c"]: it["t"] for it in items}
+    for it in items: it["t"] = [it["t"][0]]
     html = (t.replace("__DATA__", json.dumps(menu, ensure_ascii=False, separators=(",", ":")))
              .replace("__SAYH__", json.dumps(sayh, ensure_ascii=False, separators=(",", ":")))
              .replace("__REMOTE__", REMOTE).replace("__VER__", VERSION))
+    html = split_langs(html, codes, items, full_t)
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
 
