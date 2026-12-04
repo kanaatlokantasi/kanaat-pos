@@ -118,6 +118,7 @@ footer a{color:var(--green)}
 .photo img{width:100%;max-height:70vh;object-fit:cover;display:block}
 .photo figcaption{padding:12px 16px 16px;display:flex;align-items:center;gap:12px}
 .photo .ptxt{flex:1;min-width:0}
+#ptags{margin-top:6px}#ptags .ptg{display:block;font-size:15px;opacity:.85}#ptags .ptg:empty{display:none}
 .ppair{padding:0 16px 16px;border-top:1px solid var(--line)}
 .ppair p{margin:12px 0 0;font-weight:700;color:var(--green);font-size:14.5px}
 .ppair .dchips button{font-size:14px;padding:5px 12px 5px 5px}
@@ -769,6 +770,7 @@ $("menu").addEventListener("click",e=>{
   $("pname").textContent=lang==="tr"?it.tr:it.t[LI[lang]-1];
   {let pb=$("ppop");if(!pb){pb=document.createElement("div");pb.id="ppop";$("pname").before(pb)}pb.innerHTML=popB(it)}
   $("pdesc").textContent=lang==="tr"?(it.trn||""):it.tr;
+  {let pt=$("ptags");if(!pt){pt=document.createElement("div");pt.id="ptags";$("pdesc").after(pt)}pt.innerHTML=pairTags(it)}
   const pp=$("ppair"),pr=pairsFor(it.tr);if(pr&&pr.length){const ts=pr.map(findByName).filter(Boolean);ST.add("pairShow_"+it.c);pp.innerHTML=`<p>${esc(L(PAIR_UI))}</p><div class="dchips">${ts.map(t=>`<button type="button" data-pair="${t.id}" data-from="${it.c}">${thumb(t)}<span><b>${esc(lang==="tr"?t.tr:t.t[LI[lang]-1])}</b>${pairTags(t)}</span></button>`).join("")}</div>`;pp.classList.remove("hide")}else{pp.classList.add("hide");pp.innerHTML=""}
   const ps=$("psay");ps.classList.add("hide");if(CAN_SAY&&lang!=="tr"){ps.dataset.say=it.tr;ps.setAttribute("aria-label","🔊 "+it.tr);ps.classList.remove("hide")}
   $("photov").classList.add("open");ST.add("photo_"+it.c);
