@@ -70,6 +70,7 @@ html[dir=rtl] section.cat h2{font-family:"Noto Sans Arabic",serif}
 .body{flex:1;min-width:0}
 .row{display:flex;align-items:baseline;gap:10px}
 .name{flex:1;margin:0;font:700 16px/1.25 "Noto Serif",Georgia,serif}
+.popb{display:inline-block;margin:0 0 4px;padding:2px 9px;border-radius:999px;background:#fde68a;color:#78350f;font-size:12.5px;font-weight:700;line-height:1.5}
 .price{flex:none;font-weight:600;font-size:15.5px;white-space:nowrap}
 .desc{margin:3px 0 0;font-size:14px}
 .name.tl{font:600 16px/1.3 inherit}
@@ -453,6 +454,8 @@ const CNOTE={
  grill:["Hazırlanması yaklaşık 15 dakika sürer","Takes about 15 minutes to prepare","يستغرق التحضير نحو 15 دقيقة","Приготовление занимает около 15 минут","Se tarda unos 15 minutos en preparar","Préparation : environ 15 minutes"],
  olive:["Soğuk servis edilir","Served cold","تُقدَّم باردة","Подаются холодными","Se sirven fríos","Servis froids"]
 };
+const POP=["En çok tercih edilen", "Most popular", "الأكثر طلبًا", "Самое популярное", "Lo más pedido", "Le plus apprécié", "最受欢迎", "Am beliebtesten", "人気No.1", "가장 인기 있는 메뉴", "Populārākais", "Suosituin", "O mais pedido", "Il più richiesto", "Το πιο δημοφιλές", "El més demanat", "محبوب‌ترین", "Meest gekozen", "Cel mai căutat", "Najczęściej wybierane", "הכי פופולרי", "Най-предпочитано", "Më i preferuari", "सबसे लोकप्रिय", "محبوب‌ترین", "最受歡迎", "ยอดนิยม", "Được chọn nhiều nhất", "Paling populer", "Pinakapaborito", "Найпопулярніше", "A legnépszerűbb", "Nejoblíbenější", "Najobľúbenejšie", "Najpopularnije", "Populiariausias", "Mest populär", "Mest populær", "Eng mashhur", "Iň meşhur", "Хамгийн их сонгогддог", "Ең танымал", "Najpopularnije"];
+const popB=it=>it.notes.includes("pop")?`<span class="popb">⭐ ${esc(L(POP))}</span>`:"";
 const NOTE={
  fistik:["Fıstıklı dondurma kuruyemiş (Antep fıstığı) içerir", "Pistachio ice cream contains nuts (pistachio)", "آيس كريم الفستق يحتوي على المكسرات (الفستق الحلبي)", "Фисташковое мороженое содержит орехи (фисташки)", "El helado de pistacho contiene frutos secos (pistacho)", "La glace à la pistache contient des fruits à coque (pistache)", "开心果冰淇淋含坚果（开心果）", "Pistazieneis enthält Schalenfrüchte (Pistazien)", "ピスタチオアイスにはナッツ（ピスタチオ）が含まれます", "피스타치오 아이스크림에는 견과류(피스타치오)가 들어 있습니다", "Pistāciju saldējums satur riekstus (pistācijas)", "Pistaasijäätelö sisältää pähkinöitä (pistaasi)", "O gelado de pistácio contém frutos de casca rija (pistácio)", "Il gelato al pistacchio contiene frutta a guscio (pistacchio)", "Το παγωτό φιστίκι περιέχει ξηρούς καρπούς (φιστίκι Αιγίνης)", "El gelat de festuc conté fruits secs (festuc)", "بستنی پسته حاوی مغزها (پسته) است", "Pistache-ijs bevat noten (pistache)", "Înghețata de fistic conține fructe cu coajă (fistic)", "Lody pistacjowe zawierają orzechy (pistacje)", "גלידת פיסטוק מכילה אגוזים (פיסטוק)", "Сладоледът с шам-фъстък съдържа ядки (шам-фъстък)", "Akullorja me fistik përmban arra (fistik)", "पिस्ता आइसक्रीम में मेवे (पिस्ता) होते हैं", "بستنی پسته دارای مغز (پسته) است", "開心果冰淇淋含堅果（開心果）", "ไอศกรีมพิสตาชิโอมีถั่ว (พิสตาชิโอ)", "Kem hạt dẻ cười có chứa các loại hạt (hạt dẻ cười)", "Es krim pistachio mengandung kacang (pistachio)", "Ang pistachio ice cream ay may mani (pistachio)", "Фісташкове морозиво містить горіхи (фісташки)", "A pisztáciafagylalt diófélét (pisztácia) tartalmaz", "Pistáciová zmrzlina obsahuje ořechy (pistácie)", "Pistáciová zmrzlina obsahuje orechy (pistácie)", "Sladoled od pistacija sadrži orašaste plodove (pistacije)", "Pistacijų leduose yra riešutų (pistacijų)", "Pistageglass innehåller nötter (pistage)", "Pistacieis indeholder nødder (pistacie)", "Pista muzqaymog‘ida yong‘oq (pista) bor", "Pisse doňdurmasynda hoz (pisse) bar", "Пистачио зайрмаг самар (пистачио) агуулдаг", "Пісте балмұздағында жаңғақ (пісте) бар", "Sladoled od pistacija sadrži orašaste plodove (pistacije)"],
  tahin:["Tahinli dondurma susam içerir", "Tahini ice cream contains sesame", "آيس كريم الطحينة يحتوي على السمسم", "Мороженое с тахини содержит кунжут", "El helado de tahini contiene sésamo", "La glace au tahini contient du sésame", "芝麻酱冰淇淋含芝麻", "Tahini-Eis enthält Sesam", "タヒニアイスにはごまが含まれます", "타히니 아이스크림에는 참깨가 들어 있습니다", "Tahini saldējums satur sezamu", "Tahinijäätelö sisältää seesamia", "O gelado de tahini contém sésamo", "Il gelato al tahini contiene sesamo", "Το παγωτό ταχίνι περιέχει σουσάμι", "El gelat de tahina conté sèsam", "بستنی ارده حاوی کنجد است", "Tahini-ijs bevat sesam", "Înghețata cu tahini conține susan"],
@@ -619,13 +622,13 @@ function sayBtn(it){return lang!=="tr"&&CAN_SAY?`<button class="say" type="butto
 function headHTML(it){
   const fx=pfx(it.p,lang);
   const pr=`<div class="pwrap"><span class="price" dir="ltr">${price(it.p)}</span>${fx?`<small class="pfx" dir="ltr">${esc(fx)}</small>`:""}</div>`;
-  if(lang==="tr")return `<div class="row"><h3 class="name" lang="tr">${esc(it.tr)}</h3>${pr}</div>`;
-  return `<div class="row"><h3 class="name tl">${esc(it.t[LI[lang]-1])}</h3>${pr}</div><p class="trname" lang="tr" dir="ltr">${esc(it.tr)}</p>`;
+  if(lang==="tr")return popB(it)+`<div class="row"><h3 class="name" lang="tr">${esc(it.tr)}</h3>${pr}</div>`;
+  return popB(it)+`<div class="row"><h3 class="name tl">${esc(it.t[LI[lang]-1])}</h3>${pr}</div><p class="trname" lang="tr" dir="ltr">${esc(it.tr)}</p>`;
 }
 function itemDesc(it){
   const parts=[];
   if(lang==="tr"){ if(it.trn)parts.push(it.trn) }
-  for(const n of it.notes)if(n!=="tahin"&&n!=="fistik")parts.push(L(NOTE[n]));
+  for(const n of it.notes)if(n!=="tahin"&&n!=="fistik"&&n!=="pop")parts.push(L(NOTE[n]));
   if(it.tek!=null&&typeof CART_UI!=="undefined")parts.push(L(CART_UI.p3));
   return parts;
 }
@@ -738,6 +741,7 @@ $("menu").addEventListener("click",e=>{
   const it=BYID[b.dataset.zoom];
   $("pimg").src=b.querySelector("img").currentSrc||b.querySelector("img").src;
   $("pname").textContent=lang==="tr"?it.tr:it.t[LI[lang]-1];
+  {let pb=$("ppop");if(!pb){pb=document.createElement("div");pb.id="ppop";$("pname").before(pb)}pb.innerHTML=popB(it)}
   $("pdesc").textContent=lang==="tr"?(it.trn||""):it.tr;
   const pp=$("ppair"),pr=pairsFor(it.tr);if(pr&&pr.length){const ts=pr.map(findByName).filter(Boolean);ST.add("pairShow_"+it.c);pp.innerHTML=`<p>${esc(L(PAIR_UI))}</p><div class="dchips">${ts.map(t=>`<button type="button" data-pair="${t.id}" data-from="${it.c}">${thumb(t)}<span>${esc(lang==="tr"?t.tr:t.t[LI[lang]-1])}</span></button>`).join("")}</div>`;pp.classList.remove("hide")}else{pp.classList.add("hide");pp.innerHTML=""}
   const ps=$("psay");ps.classList.add("hide");if(CAN_SAY&&lang!=="tr"){ps.dataset.say=it.tr;ps.setAttribute("aria-label","🔊 "+it.tr);ps.classList.remove("hide")}
@@ -777,7 +781,7 @@ function chefOpen(){
   const d=$("cdish");
   if(it.img){d.classList.remove("hide");d.dataset.r=REMOTE+"images/"+encodeURIComponent(it.img);d.onerror=()=>{if(d.dataset.r){d.src=d.dataset.r;d.dataset.r=""}else d.classList.add("hide")};d.src="img/"+it.loc}else d.classList.add("hide");
   const notes=itemDesc(it);
-  $("cbody").innerHTML=`<div class="row crow1"><h3 class="name">${esc(lang==="tr"?it.tr:it.t[LI[lang]-1])}</h3>${CAN_SAY&&lang!=="tr"?`<button class="say csay" type="button" id="csay" aria-label="🔊"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}<span class="price" dir="ltr">${price(it.p)}</span></div>${lang!=="tr"?`<p class="trname" lang="tr" dir="ltr">${esc(it.tr)}</p>`:""}`+(notes.length?`<p class="sub">${notes.map(esc).join(" · ")}</p>`:"")+tags(it)+
+  $("cbody").innerHTML=popB(it)+`<div class="row crow1"><h3 class="name">${esc(lang==="tr"?it.tr:it.t[LI[lang]-1])}</h3>${CAN_SAY&&lang!=="tr"?`<button class="say csay" type="button" id="csay" aria-label="🔊"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}<span class="price" dir="ltr">${price(it.p)}</span></div>${lang!=="tr"?`<p class="trname" lang="tr" dir="ltr">${esc(it.tr)}</p>`:""}`+(notes.length?`<p class="sub">${notes.map(esc).join(" · ")}</p>`:"")+tags(it)+
     `<button class="cbtn" id="cshow" type="button">${esc(CL(CHEF_UI.show))}</button><p class="cfine">${esc(CL(AVAIL_UI.chef))}</p>`;
   $("cshow").onclick=()=>{ST.add("chefGo");chefClose();fsel=null;$("q").value="";document.querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",false));filter();
     jumpTo(document.querySelector(`.item[data-id="${it.id}"]`))};
