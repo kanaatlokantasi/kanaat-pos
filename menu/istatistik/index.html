@@ -72,7 +72,7 @@ input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--li
     <div class="dates"><input type="date" id="from"> – <input type="date" id="to"></div>
     <div id="out2"><p class="empty">Yükleniyor…</p></div>
   </section>
-  <p class="ver">Kişisel veri tutulmaz: isim, telefon, IP, konum, cihaz bilgisi yok. Sayaçlar günlük toplamdır; görüşlerde sadece puan, yorum ve dil saklanır. · 171 · 04.12.2026</p>
+  <p class="ver">Kişisel veri tutulmaz: isim, telefon, IP, konum, cihaz bilgisi yok. Sayaçlar günlük toplamdır; görüşlerde sadece puan, yorum ve dil saklanır. · 172 · 04.12.2026</p>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -149,6 +149,10 @@ function draw(S,days,f,t){window._S=S;const g=k=>S[k]||0;
   ${card("Elle seçilen dil","Dil listesinden değiştirilen",list(pre(S,"pick_"),k=>LN[k]||k))}
   ${card("Hesaba en çok eklenen yemekler","Hesabımı hesapla bölümünden",addHtml)}
   ${card("En çok bakılan fotoğraflar","",list(pre(S,"photo_"),dish,12))}
+  ${card("❤️ En çok beğenilen yemekler","Fotoğraf penceresindeki “Beğendim” düğmesi (geri alınanlar düşülür)",list(pre(S,"like_"),dish,15))}
+  ${card("❤️ Dillere göre beğeniler","Her dilde en çok beğenilen 3 yemek",(()=>{const g={};for(const [k,v] of pre(S,"likeL_")){const i=k.lastIndexOf("_");const l=k.slice(0,i),c=k.slice(i+1);(g[l]=g[l]||[]).push([c,v])}
+    const ls=Object.entries(g).map(([l,r])=>[l,r,r.reduce((s,x)=>s+x[1],0)]).sort((a,b)=>b[2]-a[2]);
+    return ls.length?ls.map(([l,r,s])=>`<div class="kv" style="display:block"><b>${esc(LN[l]||l)}</b> <span style="opacity:.7">(${nf(s)})</span><br><span>${r.slice(0,3).map(([c,v])=>esc(dish(c))+" · "+nf(v)).join("<br>")}</span></div>`).join(""):'<p class="empty">Henüz veri yok.</p>'})())}
   ${card("Filtreler","",list(pre(S,"filter_"),k=>FL[k]||k))}
   ${card("Arama",`${nf(g("search"))} arama · bulunamayanlar aşağıda`,list(pre(S,"miss_"),null,12))}
   ${card("Şefin önerisi","",kv([["Gösterildi",nf(g("chefShow"))],["“Menüde göster” tıklandı",nf(g("chefGo"))+" · "+pct(g("chefGo"),g("chefShow"))],["🔊 Dinlendi",nf(g("chefSay"))]]))}
