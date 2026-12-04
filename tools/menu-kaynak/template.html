@@ -232,6 +232,10 @@ html[lang=ar] .ctitle,html[lang=zh] .ctitle,html[lang=ja] .ctitle,html[lang=ko] 
 .tipbox .cnote{margin-top:8px}
 .csub{display:flex;justify-content:space-between;padding:6px 0 0;color:var(--muted)}
 .cart .crow .addbox{flex-direction:row;align-items:center}
+.halal{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:10px 14px;border:2px solid #15803d;border-radius:12px;background:#f0fdf4;color:#14532d;font-size:18px;line-height:1.35}
+.hseal{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#15803d;color:#fff;font-weight:800;font-size:19px;box-shadow:inset 0 0 0 3px #f0fdf4,inset 0 0 0 5px #15803d}
+@media (prefers-color-scheme:dark){.halal{background:#0f2a1a;color:#bbf7d0;border-color:#22c55e}.hseal{background:#16a34a;box-shadow:inset 0 0 0 3px #0f2a1a,inset 0 0 0 5px #16a34a}}
+body.searching #menu .halal{display:none}
 .avail{margin:12px 0 2px;background:#1D5A46;color:#fff;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600;line-height:1.4}
 .avail.blink{animation:availBlink 1s ease-in-out 5}
 @keyframes availBlink{0%,100%{background:#1D5A46;box-shadow:0 0 0 0 rgba(29,90,70,0)}50%{background:#2E8A6A;box-shadow:0 0 0 5px rgba(29,90,70,.35)}}
@@ -668,7 +672,7 @@ function render(){
     html+=`</div></section>`;
   }
   $("cats").innerHTML=nav;
-  $("menu").innerHTML=`<p class="avail">ℹ️ ${esc(availTxt())}</p>`+html;
+  $("menu").innerHTML=halalHTML()+`<p class="avail">ℹ️ ${esc(availTxt())}</p>`+html;
   $("langsheet").innerHTML=`<h3>${esc(L(UI.lang))}</h3>`+LANGS.map(([c,n,e])=>`<button type="button" data-lang="${c}" aria-current="${c===lang}"><span><span class="flag" aria-hidden="true">${FLAG[c]}</span>${n}</span>${c===lang?"✓":`<span class="en">${e}</span>`}</button>`).join("")+(lang!=="tr"?`<div class="curpick">${[["auto","Auto"],["GBP","£ GBP"],["USD","$ USD"],["EUR","€ EUR"],["none","×"]].map(([v,t])=>`<button type="button" data-cur="${v}" aria-pressed="${CUR_PICK===v}"${v==="none"?` aria-label="Hide"`:""}>${t}</button>`).join("")}</div>`:"");
   filter();
   spy();
@@ -767,6 +771,8 @@ const TR_WD=["pazar","pazartesi","salı","çarşamba","perşembe","cuma","cumart
 // Salata önerisi mevsime göre: Kasım–Nisan Mevsim Salata, Mayıs–Ekim Çoban Salata (İstanbul saatiyle)
 function pairsFor(n){const p=PAIRS[n];if(!p)return p;const m=+ST.day().d.slice(5,7),kis=m>=11||m<=4,want=kis?"Mevsim Salata":"Çoban Salata",other=kis?"Çoban Salata":"Mevsim Salata";
   return [...new Set(p.map(x=>x===other?want:x))]}
+const HALAL={ar:["حلال","جميع منتجاتنا حلال"],fa:["حلال","همه محصولات ما حلال است"],prs:["حلال","همه محصولات ما حلال است"]};
+function halalHTML(){const h=HALAL[lang];return h?`<div class="halal" dir="rtl"><span class="hseal">${h[0]}</span><b>${esc(h[1])}</b></div>`:""}
 function availTxt(){const t=L(AVAIL_UI.menu);if(lang!=="tr")return t;const wd=new Date(ST.day().d+"T12:00:00Z").getUTCDay();return t.replace("o gün","bu "+TR_WD[wd])}
 function chefLine(){const t=new Date(ST.day().d+"T12:00:00Z");let wd=CHEF_WD[lang]?CHEF_WD[lang][t.getUTCDay()]:t.toLocaleDateString(lang==="zh"?"zh-CN":lang,{weekday:"long",timeZone:"UTC"});return CL(CHEF_REC).replace("{d}",wd)}
 function sayChef(it,btn){try{const vs=speechSynthesis.getVoices(),q=[];
