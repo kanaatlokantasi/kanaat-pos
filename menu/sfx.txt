@@ -1,0 +1,7 @@
+# Paylaşım story videosu için ses efektleri (ElevenLabs)
+marti-1	2.5	0.6	A single seagull call, close and clear, natural field recording by the sea, no other sounds
+marti-2	3	0.6	Herring gull long call, laughing ha-ha-ha cry, outdoors by the sea, natural recording, no music
+marti-3	3	0.5	A seagull flying past close overhead and calling once, natural, no music
+marti-4	4	0.5	Several seagulls crying in the distance over the Bosphorus in Istanbul, soft and natural
+dalga-1	10	0.5	Gentle calm sea waves softly lapping against a stone shore, peaceful seaside ambience, no music, no voices
+dalga-2	10	0.4	Calm harbour ambience in Istanbul, gentle water lapping, light sea breeze, very distant seagulls, no music, no voices

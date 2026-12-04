@@ -45,6 +45,20 @@ if os.path.exists("menu/ses-ozel.txt"):
             with urllib.request.urlopen(req, timeout=60) as r: open(out, "wb").write(r.read()); n += 1
         except urllib.error.HTTPError as e:
             print("HATA", e.code, e.read()[:300].decode(errors="ignore"))
+# Ses efekti modu: menu/sfx.txt satırları: ad<TAB>saniye<TAB>prompt_influence<TAB>tarif -> menu/sfx/<ad>.mp3
+if os.path.exists("menu/sfx.txt"):
+    os.makedirs("menu/sfx", exist_ok=True)
+    for l in [l.rstrip("\n") for l in open("menu/sfx.txt", encoding="utf-8") if l.strip() and not l.startswith("#")]:
+        nm, dur, inf, text = l.split("\t", 3)
+        out = f"menu/sfx/{nm}.mp3"
+        if os.path.exists(out): continue
+        body = {"text": text, "duration_seconds": float(dur), "prompt_influence": float(inf)}
+        req = urllib.request.Request("https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128",
+            data=json.dumps(body).encode(), headers={"xi-api-key": KEY, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r: open(out, "wb").write(r.read()); n += 1
+        except urllib.error.HTTPError as e:
+            print("HATA sfx", nm, e.code, e.read()[:300].decode(errors="ignore"))
 if os.path.exists("menu/ses11.onay"):
     model = open("menu/ses11.onay", encoding="utf-8").read().strip() or "eleven_multilingual_v2"
     os.makedirs("menu/ses11", exist_ok=True)
