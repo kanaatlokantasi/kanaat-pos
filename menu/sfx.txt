@@ -5,3 +5,6 @@ marti-3	3	0.5	A seagull flying past close overhead and calling once, natural, no
 marti-4	4	0.5	Several seagulls crying in the distance over the Bosphorus in Istanbul, soft and natural
 dalga-1	10	0.5	Gentle calm sea waves softly lapping against a stone shore, peaceful seaside ambience, no music, no voices
 dalga-2	10	0.4	Calm harbour ambience in Istanbul, gentle water lapping, light sea breeze, very distant seagulls, no music, no voices
+daktilo-1	2.5	0.6	Vintage mechanical typewriter typing a short line, about fifteen key strikes, close and crisp, no bell, no music
+damga-1	1	0.6	A single rubber stamp pressed firmly onto a paper postcard on a wooden desk, soft thud, close, no music
+kagit-1	1	0.5	A single paper photograph gently placed down on a paper postcard, soft paper slide and tap, no music
