@@ -195,6 +195,8 @@ def main():
         custom = (pays.get("_kalemler") or {}).get("items") or {}
         lab = lambda t: TUR.get(t) or custom.get(t) or t
         open_p = [p for i, p in pays.items() if i not in SKIP_DOCS and not p.get("paid")]
+        # ödenecek tutarı 0 olan İSKİ faturaları takvimde gösterilmez, hatırlatılmaz
+        open_p = [p for p in open_p if not (p.get("tutar") == 0 and str(lab(p.get("tur"))).startswith("İSKİ"))]
         due = [p for p in open_p if p.get("vade") == tomorrow]
         # tutarı girilmemiş ödemeler (tutar hatırlatması açık kişilere): son günü 2 gün içinde olanlar,
         # tarihi geçmiş olanlar ve ödendi işaretlenip tutarı boş kalanlar
