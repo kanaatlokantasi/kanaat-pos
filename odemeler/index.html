@@ -299,7 +299,7 @@ body.viewer .wrap{-webkit-user-select:none;user-select:none;-webkit-touch-callou
     <div>
       <h1 id="homeT">Kanaat Ödemeler</h1>
       <div class="sub" id="who"></div>
-      <div class="ver"><span id="ver">Ödemeler · Sürüm 46</span> <span class="chip" id="conn" hidden></span></div>
+      <div class="ver"><span id="ver">Ödemeler · Sürüm 47</span> <span class="chip" id="conn" hidden></span></div>
     </div>
     <div class="hact"><button class="btn ghost" type="button" id="cal" aria-label="Takvime ekle"><span class="lg">Takvime ekle</span><span class="sm">Takvim</span></button><button class="btn ghost" type="button" id="helpBtn">Kılavuz</button><button class="btn ghost" type="button" id="pwBtn" aria-pressed="false">Ayarlar</button><button class="btn ghost" type="button" id="msgBtn" aria-pressed="false">Mesajlar<span class="badge" id="msgBadge" hidden></span></button><button class="btn ghost" type="button" id="logout">Çıkış</button></div>
   </header>
@@ -420,7 +420,7 @@ const DOMAIN="kanaat-odemeler.app";
 const SEED={"salt":"X009KRzBH9aPubi7kNW0gA==","iter":150000,"box":{"iv":"/vDUMO0cEcWngNWe","ct":"oaUxEKaambRZSyBj5QH8K4ImoRFw1DcwABDAUBmVqdVGoE4IcP+Bep7vztygaJpygPRnf2d8Eq8R2ovYAermFCgWEOlyJBzGHtlFybnIaxsHpqXJqSGjV4wQ/EKiBtjoHySuARQ8+NWIvfV+OEH82s1LeDXAMwV2jWihaALxTikHletKfh7Iu97Irwt8U2qQ5COs10HZTQgp9p/QRkaOybH8ZdZMuQIklR/mSEbEliJ3iR9WqcwbGpYv9hpJLVfy7ttYGhMbnBQS/22QYF4dtomgSdmgKC7dOptYpDk6yzvqRQrUrSHG4WRqeCoV9mBr1onLKjrilto+to+yfwYsEXLtYdhibSTIWA2DuagSF4It5QKCnysxEFVywtWWgO4btlD0UUEuxN6wfZPVPplhGpce0zhg8Wpe1emkrGwlbxcUPEcfZ1O8sIPw39G/zlXb6DGmeg8m2B3lx+duGkCGnPL8LDhgfnzpxuWIpsdQeYbMecKwKMvER3gkfP7wK+xdaFbDL1ESjZ18Cf6L0Rzld5dDSLvy22BXx/hd3tCdRPAu7N6Oa8b95r8mDJVstDJXePjzWfSfPD0QKvVflTX4vhT+6eHm9K+Us/s4YYO8GidJ812DA876mQ/O1Yc2l6D3nCWFwt5nfejTs1ch7EIieshdmVWcQdpsu+S9uUlJu4Ii1CMUUsK+7nHIui0y1zT4f23yL/Fl80mRLZKJfth+mVj+lRGn4raMqV6GREoMxxusUoirx3CjtwZjOoCb4QiB4s0SBY0ae+751XchavNT0xDeRJg9KhHx1dlVRG8c46XR2shNC4I3iHjWlMW7Ou6P4sDU04cOyAysAUWNmT2NAD7qgrPE+rfIlqLYSWPu6mjJSqMYYbZS4Q+vwCDlA1GJVkmZ9uAcK+tHkHUUt3qLuWQa7KitY1qHLIQ1qzGaA76xz5HyERjgIx14gjT0tFp49PvsHzjQweJNFSLluOMNU1bSO/UUW9C1jkJBq/OgCg=="}};
 const APP_URL=location.origin+location.pathname;
 
-const TUR={maas:"Banka maaşları",et:"Et",kdv:"KDV",kredikarti:"Kredi kartları",sgk:"SGK primi",stopaj:"Muhtasar / stopaj",gecici:"Geçici vergi",kurumlar:"Kurumlar vergisi",oda:"Ticaret odası aidatı",resmi:"Diğer resmi gider (harç, ceza vb.)",kira:"Kira",kaymak:"Kaymak",benzin:"Benzin",ekmek:"Ekmek",yogurt:"Yoğurt",su:"Taşkesti su",turkcell:"Turkcell",iski:"İSKİ",dogalgaz:"Doğalgaz",elektrik:"Elektrik"};
+const TUR={maas:"Banka maaşları",et:"Et",kdv:"KDV",kredikarti:"Kredi kartları",sgk:"SGK primi",stopaj:"Muhtasar / stopaj",gecici:"Geçici vergi",kurumlar:"Kurumlar vergisi",oda:"Ticaret odası aidatı",resmi:"Diğer resmi gider (harç, ceza vb.)",kira:"Kira",kaymak:"Kaymak",benzin:"Benzin",ekmek:"Ekmek",yogurt:"Yoğurt",su:"Taşkesti su",turkcell:"Turkcell",dogalgaz:"Doğalgaz",elektrik:"Elektrik"};
 const AYLAR=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const ALPHA="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const $=id=>document.getElementById(id);
@@ -534,7 +534,7 @@ async function enter(u){
   unsub.push(db.collection("payments").onSnapshot({includeMetadataChanges:true},s=>{
     const kd=s.docs.find(x=>x.id===KALEM_DOC);const nc=kd?(kd.data().items||{}):{};ADRES=(kd&&kd.data().adres)||{};if(JSON.stringify(nc)!==JSON.stringify(CUSTOM)){CUSTOM=nc;fillKalem()}if(!s.metadata.fromCache)ensureSayac();
     const prevPaid=liveSeen?Object.fromEntries(payments.map(x=>[x.id,!!x.paid])):null;
-    payments=s.docs.filter(x=>x.id!==SERIES_DOC&&x.id!==KALEM_DOC).map(x=>({id:x.id,...x.data()}));
+    payments=s.docs.filter(x=>x.id!==SERIES_DOC&&x.id!==KALEM_DOC).map(x=>({id:x.id,...x.data()}));if(!s.metadata.fromCache)iskiTasi();
     /* uygulama açıkken başka birinin eklediği ya da ödendi işaretlediği ödemeyi hemen göster */
     if(prevPaid&&!s.metadata.fromCache){const news=[];
       for(const x of payments){const mine=x=>x===me.uid;
@@ -664,7 +664,8 @@ function render(){
 const KALEM_DOC="_kalemler";let CUSTOM={},ptPrev="maas";
 const lab=t=>TUR[t]||CUSTOM[t]||t;
 function fillKalem(sel){const pt=$("pt"),cur=sel||pt.value||ptPrev;
-  const extra=Object.entries(CUSTOM).sort((a,b)=>a[0]<b[0]?-1:1);
+  const si=k=>{const n=nameKey(CUSTOM[k]);const i=SAYAC.findIndex(x=>nameKey(x.ad)===n);return i<0?-1:i};
+  const extra=Object.entries(CUSTOM).sort((a,b)=>(si(a[0])-si(b[0]))||(a[0]<b[0]?-1:1));
   pt.innerHTML=[...Object.entries(TUR),...extra].map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("")+`<option value="__new">+ Yeni kalem…</option>`;
   pt.value=(TUR[cur]||CUSTOM[cur]||cur==="__new")?cur:"maas"}
 fillKalem("maas");
@@ -836,7 +837,7 @@ function scanShow(r,text,url){const ae=adresEsle(r);if(ae.sayac){r.sayac=ae.saya
   if(r.tutar==null&&r.sayac&&r.sayac.not&&r.tuketim===0&&!r.gecmis){r.tutar=0;r.tutarTahmin=true}
   scanData={soz:r.sayac?r.sayac.no:r.soz,tuketim:r.tuketim,adres:r.adres,gecmis:r.gecmis};
   const key=r.sayac?sayacKey(r.sayac):null;
-  if(key){ptPrev=key;fillKalem(key);$("newK").hidden=true}else{ptPrev="iski";fillKalem("iski");$("newK").hidden=true}
+  if(key){ptPrev=key;fillKalem(key);$("newK").hidden=true}else{$("newK").hidden=true}
   if(r.donem)$("pm").value=r.donem;
   if(r.vade){$("pv").value=r.vade;pvAuto=false}
   $("pn").value=r.tutar!=null?String(r.tutar):"";
@@ -860,6 +861,12 @@ function scanShow(r,text,url){const ae=adresEsle(r);if(ae.sayac){r.sayac=ae.saya
   ($("pn").value?$("pt"):$("pn")).focus()}
 $("scanOpen").onclick=$("scanIn").onclick=()=>{$("scanFile").value="";$("scanFile").click()};
 $("scanFile").onchange=e=>scanFile(e.target.files&&e.target.files[0]);
+/* eski genel "İSKİ" kalemindeki kayıtlar İSKİ-Lokanta kalemine taşınır (kalem listeden kaldırıldı) */
+let iskiBusy=false;
+async function iskiTasi(){if(iskiBusy||!me)return;const k=sayacKey(SAYAC[0]);if(!k)return;
+  const old=payments.filter(p=>p.tur==="iski");if(!old.length)return;iskiBusy=true;
+  try{const b=db.batch();for(const p of old)b.update(db.collection("payments").doc(p.id),{tur:k,soz:SAYAC[0].no,turEski:"iski"});await b.commit();
+    toast(`${old.length} eski İSKİ kaydı İSKİ-Lokanta'ya taşındı`)}catch(e){}finally{iskiBusy=false}}
 function openAdd(){$("addPanel").hidden=false;$("addOpen").hidden=true;$("addOpen").setAttribute("aria-expanded","true");$("pt").focus()}
 function closeAdd(){$("addPanel").hidden=true;scanData=null;scanMsg("");$("newK").hidden=true;if($("pt").value==="__new")$("pt").value=ptPrev;$("addOpen").hidden=false;$("addOpen").setAttribute("aria-expanded","false")}
 $("addOpen").onclick=openAdd;$("addClose").onclick=()=>{closeAdd();$("addOpen").focus()};
