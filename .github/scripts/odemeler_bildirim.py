@@ -189,6 +189,20 @@ def main():
     else:
         # ---- her sabah 10:00 ----
         today_d = datetime.datetime.now(ZoneInfo("Europe/Istanbul")).date()
+        # günde bir kez: cron-job.org (10:00) ve GitHub'ın kendi zamanlayıcısı aynı gün ikinci kez göndermesin;
+        # GitHub zamanlayıcısı erken (10:00'dan önce) tetiklenirse beklenir
+        if mode != "tutar":
+            now_tr = datetime.datetime.now(ZoneInfo("Europe/Istanbul"))
+            if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and now_tr.hour < 10:
+                print("Saat 10:00 olmadı; bu çalıştırma atlandı.")
+                return 0
+            g_url = f"{base}/meta/gunluk"
+            r = s.get(g_url, timeout=30)
+            if r.ok and val(r.json().get("fields", {}).get("gun", {"nullValue": None})) == today_d.isoformat():
+                print("Bugünün bildirimi zaten gönderildi; atlandı.")
+                return 0
+            s.patch(g_url, params={"updateMask.fieldPaths": "gun"}, timeout=30,
+                    json={"fields": {"gun": {"stringValue": today_d.isoformat()}}}).raise_for_status()
         tomorrow = (today_d + datetime.timedelta(days=1)).isoformat()
         last_rem = (today_d + datetime.timedelta(days=REMIND_DAYS)).isoformat()
         pays = dict(docs("payments"))
