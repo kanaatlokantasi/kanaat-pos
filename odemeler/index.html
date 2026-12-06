@@ -299,7 +299,7 @@ body.viewer .wrap{-webkit-user-select:none;user-select:none;-webkit-touch-callou
     <div>
       <h1 id="homeT">Kanaat Ödemeler</h1>
       <div class="sub" id="who"></div>
-      <div class="ver"><span id="ver">Ödemeler · Sürüm 45</span> <span class="chip" id="conn" hidden></span></div>
+      <div class="ver"><span id="ver">Ödemeler · Sürüm 46</span> <span class="chip" id="conn" hidden></span></div>
     </div>
     <div class="hact"><button class="btn ghost" type="button" id="cal" aria-label="Takvime ekle"><span class="lg">Takvime ekle</span><span class="sm">Takvim</span></button><button class="btn ghost" type="button" id="helpBtn">Kılavuz</button><button class="btn ghost" type="button" id="pwBtn" aria-pressed="false">Ayarlar</button><button class="btn ghost" type="button" id="msgBtn" aria-pressed="false">Mesajlar<span class="badge" id="msgBadge" hidden></span></button><button class="btn ghost" type="button" id="logout">Çıkış</button></div>
   </header>
@@ -712,10 +712,10 @@ $("pf").addEventListener("submit",e=>{e.preventDefault();
   $("pa").value="";$("pn").value="";$("pv").value="";pvAuto=false;pvDefault();scanData=null;scanMsg("");filter="open";closeAdd();render()});
 /* ---------- İSKİ sayaçları: her sözleşme numarası ayrı bir ödeme kalemi ---------- */
 const SAYAC=[
-  {no:"AE-7543182-5",ad:"İSKİ-Lokanta",abone:"Kanaat Lokantası A.Ş.",adr:"Sultantepe Mah. Selmanipak Cad. No:9 Üsküdar"},
-  {no:"AE-7543267-4",ad:"İSKİ-Lokanta (yedek sayaç)",abone:"Kanaat Lokantası A.Ş.",adr:"Sultantepe Mah. Selmanipak Cad. No:9 Üsküdar",not:"Genellikle kullanılmıyor, tüketim çoğu ay sıfır."},
+  {no:"AE-7543182-5",ad:"İSKİ-Lokanta",abone:"Kanaat Lokantası A.Ş.",adr:"Sultantepe Mah Selmanipak Cd DiskapiNo: 9 Üsküdar"},
+  {no:"AE-7543267-4",ad:"İSKİ-Lokanta (yedek sayaç)",abone:"Kanaat Lokantası A.Ş.",adr:"Sultantepe Mah Selmanipak Cd DiskapiNo: 9 Üsküdar",not:"Genellikle kullanılmıyor, tüketim çoğu ay sıfır."},
   {no:"AE-59635729-3",ad:"İSKİ-Çamaşırhane",abone:"Bahadır Kargılı"},
-  {no:"AE-37029540-4",ad:"İSKİ-Bekar Evi-3",abone:"Bahadır Kargılı"},
+  {no:"AE-37029540-4",ad:"İSKİ-Bekar Evi-3",abone:"Bahadır Kargılı",adr:"Sultantepe Mah Selmanağa Çeşmesi Sk DiskapiNo: 25 Daire:0003 Üsküdar"},
   {no:"AE-23219685-7",ad:"İSKİ-Bekar Evi-2",abone:"Bahadır Kargılı"},
   {no:"AE-5129747-1",ad:"İSKİ-Bekar Evi-1",abone:"Mahmut Murat Kargılı"}];
 const sozDigits=no=>no.replace(/\D/g,"");
@@ -760,18 +760,26 @@ function parseFatura(text){
     let mm=/(\d{1,2})\s*[\/.\-]\s*(20\d{2})/.exec(t);if(mm&&+mm[1]>=1&&+mm[1]<=12)r.donem=`${mm[2]}-${String(+mm[1]).padStart(2,"0")}`;
     else{mm=/(20\d{2})\s*[\/.\-]\s*(\d{1,2})(?!\d)/.exec(t);if(mm&&+mm[2]>=1&&+mm[2]<=12)r.donem=`${mm[1]}-${String(+mm[2]).padStart(2,"0")}`;
       else{const ai=AY.findIndex(a=>t.includes(a)),y=/(20\d{2})/.exec(t);if(ai>=0&&y)r.donem=`${y[1]}-${String(ai+1).padStart(2,"0")}`}}}
-  if(!r.donem&&r.vade)r.donem=r.vade.slice(0,7);
+  for(let i=0;i<P.length&&!r.donem;i++)if(/(donem|bomem|fiyat)/.test(P[i])){const mm=/(?:^|\D)(20[2-9]\d)(0[1-9]|1[0-2])(?=\d?(?:\D|$))/.exec(P[i]);if(mm)r.donem=`${mm[1]}-${mm[2]}`}
+  /* İSKİ faturası bir önceki ayın tüketimidir: dönem okunamazsa fatura tarihinin (yoksa son ödeme gününün) bir önceki ayı */
+  if(!r.donem){let ft=null;for(let i=0;i<P.length&&!ft;i++)if(/(fatura|belge)\s*tarih/.test(P[i]))for(let j=i;j<=Math.min(i+1,P.length-1)&&!ft;j++)ft=parseDate(lines[j]);
+    const b=ft||r.vade;if(b){const[y,m]=b.split("-").map(Number),d=new Date(y,m-2,1);r.donem=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`}}
   /* 5) tüketim (m³) */
+  for(let i=0;i<P.length&&r.tuketim==null;i++){const mm=/toplam\s*m\S{0,2}\s*[:.]?\s*(\d+(?:[.,]\d+)?)(?!\d)/.exec(P[i]);if(mm)r.tuketim=parseFloat(mm[1].replace(",","."))}
   for(let i=0;i<P.length&&r.tuketim==null;i++)if(/tuketim/.test(P[i])){const mm=/(\d+(?:[.,]\d+)?)\s*(m3|m³|m\s*3)/.exec(P[i]+" "+(P[i+1]||""));if(mm)r.tuketim=parseFloat(mm[1].replace(",","."))}
   /* 6) adres ve abone adı: sözleşme no okunamazsa sayacı bunlardan bulmak için */
   r.adres=adresOf(lines,P);
-  const A=P.join(" ");r.aboneIp=/mahmut/.test(A)?"Mahmut Murat Kargılı":/bahad[i1]r/.test(A)?"Bahadır Kargılı":/kanaat\s*lokanta/.test(A)?"Kanaat Lokantası A.Ş.":null;
+  const A=P.join(" ");r.aboneIp=/mahmut/.test(A)?"Mahmut Murat Kargılı":/bahad[i1]r/.test(A)?"Bahadır Kargılı":/(kanaat|lokantasi)/.test(A)?"Kanaat Lokantası A.Ş.":null;
+  /* 7) ödenecek tutara eklenmiş geçmiş dönem borcu (ödenmemiş önceki fatura) */
+  r.gecmis=null;for(let i=0;i<P.length;i++)if(/gecmis\s*donem\s*borc/.test(P[i])&&!/(ctv|c1v|ciy|yiv)/.test(P[i])){const mm=/(\d{1,3}(?:[.\s]\d{3})*|\d+)[.,](\d{2})(?!\d)/.exec(lines[i].replace(/^.*?borc\S*/i,""));if(mm){const v=parseFloat(mm[1].replace(/[.\s]/g,"")+"."+mm[2]);if(v>0)r.gecmis=v}break}
   return r}
 /* adres satırlarından kelimeler, kapı no ve daire no çıkarılır */
-const ADR_STOP=new Set("mahallesi mah mahalle cadde caddesi cad sokak sokagi sok bulvari bulvar apartmani apt blok kapi daire adres adresi tesisat abone uskudar istanbul turkiye no kat".split(" "));
-const ADR_LINE=/(\bmah\b|mah\.|mahalle|\bcad\b|cad\.|cadde|\bsok\b|sok\.|sokak|\bsk\b|sk\.|bulvar|kapi\s*no|daire|\bno\s*[:.]?\s*\d)/;
+const ADR_STOP=new Set("mahallesi mah mahalle cadde caddesi cad cd sk diskapino diskapi sokak sokagi sok bulvari bulvar apartmani apt blok kapi daire adres adresi tesisat abone uskudar istanbul turkiye no kat".split(" "));
+const ADR_LINE=/(\bmah\b|mah\.|mahalle|\bcad\b|cad\.|cadde|\bsok\b|sok\.|sokak|\bsk\b|sk\.|\bcd\b|cd\.|bulvar|kapi\s*no|daire|\bno\s*[:.]?\s*\d)/;
 const ADR_SKIP=/(iski|genel\s*mud|www|kep|e-?posta|vergi\s*dai|banka|iban)/;
 function adresOf(lines,P){let idx=[];
+  const a=P.findIndex(l=>/sozle/.test(l));if(a>=0){let b=P.findIndex((l,i)=>i>a&&/(odenecek|son\s*odeme|okuma\s*bilg|v\.?\s*d\s*\/?\s*no)/.test(l));if(b<0)b=Math.min(P.length,a+8);
+    for(let i=a+1;i<b;i++)if(ADR_LINE.test(P[i]))idx.push(i);if(idx.length)return adresParse(idx.map(i=>lines[i]).join(" "))}
   P.forEach((l,i)=>{if(/adres/.test(l)&&!ADR_SKIP.test(l))idx.push(i,i+1,i+2)});
   if(!idx.length)P.forEach((l,i)=>{if(ADR_LINE.test(l)&&!ADR_SKIP.test(l))idx.push(i)});
   idx=[...new Set(idx)].filter(i=>i<P.length&&!ADR_SKIP.test(P[i])&&!/(tuketim|tutar|odeme|tarih|\bm3\b|m³|sozlesme|abone\s*no|fatura)/.test(P[i]));if(!idx.length)return null;
@@ -779,8 +787,10 @@ function adresOf(lines,P){let idx=[];
 function adresParse(t){const p=plain(t);
   let no=null,daire=null,m=/(?:kapi\s*no|\bno)\s*[:.]?\s*(\d{1,4})\s*([a-z](?![a-z:.]))?(?:\s*\/\s*(\d{1,3}))?/.exec(p);
   if(m){no=m[1]+(m[2]||"");if(m[3])daire=m[3]}
-  m=/(?:daire|\bd\s*[:.])\s*[:.]?\s*(\d{1,3})/.exec(p);if(m)daire=m[1];
-  const words=[...new Set((p.match(/[a-z]{4,}/g)||[]).filter(w=>!ADR_STOP.has(w)))].slice(0,30);
+  m=/(?:daire|\bd\s*[:.])\s*[:.]?\s*(\d{1,4})/.exec(p);if(m)daire=String(+m[1]);if(daire==="0")daire=null;
+  const tk=(p.match(/[a-z]{2,}/g)||[]),ws=tk.filter(w=>w.length>=4&&!ADR_STOP.has(w));
+  for(let i=0;i+1<tk.length;i++)if(!ADR_STOP.has(tk[i])&&!ADR_STOP.has(tk[i+1])&&(tk[i]+tk[i+1]).length>=6)ws.push(tk[i]+tk[i+1]);
+  const words=[...new Set(ws)].slice(0,30);
   if(!words.length&&!no)return null;
   return{text:t.replace(/\s+/g," ").trim().slice(0,160),words,no,daire}}
 let ADRES={};
@@ -822,13 +832,15 @@ async function scanFile(file){if(!file)return;openAdd();scanData=null;
     const {data}=await ocrWorker.recognize(canvas);step("Bitti",100);scanShow(parseFatura(data.text),data.text,url)}
   catch(e){scanMsg(`<div class="scanst bad"><div class="tt">Fatura okunamadı</div><div class="psup">${esc(e.message||e)}. İnternet bağlantınızı kontrol edip tekrar deneyin ya da bilgileri elle girin.</div></div>`)}}
 function scanShow(r,text,url){const ae=adresEsle(r);if(ae.sayac){r.sayac=ae.sayac;r.via=ae.via||"adres"}
-  scanData={soz:r.sayac?r.sayac.no:r.soz,tuketim:r.tuketim,adres:r.adres};
+  /* yedek sayaçta tüketim 0 ise ve tutar okunamadıysa tutar 0 önerilir */
+  if(r.tutar==null&&r.sayac&&r.sayac.not&&r.tuketim===0&&!r.gecmis){r.tutar=0;r.tutarTahmin=true}
+  scanData={soz:r.sayac?r.sayac.no:r.soz,tuketim:r.tuketim,adres:r.adres,gecmis:r.gecmis};
   const key=r.sayac?sayacKey(r.sayac):null;
   if(key){ptPrev=key;fillKalem(key);$("newK").hidden=true}else{ptPrev="iski";fillKalem("iski");$("newK").hidden=true}
   if(r.donem)$("pm").value=r.donem;
   if(r.vade){$("pv").value=r.vade;pvAuto=false}
   $("pn").value=r.tutar!=null?String(r.tutar):"";
-  $("pa").value=[r.sayac?"Sözleşme "+r.sayac.no:r.soz?"Sözleşme "+r.soz:"",r.tuketim!=null?r.tuketim+" m³":""].filter(Boolean).join(" · ");
+  $("pa").value=[r.sayac?"Sözleşme "+r.sayac.no:r.soz?"Sözleşme "+r.soz:"",r.tuketim!=null?r.tuketim+" m³":"",r.gecmis?"geçmiş borç "+tl(r.gecmis)+" dahil":""].filter(Boolean).join(" · ");
   const dup=key&&r.vade?payments.find(x=>x.tur===key&&x.vade===r.vade):null;
   const ok=v=>v!=null&&v!=="";const row=(l,v,w)=>`<div class="scr"><span>${l}</span><b class="${ok(v)?"":"miss"}">${ok(v)?esc(v):"okunamadı — elle girin"}</b>${w?`<small>${w}</small>`:""}</div>`;
   const opts=SAYAC.map(s=>`<option value="${esc(s.no)}"${r.sayac===s?" selected":""}>${esc(s.ad)} · ${esc(s.no)}</option>`).join("");
@@ -837,13 +849,14 @@ function scanShow(r,text,url){const ae=adresEsle(r);if(ae.sayac){r.sayac=ae.saya
     ${r.via?row("Sözleşme no",r.sayac.no,(r.via==="abone"?"Numara okunamadı; abone adından bulundu":r.via==="tuketim"?"Numara okunamadı; lokanta adresinden bulundu, tüketime göre "+(r.sayac.not?"yedek sayaç":"ana sayaç")+" seçildi":"Numara okunamadı; adres ve kapı numarasından bulundu")+(r.adres&&r.adres.text?": "+esc(r.adres.text):"")+". Sayacı kontrol edin."):row("Sözleşme no",r.soz,r.sayac?esc(r.sayac.abone):r.soz?"bu numara tanımlı sayaçlardan biri değil":"")}
     ${!r.sayac&&ae.aday.length?`<div class="scanwarn">Adrese göre olası sayaçlar: ${ae.aday.map(s=>esc(s.ad)).join(", ")}. Aşağıdan doğru olanı seçin.</div>`:""}
     <div class="scr"><span>Sayaç</span><select id="scanSayac"><option value="">— seçin —</option>${opts}</select></div>
-    ${row("Tutar",r.tutar!=null?tl(r.tutar):null,r.tutar===0?"sıfır tutarlı fatura":"")}
+    ${row("Tutar",r.tutar!=null?tl(r.tutar):null,r.tutarTahmin?"Tutar okunamadı; tüketim 0 m³ olduğu için 0 yazıldı, faturadan kontrol edin":r.tutar===0?"sıfır tutarlı fatura":"")}
     ${row("Son ödeme",r.vade?dfmt(r.vade):null)}
     ${row("Tüketim",r.tuketim!=null?r.tuketim+" m³":null,r.sayac&&r.sayac.not&&r.tuketim===0?esc(r.sayac.not):"")}
+    ${r.gecmis?`<div class="scanwarn">Ödenecek tutarın ${tl(r.gecmis)}'si <b>geçmiş dönem borcu</b> (önceki fatura ödenmemiş görünüyor). Önceki faturayı ayrıca ödendi işaretlediyseniz İSKİ'de kontrol edin.</div>`:""}
     ${dup?`<div class="scanwarn">Bu sayaç için ${dfmt(r.vade)} tarihli bir ödeme zaten var${dup.tutar!=null?" ("+tl(dup.tutar)+")":""}. Aynı faturayı ikinci kez eklemeyin.</div>`:""}
     <details><summary>Okunan metni göster</summary><pre>${esc(text)}</pre></details></div>`);
   $("scanSayac").onchange=()=>{const s=SAYAC.find(x=>x.no===$("scanSayac").value);if(!s)return;const k=sayacKey(s);if(k){ptPrev=k;fillKalem(k)}
-    scanData.soz=s.no;$("pa").value=["Sözleşme "+s.no,scanData.tuketim!=null?scanData.tuketim+" m³":""].filter(Boolean).join(" · ")};
+    scanData.soz=s.no;$("pa").value=["Sözleşme "+s.no,scanData.tuketim!=null?scanData.tuketim+" m³":"",scanData.gecmis?"geçmiş borç "+tl(scanData.gecmis)+" dahil":""].filter(Boolean).join(" · ")};
   ($("pn").value?$("pt"):$("pn")).focus()}
 $("scanOpen").onclick=$("scanIn").onclick=()=>{$("scanFile").value="";$("scanFile").click()};
 $("scanFile").onchange=e=>scanFile(e.target.files&&e.target.files[0]);
