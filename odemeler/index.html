@@ -300,7 +300,7 @@ body.viewer .wrap{-webkit-user-select:none;user-select:none;-webkit-touch-callou
     <div>
       <h1 id="homeT">Kanaat Ödemeler</h1>
       <div class="sub" id="who"></div>
-      <div class="ver"><span id="ver">Ödemeler · Sürüm 50</span> <span class="chip" id="conn" hidden></span></div>
+      <div class="ver"><span id="ver">Ödemeler · Sürüm 51</span> <span class="chip" id="conn" hidden></span></div>
     </div>
     <div class="hact"><button class="btn ghost" type="button" id="cal" aria-label="Takvime ekle"><span class="lg">Takvime ekle</span><span class="sm">Takvim</span></button><button class="btn ghost" type="button" id="helpBtn">Kılavuz</button><button class="btn ghost" type="button" id="pwBtn" aria-pressed="false">Ayarlar</button><button class="btn ghost" type="button" id="msgBtn" aria-pressed="false">Mesajlar<span class="badge" id="msgBadge" hidden></span></button><button class="btn ghost" type="button" id="logout">Çıkış</button></div>
   </header>
@@ -707,6 +707,7 @@ $("pf").addEventListener("submit",e=>{e.preventDefault();
   if(!/^\d{4}-\d{2}$/.test(ay)){toast("Dönemi kontrol edin");return}
   if(raw&&!(tutar>=0)){toast("Tutarı kontrol edin ya da boş bırakın");return}
   if(tutar===0&&sayacOfKey(tur)){toast("Ödenecek tutar 0 ₺: bu faturayı ödeme takvimine eklemenize gerek yok");return}
+  if(scanData&&scanData.dupId&&payments.some(x=>x.id===scanData.dupId)){toast("Bu fatura zaten kayıtlı görünüyor: uyarıdaki 'Mevcut kayda yaz'ı kullanın ya da 'yine de yeni kayıt ekle'yi seçin");return}
   const sy=sayacOfKey(tur),sc=scanData&&sy&&scanData.soz===sy.no?scanData:null;
   db.collection("payments").doc(uid()).set({ay,tur,acik,tutar,paid:false,...(vade?{vade}:{}),...(sy?{soz:sy.no}:{}),...(sc?{tarandi:true}:{}),addedBy:me.name,addedByUid:me.uid,addedAt:firebase.firestore.FieldValue.serverTimestamp()})
     .then(()=>toast(`${lab(tur)} eklendi`),er=>toast("Eklenemedi ("+er.code+")"));
@@ -721,6 +722,8 @@ const SAYAC=[
   {no:"AE-37029540-4",ad:"İSKİ-Bekar Evi-3",abone:"Bahadır Kargılı",adr:"Sultantepe Mah Selmanağa Çeşmesi Sk DiskapiNo: 25 Daire:0003 Üsküdar"},
   {no:"AE-23219685-7",ad:"İSKİ-Bekar Evi-2",abone:"Bahadır Kargılı"},
   {no:"AE-5129747-1",ad:"İSKİ-Bekar Evi-1",abone:"Mahmut Murat Kargılı"}];
+/* tek İGDAŞ aboneliği (lokanta) */
+const IGDAS={no:"500801149346",tn:"2003724598"};
 const sozDigits=no=>no.replace(/\D/g,"");
 const nameKey=t=>String(t||"").toLocaleLowerCase("tr-TR").replace(/[çğıöşüâîû]/g,c=>({"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u","â":"a","î":"i","û":"u"}[c])).replace(/[^a-z0-9]/g,"");
 /* sayaç → kalem anahtarı (aynı adda kalem varsa onu kullanır) */
@@ -765,7 +768,10 @@ function parseFatura(text){
       else{const ai=AY.findIndex(a=>t.includes(a)),y=/(20\d{2})/.exec(t);if(ai>=0&&y)r.donem=`${y[1]}-${String(ai+1).padStart(2,"0")}`}}}
   for(let i=0;i<P.length&&!r.donem;i++)if(/(donem|bomem|fiyat)/.test(P[i])){const mm=/(?:^|\D)(20[2-9]\d)(0[1-9]|1[0-2])(?=\d?(?:\D|$))/.exec(P[i]);if(mm)r.donem=`${mm[1]}-${mm[2]}`}
   /* İSKİ faturası bir önceki ayın tüketimidir: dönem okunamazsa fatura tarihinin (yoksa son ödeme gününün) bir önceki ayı */
-  if(!r.donem){let ft=null;for(let i=0;i<P.length&&!ft;i++)if(/(fatura|belge)\s*tarih/.test(P[i]))for(let j=i;j<=Math.min(i+1,P.length-1)&&!ft;j++)ft=parseDate(lines[j]);
+  let ft=null;for(let i=0;i<P.length&&!ft;i++)if(/(atura|belge)\s*tarih/.test(P[i]))for(let j=i;j<=Math.min(i+1,P.length-1)&&!ft;j++)ft=parseDate(lines[j]);
+  /* son ödeme günü okunamazsa: İSKİ ve İGDAŞ'ta fatura tarihinden 10 gün sonra */
+  if(!r.vade&&ft){r.vade=addDays(ft,10);r.vadeTahmin=true}
+  if(!r.donem){
     const b=ft||r.vade;if(b){const[y,m]=b.split("-").map(Number),d=new Date(y,m-2,1);r.donem=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`}}
   /* 5) tüketim (m³) */
   for(let i=0;i<P.length&&r.tuketim==null;i++){const mm=/toplam\s*m\S{0,2}\s*[:.]?\s*(\d+(?:[.,]\d+)?)(?!\d)/.exec(P[i]);if(mm)r.tuketim=parseFloat(mm[1].replace(",","."))}
@@ -775,8 +781,9 @@ function parseFatura(text){
   const A=P.join(" ");r.aboneIp=/mahmut/.test(A)?"Mahmut Murat Kargılı":/bahad[i1]r/.test(A)?"Bahadır Kargılı":/(kanaat|lokantasi)/.test(A)?"Kanaat Lokantası A.Ş.":null;
   /* 7) ödenecek tutara eklenmiş geçmiş dönem borcu (ödenmemiş önceki fatura) */
   /* 8) kurum: İSKİ mi İGDAŞ mı (İSKİ faturasının üstünde İGDAŞ reklamı olabildiği için önce İSKİ işaretlerine bakılır) */
-  r.kurum=(r.sayac||/(su\s*ve\s*kanal|su\s*faturasi|\biski\b)/.test(A))?"iski":/(igdas|dogal\s*gaz|dogalgaz|\bsm3\b|\bkwh\b)/.test(A)?"igdas":null;
-  r.igNo=null;if(r.kurum==="igdas"){const LB=[[/sozlesme\s*hesap/,"Sözleşme hesap no"],[/tesisat/,"Tesisat no"],[/abone\s*(no|numara)/,"Abone no"],[/musteri\s*(no|numara)/,"Müşteri no"],[/tekil\s*kod/,"Tekil kod"]];
+  const dgs=lines.map(l=>fixDigits(l).replace(/[^0-9]/g,"")).join("|"),igHit=dgs.includes(IGDAS.no)||dgs.includes(IGDAS.tn);
+  r.kurum=(r.sayac||/(su\s*ve\s*kanal|su\s*faturasi|\biski\b)/.test(A))?"iski":(igHit||/(igdas|dogal\s*gaz|dogalgaz|\bsm3\b|\bkwh\b)/.test(A))?"igdas":null;
+  r.igNo=null;if(r.kurum==="igdas"&&igHit)r.igNo={no:IGDAS.no,lab:"Sözleşme hesabı"};if(r.kurum==="igdas"&&!r.igNo){const LB=[[/sozlesme\s*hesap/,"Sözleşme hesap no"],[/tesisat/,"Tesisat no"],[/abone\s*(no|numara)/,"Abone no"],[/musteri\s*(no|numara)/,"Müşteri no"],[/tekil\s*kod/,"Tekil kod"]];
     for(const[k,l]of LB){if(r.igNo)break;for(let i=0;i<P.length&&!r.igNo;i++)if(k.test(P[i])){const t=fixDigits(lines[i].replace(/^.*?(no|numaras\S*|kodu?)\s*[:.]?/i,""))+" "+(lines[i+1]?fixDigits(lines[i+1]):"");const mm=/(?:^|\D)(\d{6,14})(?!\d)/.exec(t);if(mm)r.igNo={no:mm[1],lab:l}}}}
   r.gecmis=null;for(let i=0;i<P.length;i++)if(/gecmis\s*donem\s*borc/.test(P[i])&&!/(ctv|c1v|ciy|yiv)/.test(P[i])){const mm=/(\d{1,3}(?:[.\s]\d{3})*|\d+)[.,](\d{2})(?!\d)/.exec(lines[i].replace(/^.*?borc\S*/i,""));if(mm){const v=parseFloat(mm[1].replace(/[.\s]/g,"")+"."+mm[2]);if(v>0)r.gecmis=v}break}
   return r}
@@ -845,10 +852,10 @@ function scanShow(r,text,url){if(r.kurum==="igdas"&&!r.sayac)return igdasShow(r,
   const key=r.sayac?sayacKey(r.sayac):null;
   if(key){ptPrev=key;fillKalem(key);$("newK").hidden=true}else{$("newK").hidden=true}
   if(r.donem)$("pm").value=r.donem;
-  if(r.vade){$("pv").value=r.vade;pvAuto=false}
+  if(r.vade){$("pv").value=r.vade;pvAuto=false}else{$("pv").value="";pvAuto=false}
   $("pn").value=r.tutar!=null?String(r.tutar):"";
   $("pa").value=[r.sayac?"Sözleşme "+r.sayac.no:r.soz?"Sözleşme "+r.soz:"",r.gecmis?"geçmiş borç "+tl(r.gecmis)+" dahil":""].filter(Boolean).join(" · ");
-  const dup=key&&r.vade?payments.find(x=>x.tur===key&&x.vade===r.vade):null;
+  const dup=key?findDup(key,r):null;
   const ok=v=>v!=null&&v!=="";const row=(l,v,w)=>`<div class="scr"><span>${l}</span><b class="${ok(v)?"":"miss"}">${ok(v)?esc(v):"okunamadı — elle girin"}</b>${w?`<small>${w}</small>`:""}</div>`;
   const opts=SAYAC.map(s=>`<option value="${esc(s.no)}"${r.sayac===s?" selected":""}>${esc(s.ad)} · ${esc(s.no)}</option>`).join("");
   scanMsg(`<div class="scanst">
@@ -857,33 +864,46 @@ function scanShow(r,text,url){if(r.kurum==="igdas"&&!r.sayac)return igdasShow(r,
     ${!r.sayac&&ae.aday.length?`<div class="scanwarn">Adrese göre olası sayaçlar: ${ae.aday.map(s=>esc(s.ad)).join(", ")}. Aşağıdan doğru olanı seçin.</div>`:""}
     <div class="scr"><span>Sayaç</span><select id="scanSayac"><option value="">— seçin —</option>${opts}</select></div>
     ${row("Tutar",r.tutar!=null?tl(r.tutar):null,r.tutarTahmin?"Tutar okunamadı; yedek sayaç kullanılmadığı için 0 yazıldı, faturadan kontrol edin":r.tutar===0?"sıfır tutarlı fatura":"")}
-    ${row("Son ödeme",r.vade?dfmt(r.vade):null)}
+    ${row("Son ödeme",r.vade?dfmt(r.vade):null,r.vadeTahmin?"Okunamadı; fatura tarihinden 10 gün sonrası yazıldı, faturadan kontrol edin":"")}
     ${r.tutar===0?`<div class="scanzero"><b>Ödenecek tutar 0 ₺.</b> Bu faturayı ödeme takvimine eklemenize gerek yok. ${r.tutarTahmin?"Tutar okunamadı; yedek sayaç kullanılmadığı için 0 kabul edildi; faturada bir tutar yazıyorsa Tutar kutusuna onu yazıp ekleyin.":"Kapat'a basabilirsiniz."}</div>`:""}
     ${r.gecmis?`<div class="scanwarn">Ödenecek tutarın ${tl(r.gecmis)}'si <b>geçmiş dönem borcu</b> (önceki fatura ödenmemiş görünüyor). Önceki faturayı ayrıca ödendi işaretlediyseniz İSKİ'de kontrol edin.</div>`:""}
-    ${dup?`<div class="scanwarn">Bu sayaç için ${dfmt(r.vade)} tarihli bir ödeme zaten var${dup.tutar!=null?" ("+tl(dup.tutar)+")":""}. Aynı faturayı ikinci kez eklemeyin.</div>`:""}
+    ${dupHtml(dup)}
     <details><summary>Okunan metni göster</summary><pre>${esc(text)}</pre></details></div>`);
+  dupWire(dup);
   $("scanSayac").onchange=()=>{const s=SAYAC.find(x=>x.no===$("scanSayac").value);if(!s)return;const k=sayacKey(s);if(k){ptPrev=k;fillKalem(k)}
     scanData.soz=s.no;$("pa").value=["Sözleşme "+s.no,scanData.gecmis?"geçmiş borç "+tl(scanData.gecmis)+" dahil":""].filter(Boolean).join(" · ")};
   ($("pn").value?$("pt"):$("pn")).focus()}
+/* mükerrer kayıt: aynı kalemde aynı son ödeme günü ya da aynı dönem */
+function findDup(tur,r){return payments.find(x=>x.tur===tur&&((r.vade&&x.vade===r.vade)||(r.donem&&x.ay===r.donem)))||null}
+function dupHtml(d){if(!d)return"";const same=d.tutar!=null&&$("pn").value!==""&&Math.abs(d.tutar-parseFloat($("pn").value))<1;
+  return`<div class="scanwarn"><b>Bu fatura zaten kayıtlı görünüyor:</b> ${esc(lab(d.tur))} · ${esc(mfmt(d.ay))}${d.vade?" · son gün "+dfmt(d.vade):""} · ${d.tutar!=null?tl(d.tutar):"tutar girilmemiş"}${d.paid?" · <b>ödendi</b>":""}.<br>
+    ${same?"Tutar da aynı; yeni kayıt eklemenize gerek yok. <b>Kapat</b>'a basabilirsiniz.":`<button class="btn" type="button" id="dupUse" style="margin-top:8px">Mevcut kayda yaz</button> <span class="psup">tutar, son gün ve açıklama o kayda işlenir, yeni kayıt açılmaz</span>`}
+    <br><button class="link" type="button" id="dupNew" style="margin-top:6px">Bu farklı bir fatura, yine de yeni kayıt ekle</button></div>`}
+function dupWire(d){if(!d)return;scanData.dupId=d.id;
+  const n=$("dupNew");if(n)n.onclick=()=>{scanData.dupId=null;n.closest(".scanwarn").remove();toast("Ekle'ye basınca yeni kayıt açılır")};
+  const u=$("dupUse");if(u)u.onclick=async()=>{const raw=String($("pn").value).trim(),t=raw?parseFloat(raw.replace(",",".")):null;
+    if(raw&&!(t>=0)){toast("Tutarı kontrol edin");return}
+    const upd={...(t!=null?{tutar:t,tutarBy:me.name}:{}),...($("pv").value?{vade:$("pv").value,vadeBy:me.name}:{}),...($("pa").value.trim()?{acik:$("pa").value.trim()}:{})};
+    u.disabled=true;try{await db.collection("payments").doc(d.id).update(upd);toast("Mevcut kayıt güncellendi");scanData=null;scanMsg("");closeAdd();render()}catch(e){u.disabled=false;toast("Güncellenemedi ("+(e.code||e)+")")}}}
 /* İGDAŞ doğalgaz faturası: Doğalgaz kalemine eklenir, abone/tesisat numarası açıklamaya yazılır */
 function igdasShow(r,text,url){scanData={igdas:true,gecmis:r.gecmis};
   ptPrev="dogalgaz";fillKalem("dogalgaz");$("newK").hidden=true;
-  if(r.donem)$("pm").value=r.donem;if(r.vade){$("pv").value=r.vade;pvAuto=false}
+  if(r.donem)$("pm").value=r.donem;if(r.vade){$("pv").value=r.vade;pvAuto=false}else{$("pv").value="";pvAuto=false}
   $("pn").value=r.tutar!=null?String(r.tutar):"";
   $("pa").value=["İGDAŞ",r.igNo?r.igNo.lab+" "+r.igNo.no:"",r.gecmis?"geçmiş borç "+tl(r.gecmis)+" dahil":""].filter(Boolean).join(" · ");
-  const dup=r.vade?payments.find(x=>x.tur==="dogalgaz"&&x.vade===r.vade&&(!r.igNo||String(x.acik||"").includes(r.igNo.no))):null;
+  const dup=findDup("dogalgaz",r);
   const ok=v=>v!=null&&v!=="";const row=(l,v,w)=>`<div class="scr"><span>${l}</span><b class="${ok(v)?"":"miss"}">${ok(v)?esc(v):"okunamadı — elle girin"}</b>${w?`<small>${w}</small>`:""}</div>`;
   const AYN=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
   scanMsg(`<div class="scanst">
     <div class="scanhead"><img src="${url}" alt="Taranan fatura"><div><div class="tt">İGDAŞ doğalgaz faturası okundu</div><div class="psup">Bilgiler aşağıdaki forma yazıldı, kalem <b>Doğalgaz</b>. Kontrol edip <b>Ekle</b>'ye basın.</div></div></div>
     ${row(r.igNo?r.igNo.lab:"Abone / tesisat no",r.igNo?r.igNo.no:null,r.igNo?"":"Faturadaki numarayı isterseniz açıklamaya yazın")}
     ${row("Tutar",r.tutar!=null?tl(r.tutar):null)}
-    ${row("Son ödeme",r.vade?dfmt(r.vade):null)}
+    ${row("Son ödeme",r.vade?dfmt(r.vade):null,r.vadeTahmin?"Okunamadı; fatura tarihinden 10 gün sonrası yazıldı, faturadan kontrol edin":"")}
     ${row("Dönem",r.donem?AYN[+r.donem.slice(5)-1]+" "+r.donem.slice(0,4):null)}
     ${r.gecmis?`<div class="scanwarn">Ödenecek tutarın ${tl(r.gecmis)}'si <b>geçmiş dönem borcu</b> (önceki fatura ödenmemiş görünüyor). İGDAŞ'ta kontrol edin.</div>`:""}
-    ${dup?`<div class="scanwarn">Doğalgaz için ${dfmt(r.vade)} tarihli bir ödeme zaten var${dup.tutar!=null?" ("+tl(dup.tutar)+")":""}. Aynı faturayı ikinci kez eklemeyin.</div>`:""}
+    ${dupHtml(dup)}
     <details><summary>Okunan metni göster</summary><pre>${esc(text)}</pre></details></div>`);
-  ($("pn").value?$("pt"):$("pn")).focus()}
+  dupWire(dup);($("pn").value?$("pt"):$("pn")).focus()}
 $("scanOpen").onclick=$("scanIn").onclick=()=>{$("scanFile").value="";$("scanFile").click()};
 $("scanFile").onchange=e=>scanFile(e.target.files&&e.target.files[0]);
 /* eski genel "İSKİ" kalemindeki kayıtlar İSKİ-Lokanta kalemine taşınır (kalem listeden kaldırıldı) */
