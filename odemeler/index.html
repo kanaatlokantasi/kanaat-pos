@@ -299,7 +299,7 @@ body.viewer .wrap{-webkit-user-select:none;user-select:none;-webkit-touch-callou
     <div>
       <h1 id="homeT">Kanaat Ödemeler</h1>
       <div class="sub" id="who"></div>
-      <div class="ver"><span id="ver">Ödemeler · Sürüm 44</span> <span class="chip" id="conn" hidden></span></div>
+      <div class="ver"><span id="ver">Ödemeler · Sürüm 45</span> <span class="chip" id="conn" hidden></span></div>
     </div>
     <div class="hact"><button class="btn ghost" type="button" id="cal" aria-label="Takvime ekle"><span class="lg">Takvime ekle</span><span class="sm">Takvim</span></button><button class="btn ghost" type="button" id="helpBtn">Kılavuz</button><button class="btn ghost" type="button" id="pwBtn" aria-pressed="false">Ayarlar</button><button class="btn ghost" type="button" id="msgBtn" aria-pressed="false">Mesajlar<span class="badge" id="msgBadge" hidden></span></button><button class="btn ghost" type="button" id="logout">Çıkış</button></div>
   </header>
@@ -532,7 +532,7 @@ async function enter(u){
   $("who").textContent=me.name+(admin?" · yönetici":"");
   if(admin)$("wm").hidden=true;else watermark();
   unsub.push(db.collection("payments").onSnapshot({includeMetadataChanges:true},s=>{
-    const kd=s.docs.find(x=>x.id===KALEM_DOC);const nc=kd?(kd.data().items||{}):{};if(JSON.stringify(nc)!==JSON.stringify(CUSTOM)){CUSTOM=nc;fillKalem()}if(!s.metadata.fromCache)ensureSayac();
+    const kd=s.docs.find(x=>x.id===KALEM_DOC);const nc=kd?(kd.data().items||{}):{};ADRES=(kd&&kd.data().adres)||{};if(JSON.stringify(nc)!==JSON.stringify(CUSTOM)){CUSTOM=nc;fillKalem()}if(!s.metadata.fromCache)ensureSayac();
     const prevPaid=liveSeen?Object.fromEntries(payments.map(x=>[x.id,!!x.paid])):null;
     payments=s.docs.filter(x=>x.id!==SERIES_DOC&&x.id!==KALEM_DOC).map(x=>({id:x.id,...x.data()}));
     /* uygulama açıkken başka birinin eklediği ya da ödendi işaretlediği ödemeyi hemen göster */
@@ -707,11 +707,13 @@ $("pf").addEventListener("submit",e=>{e.preventDefault();
   const sy=sayacOfKey(tur),sc=scanData&&sy&&scanData.soz===sy.no?scanData:null;
   db.collection("payments").doc(uid()).set({ay,tur,acik,tutar,paid:false,...(vade?{vade}:{}),...(sy?{soz:sy.no}:{}),...(sc&&sc.tuketim!=null?{tuketim:sc.tuketim,tarandi:true}:{}),addedBy:me.name,addedByUid:me.uid,addedAt:firebase.firestore.FieldValue.serverTimestamp()})
     .then(()=>toast(`${lab(tur)} eklendi`),er=>toast("Eklenemedi ("+er.code+")"));
+  /* taranan faturanın adresi bu sayaca kaydedilir; sonraki faturada numara okunamazsa sayaç adresten bulunur */
+  if(sy&&scanData&&scanData.adres){const ad=scanData.adres;ADRES={...ADRES,[sy.no]:ad};db.collection("payments").doc(KALEM_DOC).set({adres:{[sy.no]:ad}},{merge:true}).catch(()=>{})}
   $("pa").value="";$("pn").value="";$("pv").value="";pvAuto=false;pvDefault();scanData=null;scanMsg("");filter="open";closeAdd();render()});
 /* ---------- İSKİ sayaçları: her sözleşme numarası ayrı bir ödeme kalemi ---------- */
 const SAYAC=[
-  {no:"AE-7543182-5",ad:"İSKİ-Lokanta",abone:"Kanaat Lokantası A.Ş."},
-  {no:"AE-7543267-4",ad:"İSKİ-Lokanta (yedek sayaç)",abone:"Kanaat Lokantası A.Ş.",not:"Genellikle kullanılmıyor, tüketim çoğu ay sıfır."},
+  {no:"AE-7543182-5",ad:"İSKİ-Lokanta",abone:"Kanaat Lokantası A.Ş.",adr:"Sultantepe Mah. Selmanipak Cad. No:9 Üsküdar"},
+  {no:"AE-7543267-4",ad:"İSKİ-Lokanta (yedek sayaç)",abone:"Kanaat Lokantası A.Ş.",adr:"Sultantepe Mah. Selmanipak Cad. No:9 Üsküdar",not:"Genellikle kullanılmıyor, tüketim çoğu ay sıfır."},
   {no:"AE-59635729-3",ad:"İSKİ-Çamaşırhane",abone:"Bahadır Kargılı"},
   {no:"AE-37029540-4",ad:"İSKİ-Bekar Evi-3",abone:"Bahadır Kargılı"},
   {no:"AE-23219685-7",ad:"İSKİ-Bekar Evi-2",abone:"Bahadır Kargılı"},
@@ -761,7 +763,44 @@ function parseFatura(text){
   if(!r.donem&&r.vade)r.donem=r.vade.slice(0,7);
   /* 5) tüketim (m³) */
   for(let i=0;i<P.length&&r.tuketim==null;i++)if(/tuketim/.test(P[i])){const mm=/(\d+(?:[.,]\d+)?)\s*(m3|m³|m\s*3)/.exec(P[i]+" "+(P[i+1]||""));if(mm)r.tuketim=parseFloat(mm[1].replace(",","."))}
+  /* 6) adres ve abone adı: sözleşme no okunamazsa sayacı bunlardan bulmak için */
+  r.adres=adresOf(lines,P);
+  const A=P.join(" ");r.aboneIp=/mahmut/.test(A)?"Mahmut Murat Kargılı":/bahad[i1]r/.test(A)?"Bahadır Kargılı":/kanaat\s*lokanta/.test(A)?"Kanaat Lokantası A.Ş.":null;
   return r}
+/* adres satırlarından kelimeler, kapı no ve daire no çıkarılır */
+const ADR_STOP=new Set("mahallesi mah mahalle cadde caddesi cad sokak sokagi sok bulvari bulvar apartmani apt blok kapi daire adres adresi tesisat abone uskudar istanbul turkiye no kat".split(" "));
+const ADR_LINE=/(\bmah\b|mah\.|mahalle|\bcad\b|cad\.|cadde|\bsok\b|sok\.|sokak|\bsk\b|sk\.|bulvar|kapi\s*no|daire|\bno\s*[:.]?\s*\d)/;
+const ADR_SKIP=/(iski|genel\s*mud|www|kep|e-?posta|vergi\s*dai|banka|iban)/;
+function adresOf(lines,P){let idx=[];
+  P.forEach((l,i)=>{if(/adres/.test(l)&&!ADR_SKIP.test(l))idx.push(i,i+1,i+2)});
+  if(!idx.length)P.forEach((l,i)=>{if(ADR_LINE.test(l)&&!ADR_SKIP.test(l))idx.push(i)});
+  idx=[...new Set(idx)].filter(i=>i<P.length&&!ADR_SKIP.test(P[i])&&!/(tuketim|tutar|odeme|tarih|\bm3\b|m³|sozlesme|abone\s*no|fatura)/.test(P[i]));if(!idx.length)return null;
+  return adresParse(idx.map(i=>lines[i]).join(" "))}
+function adresParse(t){const p=plain(t);
+  let no=null,daire=null,m=/(?:kapi\s*no|\bno)\s*[:.]?\s*(\d{1,4})\s*([a-z](?![a-z:.]))?(?:\s*\/\s*(\d{1,3}))?/.exec(p);
+  if(m){no=m[1]+(m[2]||"");if(m[3])daire=m[3]}
+  m=/(?:daire|\bd\s*[:.])\s*[:.]?\s*(\d{1,3})/.exec(p);if(m)daire=m[1];
+  const words=[...new Set((p.match(/[a-z]{4,}/g)||[]).filter(w=>!ADR_STOP.has(w)))].slice(0,30);
+  if(!words.length&&!no)return null;
+  return{text:t.replace(/\s+/g," ").trim().slice(0,160),words,no,daire}}
+let ADRES={};
+const adresOfSayac=s=>(ADRES[s.no]&&ADRES[s.no].words?ADRES[s.no]:null)||(s.adr?adresParse(s.adr):null);
+/* sözleşme no okunamadıysa: adres + kapı/daire no + abone adına göre sayaç tahmini */
+function adresEsle(r){if(r.sayac)return{sayac:null,aday:[]};
+  let pool=SAYAC;if(r.aboneIp){const f=SAYAC.filter(s=>s.abone===r.aboneIp);if(f.length)pool=f}
+  if(r.aboneIp&&pool.length===1)return{sayac:pool[0],aday:[],via:"abone"};
+  /* lokantanın iki sayacı aynı adreste: yedek sayacın tüketimi genellikle sıfırdır */
+  const lok=x=>x.abone==="Kanaat Lokantası A.Ş.";
+  if(r.aboneIp&&pool.every(lok)&&r.tuketim!=null)return{sayac:pool.find(x=>(r.tuketim===0)===!!x.not),aday:[],via:"tuketim"};
+  if(!r.adres)return{sayac:null,aday:r.aboneIp?pool:[]};
+  const a=r.adres,sc=pool.map(s=>{const b=adresOfSayac(s);if(!b)return{s,p:-99};
+    let p=b.words.filter(w=>a.words.includes(w)).length;
+    if(a.no&&b.no)p+=a.no===b.no?3:-3;if(a.daire&&b.daire)p+=a.daire===b.daire?3:-5;return{s,p}}).sort((x,y)=>y.p-x.p);
+  let top=sc.filter(x=>x.p>=3&&x.p===sc[0].p);
+  if(top.length===2&&top.every(x=>lok(x.s))&&r.tuketim!=null){const t=top.find(x=>(r.tuketim===0)===!!x.s.not),o=sc.find(x=>!top.includes(x));if(!o||t.p-o.p>=2)return{sayac:t.s,aday:[],via:"tuketim"}}
+  const second=sc.find(x=>!top.includes(x));
+  if(top.length===1&&(!second||top[0].p-second.p>=2))return{sayac:top[0].s,aday:[],via:"adres"};
+  return{sayac:null,aday:(top.length?top:sc.filter(x=>x.p>0)).map(x=>x.s).slice(0,3).concat(pool.length<=3&&r.aboneIp?pool:[]).filter((x,i,l)=>l.indexOf(x)===i)}}
 
 /* ---------- kamerayla fatura tarama (Tesseract, telefonda çalışır; görüntü sunucuya gönderilmez) ---------- */
 let ocrWorker=null,scanData=null;
@@ -782,19 +821,21 @@ async function scanFile(file){if(!file)return;openAdd();scanData=null;
     if(!ocrWorker)ocrWorker=await Tesseract.createWorker("tur",1,{logger:m=>{if(m.status==="recognizing text")step("Yazılar okunuyor",20+m.progress*75);else if(/load|init/.test(m.status||""))step("Okuyucu hazırlanıyor",10+(m.progress||0)*10)}});
     const {data}=await ocrWorker.recognize(canvas);step("Bitti",100);scanShow(parseFatura(data.text),data.text,url)}
   catch(e){scanMsg(`<div class="scanst bad"><div class="tt">Fatura okunamadı</div><div class="psup">${esc(e.message||e)}. İnternet bağlantınızı kontrol edip tekrar deneyin ya da bilgileri elle girin.</div></div>`)}}
-function scanShow(r,text,url){scanData={soz:r.soz,tuketim:r.tuketim};
+function scanShow(r,text,url){const ae=adresEsle(r);if(ae.sayac){r.sayac=ae.sayac;r.via=ae.via||"adres"}
+  scanData={soz:r.sayac?r.sayac.no:r.soz,tuketim:r.tuketim,adres:r.adres};
   const key=r.sayac?sayacKey(r.sayac):null;
-  if(key){ptPrev=key;fillKalem(key);$("newK").hidden=true}
+  if(key){ptPrev=key;fillKalem(key);$("newK").hidden=true}else{ptPrev="iski";fillKalem("iski");$("newK").hidden=true}
   if(r.donem)$("pm").value=r.donem;
   if(r.vade){$("pv").value=r.vade;pvAuto=false}
   $("pn").value=r.tutar!=null?String(r.tutar):"";
-  $("pa").value=[r.soz?"Sözleşme "+r.soz:"",r.tuketim!=null?r.tuketim+" m³":""].filter(Boolean).join(" · ");
+  $("pa").value=[r.sayac?"Sözleşme "+r.sayac.no:r.soz?"Sözleşme "+r.soz:"",r.tuketim!=null?r.tuketim+" m³":""].filter(Boolean).join(" · ");
   const dup=key&&r.vade?payments.find(x=>x.tur===key&&x.vade===r.vade):null;
   const ok=v=>v!=null&&v!=="";const row=(l,v,w)=>`<div class="scr"><span>${l}</span><b class="${ok(v)?"":"miss"}">${ok(v)?esc(v):"okunamadı — elle girin"}</b>${w?`<small>${w}</small>`:""}</div>`;
   const opts=SAYAC.map(s=>`<option value="${esc(s.no)}"${r.sayac===s?" selected":""}>${esc(s.ad)} · ${esc(s.no)}</option>`).join("");
   scanMsg(`<div class="scanst">
-    <div class="scanhead"><img src="${url}" alt="Taranan fatura"><div><div class="tt">${r.sayac?"Fatura okundu":"Fatura okundu, sayaç eşleşmedi"}</div><div class="psup">Bilgiler aşağıdaki forma yazıldı. Kontrol edip <b>Ekle</b>'ye basın.</div></div></div>
-    ${row("Sözleşme no",r.soz,r.sayac?esc(r.sayac.abone):r.soz?"bu numara tanımlı sayaçlardan biri değil":"")}
+    <div class="scanhead"><img src="${url}" alt="Taranan fatura"><div><div class="tt">${r.via?(r.via==="abone"?"Fatura abone adından eşleştirildi":"Fatura adresten eşleştirildi"):r.sayac?"Fatura okundu":"Fatura okundu, sayaç eşleşmedi"}</div><div class="psup">Bilgiler aşağıdaki forma yazıldı. Kontrol edip <b>Ekle</b>'ye basın.</div></div></div>
+    ${r.via?row("Sözleşme no",r.sayac.no,(r.via==="abone"?"Numara okunamadı; abone adından bulundu":r.via==="tuketim"?"Numara okunamadı; lokanta adresinden bulundu, tüketime göre "+(r.sayac.not?"yedek sayaç":"ana sayaç")+" seçildi":"Numara okunamadı; adres ve kapı numarasından bulundu")+(r.adres&&r.adres.text?": "+esc(r.adres.text):"")+". Sayacı kontrol edin."):row("Sözleşme no",r.soz,r.sayac?esc(r.sayac.abone):r.soz?"bu numara tanımlı sayaçlardan biri değil":"")}
+    ${!r.sayac&&ae.aday.length?`<div class="scanwarn">Adrese göre olası sayaçlar: ${ae.aday.map(s=>esc(s.ad)).join(", ")}. Aşağıdan doğru olanı seçin.</div>`:""}
     <div class="scr"><span>Sayaç</span><select id="scanSayac"><option value="">— seçin —</option>${opts}</select></div>
     ${row("Tutar",r.tutar!=null?tl(r.tutar):null,r.tutar===0?"sıfır tutarlı fatura":"")}
     ${row("Son ödeme",r.vade?dfmt(r.vade):null)}
@@ -1124,7 +1165,7 @@ function guideSteps(){
    d:`<div class="drow"><div><div class="pname">Ekmek</div><div class="psup">Kasım 2026 ekmek</div></div><div class="r"><span class="amt tap">05.11.2026</span><span class="chip">12 gün kaldı</span></div></div>`},
   {t:"Yeni ödeme ekleyin",p:`<b>+ Ödeme ekle</b> düğmesine basın, açılan bölümü sırayla doldurun. Ödeme eklenince bölüm kendiliğinden kapanır.`,
    l:[`<b>Kalem:</b> listeden seçin (Banka maaşları, Et, KDV, Kredi kartları, SGK…). Listede yoksa en alttaki <b>+ Yeni kalem…</b>yi seçip adını yazın; bir kez eklenen kalem herkesin listesinde kalır.`,`<b>Dönem:</b> ödemenin ait olduğu ay.`,`<b>Son ödeme tarihi:</b> maaş, kira, et, kaymak gibi kalemlerde sıradaki tarihle kendiliğinden dolar (hiç geçmiş bir gün gelmez); gerekirse değiştirin.`,`<b>Açıklama:</b> kısa bir not, ör. "Ekim 2026 KDV".`,`<b>Tutar:</b> belli değilse boş bırakın, sonra girersiniz.`,`Son olarak <b>Ekle</b>'ye basın.`]},
-  {t:"Su faturasını kamerayla ekleyin",p:`İSKİ faturası gelince <b>Fatura tara</b>'ya basın ve faturanın fotoğrafını çekin. Uygulama sözleşme numarasını okuyup faturayı doğru sayaca bağlar: Lokanta, Lokanta (yedek sayaç), Çamaşırhane, Bekar Evi-1, -2, -3. Tutar, son ödeme günü ve tüketim forma yazılır; kontrol edip <b>Ekle</b>'ye basın. Okunamayan bilgiyi elle düzeltin. Sıfır tutarlı faturalar da eklenebilir. Fotoğraf telefonda okunur, hiçbir yere kaydedilmez.`,
+  {t:"Su faturasını kamerayla ekleyin",p:`İSKİ faturası gelince <b>Fatura tara</b>'ya basın ve faturanın fotoğrafını çekin. Uygulama sözleşme numarasını okuyup faturayı doğru sayaca bağlar; numara okunamazsa adres, kapı ve daire numarasından bulur: Lokanta, Lokanta (yedek sayaç), Çamaşırhane, Bekar Evi-1, -2, -3. Tutar, son ödeme günü ve tüketim forma yazılır; kontrol edip <b>Ekle</b>'ye basın. Okunamayan bilgiyi elle düzeltin. Sıfır tutarlı faturalar da eklenebilir. Fotoğraf telefonda okunur, hiçbir yere kaydedilmez.`,
    d:`<div class="drow"><div><div class="pname">İSKİ-Çamaşırhane</div><div class="psup">Sözleşme AE-59635729-3 · 28 m³</div></div><div class="r"><span class="chip">15.12</span><b class="mono">1.848,66 ₺</b></div></div>`},
   {t:"Düzenli ödemeler kendiliğinden gelir",p:`Aşağıdakiler yaklaşan 35 gün için listeye kendiliğinden eklenir. Bunları <b>elle eklemeyin</b>, yoksa çift kayıt olur. Sadece tutarlarını girin.`,
    l:[`<b>Her ayın 1'i:</b> Kira, Turkcell`,`<b>Her ayın 5'i:</b> Benzin, Ekmek, Yoğurt, Taşkesti su`,`<b>14 günde bir perşembe:</b> Et`,`<b>15 günde bir:</b> Kaymak`]},
