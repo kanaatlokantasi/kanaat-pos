@@ -300,7 +300,7 @@ body.viewer .wrap{-webkit-user-select:none;user-select:none;-webkit-touch-callou
     <div>
       <h1 id="homeT">Kanaat Ödemeler</h1>
       <div class="sub" id="who"></div>
-      <div class="ver"><span id="ver">Ödemeler · Sürüm 48</span> <span class="chip" id="conn" hidden></span></div>
+      <div class="ver"><span id="ver">Ödemeler · Sürüm 49</span> <span class="chip" id="conn" hidden></span></div>
     </div>
     <div class="hact"><button class="btn ghost" type="button" id="cal" aria-label="Takvime ekle"><span class="lg">Takvime ekle</span><span class="sm">Takvim</span></button><button class="btn ghost" type="button" id="helpBtn">Kılavuz</button><button class="btn ghost" type="button" id="pwBtn" aria-pressed="false">Ayarlar</button><button class="btn ghost" type="button" id="msgBtn" aria-pressed="false">Mesajlar<span class="badge" id="msgBadge" hidden></span></button><button class="btn ghost" type="button" id="logout">Çıkış</button></div>
   </header>
@@ -708,7 +708,7 @@ $("pf").addEventListener("submit",e=>{e.preventDefault();
   if(raw&&!(tutar>=0)){toast("Tutarı kontrol edin ya da boş bırakın");return}
   if(tutar===0&&sayacOfKey(tur)){toast("Ödenecek tutar 0 ₺: bu faturayı ödeme takvimine eklemenize gerek yok");return}
   const sy=sayacOfKey(tur),sc=scanData&&sy&&scanData.soz===sy.no?scanData:null;
-  db.collection("payments").doc(uid()).set({ay,tur,acik,tutar,paid:false,...(vade?{vade}:{}),...(sy?{soz:sy.no}:{}),...(sc&&sc.tuketim!=null?{tuketim:sc.tuketim,tarandi:true}:{}),addedBy:me.name,addedByUid:me.uid,addedAt:firebase.firestore.FieldValue.serverTimestamp()})
+  db.collection("payments").doc(uid()).set({ay,tur,acik,tutar,paid:false,...(vade?{vade}:{}),...(sy?{soz:sy.no}:{}),...(sc?{tarandi:true}:{}),addedBy:me.name,addedByUid:me.uid,addedAt:firebase.firestore.FieldValue.serverTimestamp()})
     .then(()=>toast(`${lab(tur)} eklendi`),er=>toast("Eklenemedi ("+er.code+")"));
   /* taranan faturanın adresi bu sayaca kaydedilir; sonraki faturada numara okunamazsa sayaç adresten bulunur */
   if(sy&&scanData&&scanData.adres){const ad=scanData.adres;ADRES={...ADRES,[sy.no]:ad};db.collection("payments").doc(KALEM_DOC).set({adres:{[sy.no]:ad}},{merge:true}).catch(()=>{})}
@@ -843,7 +843,7 @@ function scanShow(r,text,url){const ae=adresEsle(r);if(ae.sayac){r.sayac=ae.saya
   if(r.donem)$("pm").value=r.donem;
   if(r.vade){$("pv").value=r.vade;pvAuto=false}
   $("pn").value=r.tutar!=null?String(r.tutar):"";
-  $("pa").value=[r.sayac?"Sözleşme "+r.sayac.no:r.soz?"Sözleşme "+r.soz:"",r.tuketim!=null?r.tuketim+" m³":"",r.gecmis?"geçmiş borç "+tl(r.gecmis)+" dahil":""].filter(Boolean).join(" · ");
+  $("pa").value=[r.sayac?"Sözleşme "+r.sayac.no:r.soz?"Sözleşme "+r.soz:"",r.gecmis?"geçmiş borç "+tl(r.gecmis)+" dahil":""].filter(Boolean).join(" · ");
   const dup=key&&r.vade?payments.find(x=>x.tur===key&&x.vade===r.vade):null;
   const ok=v=>v!=null&&v!=="";const row=(l,v,w)=>`<div class="scr"><span>${l}</span><b class="${ok(v)?"":"miss"}">${ok(v)?esc(v):"okunamadı — elle girin"}</b>${w?`<small>${w}</small>`:""}</div>`;
   const opts=SAYAC.map(s=>`<option value="${esc(s.no)}"${r.sayac===s?" selected":""}>${esc(s.ad)} · ${esc(s.no)}</option>`).join("");
@@ -852,15 +852,14 @@ function scanShow(r,text,url){const ae=adresEsle(r);if(ae.sayac){r.sayac=ae.saya
     ${r.via?row("Sözleşme no",r.sayac.no,(r.via==="abone"?"Numara okunamadı; abone adından bulundu":r.via==="tuketim"?"Numara okunamadı; lokanta adresinden bulundu, tüketime göre "+(r.sayac.not?"yedek sayaç":"ana sayaç")+" seçildi":"Numara okunamadı; adres ve kapı numarasından bulundu")+(r.adres&&r.adres.text?": "+esc(r.adres.text):"")+". Sayacı kontrol edin."):row("Sözleşme no",r.soz,r.sayac?esc(r.sayac.abone):r.soz?"bu numara tanımlı sayaçlardan biri değil":"")}
     ${!r.sayac&&ae.aday.length?`<div class="scanwarn">Adrese göre olası sayaçlar: ${ae.aday.map(s=>esc(s.ad)).join(", ")}. Aşağıdan doğru olanı seçin.</div>`:""}
     <div class="scr"><span>Sayaç</span><select id="scanSayac"><option value="">— seçin —</option>${opts}</select></div>
-    ${row("Tutar",r.tutar!=null?tl(r.tutar):null,r.tutarTahmin?"Tutar okunamadı; tüketim 0 m³ olduğu için 0 yazıldı, faturadan kontrol edin":r.tutar===0?"sıfır tutarlı fatura":"")}
+    ${row("Tutar",r.tutar!=null?tl(r.tutar):null,r.tutarTahmin?"Tutar okunamadı; yedek sayaç kullanılmadığı için 0 yazıldı, faturadan kontrol edin":r.tutar===0?"sıfır tutarlı fatura":"")}
     ${row("Son ödeme",r.vade?dfmt(r.vade):null)}
-    ${row("Tüketim",r.tuketim!=null?r.tuketim+" m³":null,r.sayac&&r.sayac.not&&r.tuketim===0?esc(r.sayac.not):"")}
-    ${r.tutar===0?`<div class="scanzero"><b>Ödenecek tutar 0 ₺.</b> Bu faturayı ödeme takvimine eklemenize gerek yok. ${r.tutarTahmin?"Tutar okunamadığı için tüketime (0 m³) bakılarak 0 kabul edildi; faturada bir tutar yazıyorsa Tutar kutusuna onu yazıp ekleyin.":"Kapat'a basabilirsiniz."}</div>`:""}
+    ${r.tutar===0?`<div class="scanzero"><b>Ödenecek tutar 0 ₺.</b> Bu faturayı ödeme takvimine eklemenize gerek yok. ${r.tutarTahmin?"Tutar okunamadı; yedek sayaç kullanılmadığı için 0 kabul edildi; faturada bir tutar yazıyorsa Tutar kutusuna onu yazıp ekleyin.":"Kapat'a basabilirsiniz."}</div>`:""}
     ${r.gecmis?`<div class="scanwarn">Ödenecek tutarın ${tl(r.gecmis)}'si <b>geçmiş dönem borcu</b> (önceki fatura ödenmemiş görünüyor). Önceki faturayı ayrıca ödendi işaretlediyseniz İSKİ'de kontrol edin.</div>`:""}
     ${dup?`<div class="scanwarn">Bu sayaç için ${dfmt(r.vade)} tarihli bir ödeme zaten var${dup.tutar!=null?" ("+tl(dup.tutar)+")":""}. Aynı faturayı ikinci kez eklemeyin.</div>`:""}
     <details><summary>Okunan metni göster</summary><pre>${esc(text)}</pre></details></div>`);
   $("scanSayac").onchange=()=>{const s=SAYAC.find(x=>x.no===$("scanSayac").value);if(!s)return;const k=sayacKey(s);if(k){ptPrev=k;fillKalem(k)}
-    scanData.soz=s.no;$("pa").value=["Sözleşme "+s.no,scanData.tuketim!=null?scanData.tuketim+" m³":"",scanData.gecmis?"geçmiş borç "+tl(scanData.gecmis)+" dahil":""].filter(Boolean).join(" · ")};
+    scanData.soz=s.no;$("pa").value=["Sözleşme "+s.no,scanData.gecmis?"geçmiş borç "+tl(scanData.gecmis)+" dahil":""].filter(Boolean).join(" · ")};
   ($("pn").value?$("pt"):$("pn")).focus()}
 $("scanOpen").onclick=$("scanIn").onclick=()=>{$("scanFile").value="";$("scanFile").click()};
 $("scanFile").onchange=e=>scanFile(e.target.files&&e.target.files[0]);
@@ -1190,8 +1189,8 @@ function guideSteps(){
    d:`<div class="drow"><div><div class="pname">Ekmek</div><div class="psup">Kasım 2026 ekmek</div></div><div class="r"><span class="amt tap">05.11.2026</span><span class="chip">12 gün kaldı</span></div></div>`},
   {t:"Yeni ödeme ekleyin",p:`<b>+ Ödeme ekle</b> düğmesine basın, açılan bölümü sırayla doldurun. Ödeme eklenince bölüm kendiliğinden kapanır.`,
    l:[`<b>Kalem:</b> listeden seçin (Banka maaşları, Et, KDV, Kredi kartları, SGK…). Listede yoksa en alttaki <b>+ Yeni kalem…</b>yi seçip adını yazın; bir kez eklenen kalem herkesin listesinde kalır.`,`<b>Dönem:</b> ödemenin ait olduğu ay.`,`<b>Son ödeme tarihi:</b> maaş, kira, et, kaymak gibi kalemlerde sıradaki tarihle kendiliğinden dolar (hiç geçmiş bir gün gelmez); gerekirse değiştirin.`,`<b>Açıklama:</b> kısa bir not, ör. "Ekim 2026 KDV".`,`<b>Tutar:</b> belli değilse boş bırakın, sonra girersiniz.`,`Son olarak <b>Ekle</b>'ye basın.`]},
-  {t:"Su faturasını kamerayla ekleyin",p:`İSKİ faturası gelince <b>Fatura tara</b>'ya basın ve faturanın fotoğrafını çekin. Uygulama sözleşme numarasını okuyup faturayı doğru sayaca bağlar; numara okunamazsa adres, kapı ve daire numarasından bulur: Lokanta, Lokanta (yedek sayaç), Çamaşırhane, Bekar Evi-1, -2, -3. Tutar, son ödeme günü ve tüketim forma yazılır; kontrol edip <b>Ekle</b>'ye basın. Okunamayan bilgiyi elle düzeltin. Ödenecek tutarı 0 ₺ olan faturalar takvime eklenmez; uygulama bunu tarama sonrası söyler. Fotoğraf telefonda okunur, hiçbir yere kaydedilmez.`,
-   d:`<div class="drow"><div><div class="pname">İSKİ-Çamaşırhane</div><div class="psup">Sözleşme AE-59635729-3 · 28 m³</div></div><div class="r"><span class="chip">15.12</span><b class="mono">1.848,66 ₺</b></div></div>`},
+  {t:"Su faturasını kamerayla ekleyin",p:`İSKİ faturası gelince <b>Fatura tara</b>'ya basın ve faturanın fotoğrafını çekin. Uygulama sözleşme numarasını okuyup faturayı doğru sayaca bağlar; numara okunamazsa adres, kapı ve daire numarasından bulur: Lokanta, Lokanta (yedek sayaç), Çamaşırhane, Bekar Evi-1, -2, -3. Tutar ve son ödeme günü forma yazılır; kontrol edip <b>Ekle</b>'ye basın. Okunamayan bilgiyi elle düzeltin. Ödenecek tutarı 0 ₺ olan faturalar takvime eklenmez; uygulama bunu tarama sonrası söyler. Fotoğraf telefonda okunur, hiçbir yere kaydedilmez.`,
+   d:`<div class="drow"><div><div class="pname">İSKİ-Çamaşırhane</div><div class="psup">Sözleşme AE-59635729-3 · Bahadır Kargılı</div></div><div class="r"><span class="chip">15.12</span><b class="mono">1.848,66 ₺</b></div></div>`},
   {t:"Düzenli ödemeler kendiliğinden gelir",p:`Aşağıdakiler yaklaşan 35 gün için listeye kendiliğinden eklenir. Bunları <b>elle eklemeyin</b>, yoksa çift kayıt olur. Sadece tutarlarını girin.`,
    l:[`<b>Her ayın 1'i:</b> Kira, Turkcell`,`<b>Her ayın 5'i:</b> Benzin, Ekmek, Yoğurt, Taşkesti su`,`<b>14 günde bir perşembe:</b> Et`,`<b>15 günde bir:</b> Kaymak`]},
   {t:"Listeyi süzün",p:`Liste başlığının yanındaki düğmelerle <b>Bekleyen</b>, <b>Ödenen</b> ya da <b>Tümü</b>'nü görebilirsiniz. Uygulama her açıldığında "Bekleyen"le başlar.`,
