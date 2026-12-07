@@ -113,9 +113,11 @@ footer a{color:var(--green)}
 .sheet button[aria-current=true]{color:var(--green);font-weight:600}
 .flag{font-size:22px;margin-inline-end:12px;vertical-align:-2px}
 .sheet button span.en{color:var(--muted);font-size:13px}
-.photo{align-items:center;padding:16px}
+.photo{align-items:flex-start;padding:calc(58px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.photo figure{margin:auto 0!important}
+#pclose{position:fixed;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;z-index:21;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font:400 30px/44px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .photo figure{margin:0;max-width:560px;width:100%;background:var(--card);border-radius:16px;overflow:hidden}
-.photo img{width:100%;max-height:70vh;object-fit:cover;display:block}
+.photo img{width:100%;max-height:56vh;object-fit:cover;display:block}
 .photo figcaption{padding:12px 16px 16px;display:flex;align-items:center;gap:12px}
 #snowcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:82}
 #snowcard{position:fixed;left:50%;top:18%;transform:translate(-50%,-12px);z-index:81;width:min(88vw,360px);padding:18px 18px 16px;border-radius:20px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(20,40,70,.25);color:#1c2a44;text-align:center;opacity:0;transition:opacity .6s,transform .6s}
@@ -440,7 +442,7 @@ body.searching #menu{min-height:100vh}
 <button class="cartbar hide" id="cartbar" type="button"></button>
 <div class="cart" id="cart" role="dialog" aria-modal="true"><div class="csheet"><button class="cx" id="cartx" type="button" aria-label="×">×</button><div id="cartbody"></div></div></div>
 <div id="waiter" class="hide"></div>
-<div class="ov photo" id="photov" role="dialog" aria-modal="true">
+<div class="ov photo" id="photov" role="dialog" aria-modal="true"><button type="button" id="pclose" aria-label="×">×</button>
   <figure><img id="pimg" alt=""><figcaption><div class="ptxt"><b id="pname"></b><span id="pdesc"></span></div><button class="say psay hide" id="psay" type="button" aria-label="🔊"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg></button></figcaption><div class="ppair hide" id="ppair"></div></figure>
 </div>
 
