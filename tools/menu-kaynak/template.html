@@ -1651,7 +1651,7 @@ function snowGo(){
   const close=()=>{card.classList.remove("on");setTimeout(()=>card.remove(),600)};
   card.querySelector(".x").onclick=close;
   const db=card.querySelector(".d");if(db)db.onclick=()=>{close();ST.add("snowtap");const e=document.querySelector(`.item[data-id="${it.id}"] .ph`);if(e){e.scrollIntoView({block:"center"});setTimeout(()=>e.click(),350)}};
-  setTimeout(()=>card.classList.add("on"),rm?100:900);setTimeout(close,rm?7000:9500);
+  setTimeout(()=>card.classList.add("on"),rm?100:900);setTimeout(close,18000);
   ST.add("snow");
   if(rm){cv.remove();return}
   const ctx=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1);let W,H;
