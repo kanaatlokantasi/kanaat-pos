@@ -272,8 +272,12 @@ window.kartOpen=async function(){if(busy)return;busy=true;css();ST.add("kartOpen
   if(mt){try{const vs=cv.captureStream(30);let tracks=[...vs.getVideoTracks()];let au=null;
       if(ac){au=await audioGraph(ac,DESIGNS[di].sfx,its.length);tracks=tracks.concat(au.dst.stream.getAudioTracks())}
       rec=new MediaRecorder(new MediaStream(tracks),{mimeType:mt,videoBitsPerSecond:4e6});const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-      const done=new Promise(r=>rec.onstop=r);rec.start(250);const t0=performance.now();if(au)au.start(ac.currentTime+.05);
-      await new Promise(res=>{(function fr(){if(!alive)return res();const t=(performance.now()-t0)/1000;draw(ctx,t);bar.style.width=Math.min(100,t/DUR*100)+"%";if(t<DUR)requestAnimationFrame(fr);else res()})()});
+      const done=new Promise(r=>rec.onstop=r);
+      const cov=off(RW,RH),cx=cov.getContext("2d");draw(cx,10);const CV=.5,FD=.35,PRE=CV+FD;
+      rec.start(250);const t0=performance.now();if(au)au.start(ac.currentTime+PRE+.05);
+      await new Promise(res=>{(function fr(){if(!alive)return res();const T=(performance.now()-t0)/1000;
+        if(T<CV){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(cov,0,0)}else{draw(ctx,Math.max(0,T-PRE));if(T<PRE){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1-(T-CV)/FD;ctx.drawImage(cov,0,0);ctx.globalAlpha=1}}
+        bar.style.width=Math.min(100,T/(DUR+PRE)*100)+"%";if(T<DUR+PRE)requestAnimationFrame(fr);else res()})()});
       if(!alive)return;rec.stop();await done;const ext=mt.includes("mp4")?"mp4":"webm";const blob=new Blob(chunks,{type:mt.split(";")[0]});
       if(blob.size>20000){file=new File([blob],"kanaat-kartpostal."+ext,{type:blob.type})}}catch(e){console.warn(e)}}
   if(!alive)return;
