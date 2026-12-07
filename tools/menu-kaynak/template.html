@@ -117,6 +117,14 @@ footer a{color:var(--green)}
 .photo figure{margin:0;max-width:560px;width:100%;background:var(--card);border-radius:16px;overflow:hidden}
 .photo img{width:100%;max-height:70vh;object-fit:cover;display:block}
 .photo figcaption{padding:12px 16px 16px;display:flex;align-items:center;gap:12px}
+#snowcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+#snowcard{position:fixed;left:50%;top:18%;transform:translate(-50%,-12px);z-index:81;width:min(88vw,360px);padding:18px 18px 16px;border-radius:20px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(20,40,70,.25);color:#1c2a44;text-align:center;opacity:0;transition:opacity .6s,transform .6s}
+#snowcard.on{opacity:1;transform:translate(-50%,0)}
+#snowcard .snt{font-size:20px;font-weight:700;font-family:var(--serif,Georgia,serif)}#snowcard .sns{font-size:14.5px;margin-top:8px;opacity:.85}
+#snowcard .d{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:8px 12px;border:0;border-radius:14px;background:#1d5a46;color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer;text-align:start}
+#snowcard .d img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}#snowcard .d span{flex:1}
+#snowcard .x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:none;font-size:22px;color:#556;cursor:pointer}[dir=rtl]#snowcard .x{right:auto;left:8px}
+@media (prefers-color-scheme:dark){#snowcard{background:rgba(30,36,48,.88);color:#eef}#snowcard .x{color:#ccd}}
 .photo .ptxt{flex:1;min-width:0}
 #plk{margin-top:10px}.plike{font:600 15px system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .plike.on{border-color:#e11d48;background:rgba(225,29,72,.1);color:#be123c}
@@ -1629,6 +1637,41 @@ try{if(sessionStorage.getItem("kanaat-open")!=="1"){sessionStorage.setItem("kana
 $("cfab").setAttribute("aria-label",CL(CHAT.title));
 let seen=false;try{seen=sessionStorage.getItem("kanaat-chef")==="1"}catch(_){}
 availBlink();if(!seen&&chefItem()){window._chefT=setTimeout(()=>{if(document.querySelector(".chat.open,.calc.open,.cart.open"))return;chefOpen();try{sessionStorage.setItem("kanaat-chef","1")}catch(_){}},14000)}
+}
+
+/* ❄️ Kar: Üsküdar'da kar yağıyorsa kısa animasyon + Kuzu Haşlama önerisi (günde 1 kez; ?kar=1 deneme) */
+{const SN1=["Üsküdar'da kar yağıyor", "It's snowing in Üsküdar", "الثلج يتساقط في أوسكودار", "В Ускюдаре идёт снег", "Está nevando en Üsküdar", "Il neige à Üsküdar", "于斯屈达尔正在下雪", "In Üsküdar schneit es", "ユスキュダルは雪が降っています", "위스퀴다르에 눈이 내리고 있어요", "Üsküdarā snieg", "Üsküdarissa sataa lunta", "Está a nevar em Üsküdar", "Sta nevicando a Üsküdar", "Χιονίζει στο Ούσκουνταρ", "Està nevant a Üsküdar", "در اسکودار برف می‌بارد", "Het sneeuwt in Üsküdar", "Ninge în Üsküdar", "W Üsküdarze pada śnieg", "יורד שלג באוסקודר", "В Юскюдар вали сняг", "Po bie borë në Üsküdar", "उस्कुदार में बर्फ़ गिर रही है", "در اسکودار برف می‌بارد", "于斯屈達爾正在下雪", "หิมะกำลังตกที่อุสกึดาร์", "Üsküdar đang có tuyết rơi", "Salju turun di Üsküdar", "Umuulan ng niyebe sa Üsküdar", "В Ускюдарі йде сніг", "Havazik Üsküdarban", "V Üsküdaru sněží", "V Üsküdare sneží", "U Üsküdaru pada snijeg", "Üsküdare sninga", "Det snöar i Üsküdar", "Det sner i Üsküdar", "Üsküdarda qor yog‘yapti", "Üsküdarda gar ýagýar", "Үскүдарт цас орж байна", "Үскүдарда қар жауып тұр", "U Üsküdaru pada snijeg"],SN2=["Soğuk havalarda birebir, şifa niyetine:", "Just right for a cold day, warming and restorative:", "مثالي للأيام الباردة، دافئ ومقوٍّ للجسم:", "Идеально в холодный день — согревает и восстанавливает силы:", "Ideal para un día frío, reconfortante y reparador:", "Parfait par temps froid, chaleureux et réconfortant :", "寒冷天气的最佳选择，暖身又滋补：", "Genau richtig an kalten Tagen – wärmend und stärkend:", "寒い日にぴったり、体が温まる滋養の一品：", "추운 날에 딱 맞는, 몸을 데워 주는 보양식:", "Ideāli aukstā dienā – sasildošs un spēcinošs:", "Täydellinen kylmään päivään – lämmittävä ja voimistava:", "Perfeito para um dia frio, reconfortante e revigorante:", "Perfetto nelle giornate fredde, caldo e corroborante:", "Ιδανικό για κρύα μέρα, ζεστό και τονωτικό:", "Ideal per a un dia fred, reconfortant i reparador:", "برای روزهای سرد عالی است، گرم و نیروبخش:", "Precies goed op een koude dag, verwarmend en versterkend:", "Perfect pentru o zi rece, cald și întăritor:", "Idealne na zimny dzień – rozgrzewa i wzmacnia:", "מושלם ליום קר, מחמם ומחזק:", "Идеално за студен ден – стопля и подсилва:", "E përsosur për një ditë të ftohtë, ngrohëse dhe forcuese:", "ठंडे दिन के लिए बिल्कुल सही, गर्माहट और ताकत देने वाला:", "برای روزهای سرد عالی است، گرم و نیروبخش:", "寒冷天氣的最佳選擇，暖身又滋補：", "เหมาะกับวันหนาว อุ่นท้องและบำรุงร่างกาย:", "Hoàn hảo cho ngày lạnh, ấm áp và bồi bổ:", "Pas untuk hari yang dingin, menghangatkan dan menyegarkan badan:", "Swak sa malamig na araw, nakapagpapainit at nakapagpapalakas:", "Ідеально в холодний день — зігріває та додає сил:", "Hideg napokra tökéletes, melengető és erősítő:", "Ideální na chladný den – zahřeje a posílí:", "Ideálne na chladný deň – zahreje a posilní:", "Savršeno za hladan dan, grije i krijepi:", "Puikiai tinka šaltą dieną – sušildo ir sustiprina:", "Perfekt en kall dag, värmande och stärkande:", "Perfekt på en kold dag, varmende og styrkende:", "Sovuq kun uchun ayni muddao, isitadi va quvvat beradi:", "Sowuk gün üçin edil ýerine düşýär, ýylydýar we güýç berýär:", "Хүйтэн өдөр яг тохирно, бие дулаацуулж тэнхээ оруулна:", "Суық күнге дәл келеді, жылытады әрі қуат береді:", "Savršeno za hladan dan, grije i okrepljuje:"];
+function snowGo(){
+  const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const it=MENU.flatMap(c=>c.items).find(i=>i.tr==="Kuzu Haşlama");
+  const cv=document.createElement("canvas");cv.id="snowcv";document.body.appendChild(cv);
+  const card=document.createElement("div");card.id="snowcard";card.setAttribute("dir",RTL(lang)?"rtl":"ltr");
+  card.innerHTML=`<button class="x" aria-label="×">×</button><div class="snt">❄️ ${esc(L(SN1))}</div>`+(it?`<div class="sns">${esc(L(SN2))}</div><button class="d">${thumb(it)}<span>${esc(lang==="tr"?it.tr:it.t[LI[lang]-1])}</span><b>→</b></button>`:"");
+  document.body.appendChild(card);
+  const close=()=>{card.classList.remove("on");setTimeout(()=>card.remove(),600)};
+  card.querySelector(".x").onclick=close;
+  const db=card.querySelector(".d");if(db)db.onclick=()=>{close();ST.add("snowtap");const e=document.querySelector(`.item[data-id="${it.id}"] .ph`);if(e){e.scrollIntoView({block:"center"});setTimeout(()=>e.click(),350)}};
+  setTimeout(()=>card.classList.add("on"),rm?100:900);setTimeout(close,rm?7000:9500);
+  ST.add("snow");
+  if(rm){cv.remove();return}
+  const ctx=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1);let W,H;
+  const rs=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener("resize",rs);
+  const F=[];const N=Math.min(80,Math.round(W*H/9000));
+  for(let i=0;i<N;i++){const z=Math.random();F.push({x:Math.random()*W,y:-20-Math.random()*H*0.9,r:1.2+z*3.8,v:22+z*48,a:Math.random()*6.28,w:0.6+Math.random()*1.2,o:0.55+z*0.4})}
+  const t0=performance.now();let last=t0;
+  (function fr(now){const t=(now-t0)/1000,dt=Math.min(0.05,(now-last)/1000);last=now;
+    const fade=t<1?t:t>6.5?Math.max(0,1-(t-6.5)/2):1;ctx.clearRect(0,0,W,H);
+    for(const f of F){f.y+=f.v*dt;f.a+=f.w*dt;f.x+=Math.sin(f.a)*12*dt;if(f.y>H+10&&t<5){f.y=-10;f.x=Math.random()*W}
+      const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(255,255,255,${f.o*fade})`);g.addColorStop(0.55,`rgba(255,255,255,${f.o*fade*0.6})`);g.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.shadowColor=`rgba(60,80,110,${0.45*fade})`;ctx.shadowBlur=4;ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r*1.8,0,6.283);ctx.fill()}
+    if(t<8.6)requestAnimationFrame(fr);else{cv.remove();removeEventListener("resize",rs)}})(t0);
+}
+const SNOW=[71,73,75,77,85,86];
+const today=ST.day().d;let seenSnow="";try{seenSnow=localStorage.getItem("kanaat-snow")||""}catch(_){}
+if(new URLSearchParams(location.search).get("kar")==="1")setTimeout(snowGo,600);
+else if(seenSnow!==today&&navigator.onLine!==false){const ac=new AbortController();setTimeout(()=>ac.abort(),3500);
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=41.0226&longitude=29.0156&current=weather_code&timezone=Europe%2FIstanbul",{signal:ac.signal}).then(r=>r.json()).then(j=>{
+    if(SNOW.includes(j&&j.current&&j.current.weather_code)){try{localStorage.setItem("kanaat-snow",today)}catch(_){}snowGo()}}).catch(()=>{})}
 }
 </script>
 </body>
