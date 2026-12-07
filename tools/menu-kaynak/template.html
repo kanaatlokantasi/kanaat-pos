@@ -489,6 +489,7 @@ const POP=["En çok tercih edilen", "Most popular", "الأكثر طلبًا", "
 const LIKE=["Beğendim", "I like it", "أعجبني", "Мне нравится", "Me gusta", "J'aime", "我喜欢", "Gefällt mir", "いいね", "좋아요", "Man patīk", "Tykkään", "Gostei", "Mi piace", "Μου αρέσει", "M'agrada", "دوست دارم", "Vind ik lekker", "Îmi place", "Lubię to", "אהבתי", "Харесва ми", "Më pëlqen", "मुझे पसंद है", "خوشم آمد", "我喜歡", "ชอบ", "Tôi thích", "Saya suka", "Gusto ko", "Мені подобається", "Tetszik", "Líbí se mi", "Páči sa mi", "Sviđa mi se", "Patinka", "Jag gillar", "Jeg kan lide", "Yoqdi", "Halaýaryn", "Надад таалагдсан", "Ұнайды", "Sviđa mi se"];
 let LK=new Set();try{LK=new Set(JSON.parse(localStorage.getItem("kanaat-likes")||"[]"))}catch(_){}
 function likeSave(){try{localStorage.setItem("kanaat-likes",JSON.stringify([...LK]))}catch(_){}}
+function kartLoad(){if(window.kartFab)return kartFab();if(!LK.size||window._kl)return;window._kl=1;const s=document.createElement("script");s.src="kart.js?v="+encodeURIComponent("__VER__".split(" ")[0]);document.head.appendChild(s)}
 function likeMark(){document.querySelectorAll(".item[data-id]").forEach(e=>e.classList.toggle("liked",LK.has(e.dataset.id)))}
 function likeBtn(it){const on=LK.has(it.id);return `<button type="button" class="plike${on?" on":""}" data-like="${it.id}" aria-pressed="${on}">${on?"❤️":"🤍"} ${esc(L(LIKE))}</button>`}
 const popB=it=>it.notes.includes("pop")?`<span class="popb">⭐ ${esc(L(POP))}</span>`:"";
@@ -704,7 +705,7 @@ function render(){
   }
   $("cats").innerHTML=nav;
   $("menu").innerHTML=halalHTML()+`<p class="avail">ℹ️ ${esc(availTxt())}</p>`+html;
-  likeMark();
+  likeMark();kartLoad();
   $("langsheet").innerHTML=`<h3>${esc(L(UI.lang))}</h3>`+LANGS.map(([c,n,e])=>`<button type="button" data-lang="${c}" aria-current="${c===lang}"><span><span class="flag" aria-hidden="true">${FLAG[c]}</span>${n}</span>${c===lang?"✓":`<span class="en">${e}</span>`}</button>`).join("")+(lang!=="tr"?`<div class="curpick">${[["auto","Auto"],["GBP","£ GBP"],["USD","$ USD"],["EUR","€ EUR"],["none","×"]].map(([v,t])=>`<button type="button" data-cur="${v}" aria-pressed="${CUR_PICK===v}"${v==="none"?` aria-label="Hide"`:""}>${t}</button>`).join("")}</div>`:"");
   filter();
   spy();
@@ -795,7 +796,7 @@ $("menu").addEventListener("click",e=>{
 });
 $("photov").addEventListener("click",e=>{const lb=e.target.closest("[data-like]");if(lb){e.stopPropagation();const id=lb.dataset.like,it=BYID[id];if(!it)return;
   const on=!LK.has(id);on?LK.add(id):LK.delete(id);likeSave();ST.add("like_"+it.c,on?1:-1);ST.add("likeL_"+lang+"_"+it.c,on?1:-1);ST.flush();
-  lb.outerHTML=likeBtn(it);likeMark();if(on&&navigator.vibrate)try{navigator.vibrate(15)}catch(_){}return}
+  lb.outerHTML=likeBtn(it);likeMark();kartLoad();if(on&&navigator.vibrate)try{navigator.vibrate(15)}catch(_){}return}
 const b=e.target.closest("[data-pair]");$("photov").classList.remove("open");if(b){const t=BYID[b.dataset.pair];ST.add("pr_"+b.dataset.from+t.c);goItem(t)}});
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("photov").classList.remove("open");$("langov").classList.remove("open")}});
 const CHEF_UI={title:["Şefin Tavsiyesi","Chef's Recommendation","توصية الشيف","Рекомендация шефа","Recomendación del chef","La suggestion du chef","主厨推荐","Empfehlung des Küchenchefs","シェフのおすすめ","셰프 추천"],
