@@ -46,3 +46,22 @@ S={
 }
 ORDER="tr en ar ru es fr zh de ja ko lv fi pt it el ca fa nl ro pl he bg sq hi prs zh-TW th vi id fil uk hu cs sk hr lt sv da uz tk mn kk bs".split()
 assert set(S)==set(ORDER) and all(len(v)==11 for v in S.values())
+# 11: wish you were here, 12: choose a postcard
+X={
+"tr":["Keşke burada olsaydın!","Bir kartpostal seç"],"en":["Wish you were here!","Choose a postcard"],"ar":["ليتك كنت هنا!","اختر بطاقة بريدية"],
+"ru":["Жаль, что тебя здесь нет!","Выберите открытку"],"es":["¡Ojalá estuvieras aquí!","Elige una postal"],"fr":["J'aimerais que tu sois là !","Choisissez une carte postale"],
+"zh":["真希望你也在这里！","选择一张明信片"],"de":["Schade, dass du nicht hier bist!","Wähle eine Postkarte"],"ja":["あなたもここにいたらいいのに！","ポストカードを選んでください"],
+"ko":["너도 여기 있었으면!","엽서를 골라 주세요"],"lv":["Žēl, ka tu neesi šeit!","Izvēlies pastkarti"],"fi":["Kunpa olisit täällä!","Valitse postikortti"],
+"pt":["Quem me dera que estivesses aqui!","Escolha um postal"],"it":["Vorrei che fossi qui!","Scegli una cartolina"],"el":["Μακάρι να ήσουν εδώ!","Διαλέξτε μια κάρτα"],
+"ca":["Tant de bo fossis aquí!","Tria una postal"],"fa":["کاش اینجا بودی!","یک کارت‌پستال انتخاب کنید"],"nl":["Was je maar hier!","Kies een ansichtkaart"],
+"ro":["Aș vrea să fii aici!","Alege o ilustrată"],"pl":["Szkoda, że cię tu nie ma!","Wybierz pocztówkę"],"he":["הלוואי שהיית כאן!","בחרו גלויה"],
+"bg":["Иска ми се да беше тук!","Избери картичка"],"sq":["Sikur të ishe këtu!","Zgjidh një kartolinë"],"hi":["काश तुम यहाँ होते!","एक पोस्टकार्ड चुनें"],
+"prs":["کاش این‌جا بودی!","یک کارت پستال انتخاب کنید"],"zh-TW":["真希望你也在這裡！","選擇一張明信片"],"th":["อยากให้เธออยู่ที่นี่จัง!","เลือกโปสการ์ด"],
+"vi":["Ước gì bạn ở đây!","Chọn một tấm bưu thiếp"],"id":["Andai kamu di sini!","Pilih kartu pos"],"fil":["Sana nandito ka!","Pumili ng postcard"],
+"uk":["Шкода, що тебе тут немає!","Оберіть листівку"],"hu":["Bárcsak itt lennél!","Válassz képeslapot"],"cs":["Škoda, že tu nejsi!","Vyberte pohlednici"],
+"sk":["Škoda, že tu nie si!","Vyberte pohľadnicu"],"hr":["Da si bar ovdje!","Odaberite razglednicu"],"lt":["Gaila, kad tavęs čia nėra!","Pasirinkite atviruką"],
+"sv":["Önskar att du var här!","Välj ett vykort"],"da":["Bare du var her!","Vælg et postkort"],"uz":["Qani endi shu yerda bo‘lsang!","Otkritka tanlang"],
+"tk":["Kaşki sen hem şu ýerde bolsaň!","Otkrytka saýlaň"],"mn":["Чи энд байсан бол!","Ил захидал сонгоно уу"],"kk":["Қасымда болсаң ғой!","Ашықхат таңдаңыз"],
+"bs":["Da si bar ovdje!","Odaberite razglednicu"]}
+assert set(X)==set(S)
+for k in S:S[k]=S[k]+X[k]
