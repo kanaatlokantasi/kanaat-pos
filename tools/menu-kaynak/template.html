@@ -117,7 +117,7 @@ footer a{color:var(--green)}
 .photo figure{margin:0;max-width:560px;width:100%;background:var(--card);border-radius:16px;overflow:hidden}
 .photo img{width:100%;max-height:70vh;object-fit:cover;display:block}
 .photo figcaption{padding:12px 16px 16px;display:flex;align-items:center;gap:12px}
-#snowcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+#snowcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:82}
 #snowcard{position:fixed;left:50%;top:18%;transform:translate(-50%,-12px);z-index:81;width:min(88vw,360px);padding:18px 18px 16px;border-radius:20px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(20,40,70,.25);color:#1c2a44;text-align:center;opacity:0;transition:opacity .6s,transform .6s}
 #snowcard.on{opacity:1;transform:translate(-50%,0)}
 #snowcard .snt{font-size:20px;font-weight:700;font-family:var(--serif,Georgia,serif)}#snowcard .sns{font-size:14.5px;margin-top:8px;opacity:.85}
@@ -1650,27 +1650,40 @@ function snowGo(){
   const card=document.createElement("div");card.id="snowcard";card.setAttribute("dir",RTL(lang)?"rtl":"ltr");
   card.innerHTML=`<button class="x" aria-label="×">×</button><div class="snt">❄️ ${esc(L(SN1))}</div>`+(it?`<div class="sns">${esc(L(SN2))}</div><button class="d">${thumb(it)}<span>${esc(lang==="tr"?it.tr:it.t[LI[lang]-1])}</span><b>→</b></button>`:"");
   document.body.appendChild(card);
-  const close=()=>{card.classList.remove("on");setTimeout(()=>card.remove(),600)};
+  let stopAt=0;
+  const close=()=>{if(!card.isConnected)return;card.classList.remove("on");setTimeout(()=>card.remove(),600);stopAt=performance.now()};
   card.querySelector(".x").onclick=close;
   const db=card.querySelector(".d");if(db)db.onclick=()=>{close();ST.add("snowtap");const e=document.querySelector(`.item[data-id="${it.id}"] .ph`);if(e){e.scrollIntoView({block:"center"});setTimeout(()=>e.click(),350)}};
-  setTimeout(()=>card.classList.add("on"),rm?100:900);setTimeout(close,18000);
+  setTimeout(()=>{card.classList.add("on");setTimeout(close,18000)},rm?300:3000);
   ST.add("snow");
   if(rm){cv.remove();return}
   const ctx=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1);let W,H;
   const rs=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener("resize",rs);
-  const F=[];const N=Math.min(80,Math.round(W*H/9000));
-  for(let i=0;i<N;i++){const z=Math.random();F.push({x:Math.random()*W,y:-20-Math.random()*H*0.9,r:1.2+z*3.8,v:22+z*48,a:Math.random()*6.28,w:0.6+Math.random()*1.2,o:0.55+z*0.4})}
+  // hazır kar sprite'ları: yumuşak nokta, flu (yakın) tane, kristal kar tanesi
+  const mk=(s,f)=>{const c=document.createElement("canvas");c.width=c.height=s*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);f(x,s);return c};
+  const dot=mk(16,(x,s)=>{const g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.45,"rgba(255,255,255,.85)");g.addColorStop(1,"rgba(255,255,255,0)");x.shadowColor="rgba(60,80,110,.45)";x.shadowBlur=3;x.fillStyle=g;x.fillRect(0,0,s,s)});
+  const bok=mk(48,(x,s)=>{const g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,"rgba(255,255,255,.55)");g.addColorStop(.6,"rgba(255,255,255,.3)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,s,s)});
+  const cry=mk(40,(x,s)=>{x.translate(s/2,s/2);x.strokeStyle="#fff";x.lineCap="round";x.shadowColor="rgba(50,70,100,.55)";x.shadowBlur=2.5;x.lineWidth=1.8;
+    for(let i=0;i<6;i++){x.save();x.rotate(i*Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-15);x.moveTo(0,-6);x.lineTo(-4,-10);x.moveTo(0,-6);x.lineTo(4,-10);x.moveTo(0,-11);x.lineTo(-3,-14);x.moveTo(0,-11);x.lineTo(3,-14);x.stroke();x.restore()}
+    x.beginPath();x.arc(0,0,2,0,6.283);x.fillStyle="#fff";x.fill()});
+  const N=Math.min(90,Math.round(W*H/8000)),F=[];
+  const mkF=(y)=>{const r=Math.random();const k=r<.22?"c":r<.36?"b":"d";const z=Math.random();
+    return {k,x:Math.random()*W,y:y,s:k==="c"?14+z*16:k==="b"?26+z*22:4+z*7,v:k==="b"?70+z*40:k==="c"?30+z*30:22+z*40,a:Math.random()*6.28,w:.5+Math.random()*1.2,rot:Math.random()*6.28,rv:(Math.random()-.5)*.8,o:k==="b"?.7:.65+z*.35}};
+  for(let i=0;i<N;i++)F.push(mkF(-20+Math.random()*(H+40)));
   const t0=performance.now();let last=t0;
-  (function fr(now){const t=(now-t0)/1000,dt=Math.min(0.05,(now-last)/1000);last=now;
-    const fade=t<1?t:t>6.5?Math.max(0,1-(t-6.5)/2):1;ctx.clearRect(0,0,W,H);
-    for(const f of F){f.y+=f.v*dt;f.a+=f.w*dt;f.x+=Math.sin(f.a)*12*dt;if(f.y>H+10&&t<5){f.y=-10;f.x=Math.random()*W}
-      const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(255,255,255,${f.o*fade})`);g.addColorStop(0.55,`rgba(255,255,255,${f.o*fade*0.6})`);g.addColorStop(1,"rgba(255,255,255,0)");
-      ctx.shadowColor=`rgba(60,80,110,${0.45*fade})`;ctx.shadowBlur=4;ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r*1.8,0,6.283);ctx.fill()}
-    if(t<8.6)requestAnimationFrame(fr);else{cv.remove();removeEventListener("resize",rs)}})(t0);
+  (function fr(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+    const fin=stopAt?Math.max(0,1-(now-stopAt)/2200):1;const fade=Math.min(1,t/0.6)*fin;ctx.clearRect(0,0,W,H);
+    for(const f of F){f.y+=f.v*dt;f.a+=f.w*dt;f.x+=Math.sin(f.a)*14*dt;f.rot+=f.rv*dt;
+      if(f.y>H+30&&!stopAt){Object.assign(f,mkF(-30))}
+      ctx.globalAlpha=f.o*fade;const img=f.k==="c"?cry:f.k==="b"?bok:dot;
+      if(f.k==="c"){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.drawImage(img,-f.s/2,-f.s/2,f.s,f.s);ctx.restore()}
+      else ctx.drawImage(img,f.x-f.s/2,f.y-f.s/2,f.s,f.s)}
+    ctx.globalAlpha=1;
+    if(!stopAt||fin>0)requestAnimationFrame(fr);else{cv.remove();removeEventListener("resize",rs)}})(t0);
 }
 const SNOW=[71,73,75,77,85,86];
 const today=ST.day().d;let seenSnow="";try{seenSnow=localStorage.getItem("kanaat-snow")||""}catch(_){}
-if(new URLSearchParams(location.search).get("kar")==="1")setTimeout(snowGo,600);
+if(new URLSearchParams(location.search).get("kar")==="1")setTimeout(snowGo,50);
 else if(seenSnow!==today&&navigator.onLine!==false){const ac=new AbortController();setTimeout(()=>ac.abort(),3500);
   fetch("https://api.open-meteo.com/v1/forecast?latitude=41.0226&longitude=29.0156&current=weather_code&timezone=Europe%2FIstanbul",{signal:ac.signal}).then(r=>r.json()).then(j=>{
     if(SNOW.includes(j&&j.current&&j.current.weather_code)){try{localStorage.setItem("kanaat-snow",today)}catch(_){}snowGo()}}).catch(()=>{})}
