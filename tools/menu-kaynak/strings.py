@@ -65,3 +65,17 @@ X={
 "bs":["Da si bar ovdje!","Odaberite razglednicu"]}
 assert set(X)==set(S)
 for k in S:S[k]=S[k]+X[k]
+# 13: clear favourites, 14: cleared
+Y={"tr":["Beğendiklerimi temizle","Liste temizlendi"],"en":["Clear my favourites","List cleared"],"ar":["امسح أطباقي المفضلة","تم مسح القائمة"],
+"ru":["Очистить избранное","Список очищен"],"es":["Borrar mis favoritos","Lista borrada"],"fr":["Effacer mes favoris","Liste effacée"],"zh":["清空我喜欢的菜","已清空"],
+"de":["Favoriten löschen","Liste gelöscht"],"ja":["お気に入りを消去","消去しました"],"ko":["좋아하는 메뉴 지우기","목록을 지웠어요"],"lv":["Notīrīt manus mīļākos","Saraksts notīrīts"],
+"fi":["Tyhjennä suosikkini","Lista tyhjennetty"],"pt":["Limpar os meus favoritos","Lista limpa"],"it":["Cancella i miei preferiti","Elenco cancellato"],"el":["Διαγραφή αγαπημένων","Η λίστα διαγράφηκε"],
+"ca":["Esborra els meus preferits","Llista esborrada"],"fa":["پاک کردن غذاهای محبوبم","فهرست پاک شد"],"nl":["Mijn favorieten wissen","Lijst gewist"],"ro":["Șterge preferatele mele","Listă ștearsă"],
+"pl":["Wyczyść moje ulubione","Lista wyczyszczona"],"he":["ניקוי המועדפים שלי","הרשימה נוקתה"],"bg":["Изчисти любимите ми","Списъкът е изчистен"],"sq":["Fshi të preferuarat e mia","Lista u fshi"],
+"hi":["मेरे पसंदीदा हटाएँ","सूची साफ़ हो गई"],"prs":["پاک کردن غذاهای دلخواهم","فهرست پاک شد"],"zh-TW":["清空我喜歡的菜","已清空"],"th":["ล้างเมนูโปรดของฉัน","ล้างรายการแล้ว"],
+"vi":["Xóa món yêu thích","Đã xóa danh sách"],"id":["Hapus favorit saya","Daftar dihapus"],"fil":["Burahin ang mga paborito ko","Nabura ang listahan"],"uk":["Очистити улюблене","Список очищено"],
+"hu":["Kedvenceim törlése","Lista törölve"],"cs":["Smazat moje oblíbené","Seznam smazán"],"sk":["Vymazať moje obľúbené","Zoznam vymazaný"],"hr":["Obriši moja omiljena jela","Popis obrisan"],
+"lt":["Išvalyti mėgstamiausius","Sąrašas išvalytas"],"sv":["Rensa mina favoriter","Listan rensad"],"da":["Ryd mine favoritter","Listen er ryddet"],"uz":["Sevimlilarimni tozalash","Ro‘yxat tozalandi"],
+"tk":["Halaýanlarymy arassala","Sanaw arassalandy"],"mn":["Дуртай хоолоо цэвэрлэх","Жагсаалт цэвэрлэгдлээ"],"kk":["Сүйіктілерімді тазалау","Тізім тазаланды"],"bs":["Obriši moja omiljena jela","Spisak obrisan"]}
+assert set(Y)==set(S)
+for k in S:S[k]=S[k]+Y[k]

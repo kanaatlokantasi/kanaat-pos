@@ -243,18 +243,20 @@ body.hascart .kfab{bottom:calc(84px + env(safe-area-inset-bottom))}body.waiter .
 .kbox .kt{font:600 16px system-ui,sans-serif;text-align:center}.kbar{width:100%;height:6px;border-radius:3px;background:rgba(127,127,127,.25);overflow:hidden}.kbar i{display:block;height:100%;width:0;background:#be123c}
 .kbtns{display:flex;gap:10px;width:100%}.kbtns button{flex:1;min-height:48px;border-radius:14px;border:0;font:600 16px system-ui,sans-serif;cursor:pointer}.kbtns .p{background:#1b2a52;color:#fff}.kbtns .s{background:rgba(127,127,127,.18);color:inherit}
 .kch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.kch button{padding:0;border:3px solid transparent;border-radius:12px;background:none;cursor:pointer;opacity:.55;transition:opacity .3s}.kch.ready button{opacity:1}.kch button.on{border-color:#be123c}.kch canvas{width:100%;height:auto;aspect-ratio:9/16;display:block;border-radius:9px;background:#efe4cf}.kbox{width:min(94vw,420px)!important}
+.kclr{border:0;background:none;color:inherit;opacity:.7;font:500 14.5px system-ui,sans-serif;text-decoration:underline;padding:6px 10px;min-height:40px;cursor:pointer}.kclr:disabled{text-decoration:none;opacity:.9}
 .kx{position:absolute;top:6px;inset-inline-end:8px;width:36px;height:36px;border:0;background:none;font-size:24px;color:inherit;cursor:pointer}`;document.head.appendChild(s)}
 function items(){const ids=[...LK].slice(-8);return ids.map(id=>BYID[id]).filter(Boolean).map(it=>{const tl=lang==="tr"?it.tr:(it.t&&it.t[LI[lang]-1])||it.tr;return{it,top:tl,bot:lang==="tr"?"":it.tr}})}
 function fab(){css();let b=$$("kfab");const n=LK.size;if(!n){if(b)b.remove();return}
   if(!b){b=document.createElement("button");b.id="kfab";b.className="kfab";b.type="button";b.onclick=()=>window.kartOpen();document.body.appendChild(b)}
   b.innerHTML=`❤️ ${Math.min(n,99)} · <span>${esc(S(5))}</span>`}
 window.kartFab=fab;
+function clearFav(btn){LK.clear();try{likeSave()}catch(e){}try{likeMark()}catch(e){}ST.add("kartClear");fab();if(btn){btn.textContent="✓ "+S(14);btn.disabled=true}}
 let busy=false;
 window.kartOpen=async function(){if(busy)return;busy=true;css();ST.add("kartOpen");
-  const ov=document.createElement("div");ov.className="kov";ov.innerHTML=`<div class="kbox"><button class="kx" aria-label="×">×</button><div class="kt">${esc(S(12))}</div><div class="kch"></div></div>`;
+  const ov=document.createElement("div");ov.className="kov";ov.innerHTML=`<div class="kbox"><button class="kx" aria-label="×">×</button><div class="kt">${esc(S(12))}</div><div class="kch"></div><button type="button" class="kclr">🗑 ${esc(S(13))}</button></div>`;
   document.body.appendChild(ov);let alive=true,rec=null,ac=null;
   const close=()=>{alive=false;try{rec&&rec.state!=="inactive"&&rec.stop()}catch(e){}try{ac&&ac.close()}catch(e){}ov.remove();busy=false};ov.querySelector(".kx").onclick=close;
-  const ch=ov.querySelector(".kch");ch.innerHTML=DESIGNS.map((d,i)=>`<button type="button" data-i="${i}"${i?"":' class="on"'}><canvas width="240" height="427"></canvas></button>`).join("");
+  ov.querySelector(".kclr").onclick=e=>{clearFav();close()};const ch=ov.querySelector(".kch");ch.innerHTML=DESIGNS.map((d,i)=>`<button type="button" data-i="${i}"${i?"":' class="on"'}><canvas width="240" height="427"></canvas></button>`).join("");
   const its=items();await Promise.all(its.map(async o=>{o.img=o.it.img?await load("img/"+o.it.loc):null}));if(!alive)return;
   const draws=[];const big=off(RW,RH),bx=big.getContext("2d");
   for(let i=0;i<DESIGNS.length;i++){try{draws[i]=await DESIGNS[i].build(its)}catch(e){console.warn(e);draws[i]=null}if(!alive)return;
@@ -263,7 +265,7 @@ window.kartOpen=async function(){if(busy)return;busy=true;css();ST.add("kartOpen
   ch.onclick=e=>{const b=e.target.closest("button[data-i]");if(!b||b.disabled)return;const i=+b.dataset.i;ch.onclick=null;
     try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(_){}ST.add("kartD_"+DESIGNS[i].id);make(i)};
   async function make(di){const draw=draws[di];
-    const box=ov.querySelector(".kbox");box.querySelector(".kt").textContent=S(6);ch.remove();
+    const box=ov.querySelector(".kbox");box.querySelector(".kt").textContent=S(6);ch.remove();const oc=box.querySelector(".kclr");if(oc)oc.remove();
     const cvw=document.createElement("canvas");cvw.width=RW;cvw.height=RH;box.appendChild(cvw);
     box.insertAdjacentHTML("beforeend",`<div class="kbar"><i></i></div><div class="kbtns" hidden><button class="s">${esc(S(8))}</button><button class="p">${esc(S(7))}</button></div>`);
     const cv=cvw,ctx=cv.getContext("2d"),bar=box.querySelector(".kbar i");
@@ -285,7 +287,7 @@ window.kartOpen=async function(){if(busy)return;busy=true;css();ST.add("kartOpen
   if(!file||(file.type.includes("webm")&&!(navigator.canShare&&navigator.canShare({files:[file]})))){draw(ctx,10);const b=await new Promise(r=>cv.toBlob(r,"image/jpeg",.92));file=new File([b],"kanaat-kartpostal.jpg",{type:"image/jpeg"})}
   ST.add("kartMade");box.querySelector(".kt").textContent=S(10);box.querySelector(".kbar").remove();
   if(file.type.startsWith("video")){const v=document.createElement("video");v.src=URL.createObjectURL(file);v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;cv.replaceWith(v);v.play().catch(()=>{})}
-  const bt=box.querySelector(".kbtns");bt.hidden=false;
+  const bt=box.querySelector(".kbtns");bt.hidden=false;const cb=document.createElement("button");cb.type="button";cb.className="kclr";cb.textContent="🗑 "+S(13);cb.onclick=()=>clearFav(cb);bt.after(cb);
   const save=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove()};
   bt.querySelector(".s").onclick=()=>{ST.add("kartSave");save()};
   bt.querySelector(".p").onclick=async()=>{ST.add("kartShare");const data={files:[file],text:S(9)+" "+url};
