@@ -24,8 +24,8 @@ function wrap(ctx,txt,maxW){const words=txt.split(/\s+/),lines=[];let cur="";
 function clampLines(ctx,lines,n,maxW){if(lines.length<=n)return lines;const o=lines.slice(0,n);let l=o[n-1];while(l&&ctx.measureText(l+"…").width>maxW)l=l.slice(0,-1);o[n-1]=l+"…";return o}
 function layout(N){
   const ROWS={1:[1],2:[2],3:[1,2],4:[2,2],5:[2,3],6:[3,3],7:[2,3,2],8:[3,2,3]}[N];
-  const X0=110,X1=970,Y0=1070,Y1=1765,GAP=26,nr=ROWS.length,rh=(Y1-Y0-GAP*(nr-1))/nr;let rs=5;const rnd=()=>{rs=(rs*9301+49297)%233280;return rs/233280};
-  const pos=[];ROWS.forEach((c,ri)=>{const w=Math.min((X1-X0-GAP*(c-1))/c,rh*1.2,N===1?560:440),h=Math.min(rh,w*1.12),rowW=w*c+GAP*(c-1),x=(X0+X1-rowW)/2;
+  const X0=60,X1=1020,Y0=975,Y1=1775,GAP=22,nr=ROWS.length,rh=(Y1-Y0-GAP*(nr-1))/nr;let rs=5;const rnd=()=>{rs=(rs*9301+49297)%233280;return rs/233280};
+  const pos=[];ROWS.forEach((c,ri)=>{const w=Math.min((X1-X0-GAP*(c-1))/c,rh*1.2,N===1?600:480),h=Math.min(rh,w*1.12),rowW=w*c+GAP*(c-1),x=(X0+X1-rowW)/2;
     const y=nr>1?Y0+(Y1-Y0-(nr*rh+GAP*(nr-1)))/2+ri*(rh+GAP)+(rh-h)/2:Y0+(Y1-Y0-h)/2;
     for(let j=0;j<c;j++)pos.push({x:x+j*(w+GAP),y,w,h,r:[-4,-3,-2,2,3,4][Math.floor(rnd()*6)]})});
   let p=pos[Math.min(pos.length-1,ROWS[0]-1)],pm={x:Math.min(p.x+p.w-150,830),y:p.y+10};
@@ -37,7 +37,7 @@ async function stampCanvas(it,w,h){
   x.globalCompositeOperation="destination-out";for(let i=-12;i<w+12;i+=24){x.beginPath();x.arc(i+12,0,8,0,7);x.arc(i+12,h,8,0,7);x.fill()}
   for(let i=-12;i<h+12;i+=24){x.beginPath();x.arc(0,i+12,8,0,7);x.arc(w,i+12,8,0,7);x.fill()}x.globalCompositeOperation="source-over";
   const top=it.top,bot=it.bot,big=w>=300,mid=w>=230;
-  const f1=big?25:mid?18:16.5,f2=big?20:mid?15:14;
+  const f1=big?31:mid?24:20,f2=big?23:mid?18:16;
   x.font=serif("700",f1);const L1=clampLines(x,wrap(x,top,w-30),big?2:3,w-30);
   const capH=12+L1.length*f1*1.15+(bot?f2*1.3:0)+6;const ph=h-16-16-capH;
   const img=it.img;
@@ -74,20 +74,20 @@ async function buildSepia(items){
     ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(paper,0,0);
     const k=RW/W,z=1+.02*Math.min(t,10)/10;ctx.setTransform(k*z,0,0,k*z,W/2*k*(1-z),H*.4*k*(1-z));
     // illustration
-    const LY=270;const wipe=(img,p,y,alpha)=>{if(!img||p<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.beginPath();ctx.rect(0,y,W*p,900);ctx.clip();ctx.drawImage(img,0,y,W,900);ctx.restore()};
+    const LY=200;const wipe=(img,p,y,alpha)=>{if(!img||p<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.beginPath();ctx.rect(0,y,W*p,900);ctx.clip();ctx.drawImage(img,0,y,W,900);ctx.restore()};
     wipe(back,eo(seg(t,.2,2.4)),LY,1);
     if(wave){ctx.save();ctx.globalAlpha=seg(t,.8,2);ctx.drawImage(wave,Math.sin(t*2*Math.PI/4.5)*22,LY,W,900);ctx.restore()}
     wipe(tower,eo(seg(t,1,3)),LY,1);
     // logo
-    let p=eo(seg(t,.1,1));if(logo){ctx.save();ctx.globalAlpha=p;const lw=520,lh=lw*logo.height/logo.width;ctx.drawImage(logo,(W-lw)/2,92+(1-p)*24,lw,lh);ctx.restore()}
+    let p=eo(seg(t,.1,1));if(logo){ctx.save();ctx.globalAlpha=p;const lw=400,lh=lw*logo.height/logo.width;ctx.drawImage(logo,(W-lw)/2,56+(1-p)*24,lw,lh);ctx.restore()}
     ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.direction=RTLL()?"rtl":"ltr";
     // heading wipe
-    p=seg(t,.7,2);if(p>0){ctx.save();ctx.beginPath();RTLL()?ctx.rect(W*(1-p),250,W*p,140):ctx.rect(0,250,W*p,140);ctx.clip();ctx.fillStyle=INK;ctx.font=titleFont(74);ctx.fillText(S(0),W/2,360);ctx.restore()}
+    p=seg(t,.7,2);if(p>0){ctx.save();ctx.beginPath();RTLL()?ctx.rect(W*(1-p),215,W*p,120):ctx.rect(0,215,W*p,120);ctx.clip();ctx.fillStyle=INK;ctx.font=titleFont(74);ctx.fillText(S(0),W/2,300);ctx.restore()}
     // tagline
-    p=eo(seg(t,1.6,2.6));if(p>0){ctx.save();ctx.globalAlpha=p;ctx.fillStyle=BROWN;ctx.font=serif("italic",27);const L=wrap(ctx,tag,760);L.slice(0,3).forEach((l,i)=>ctx.fillText(l,W/2,420+i*36));ctx.restore()}
+    p=eo(seg(t,1.6,2.6));if(p>0){ctx.save();ctx.globalAlpha=p;ctx.fillStyle=BROWN;ctx.font=serif("italic",26);const L=wrap(ctx,tag,780);L.slice(0,3).forEach((l,i)=>ctx.fillText(l,W/2,345+i*33));ctx.restore()}
     // my favourites
-    p=sm(seg(t,2.3,3.2));if(p>0){ctx.save();ctx.globalAlpha=p;const gr=ctx.createRadialGradient(W/2,1010,40,W/2,1010,470);gr.addColorStop(0,"rgba(239,228,207,.95)");gr.addColorStop(.7,"rgba(239,228,207,.85)");gr.addColorStop(1,"rgba(239,228,207,0)");ctx.fillStyle=gr;ctx.fillRect(60,965,W-120,90);
-      ctx.fillStyle=NAVY;let fs=58;ctx.font=titleFont(fs);while(ctx.measureText(title).width>900&&fs>30){fs-=2;ctx.font=titleFont(fs)}ctx.fillText(title,W/2,1030+(1-p)*14);ctx.restore()}
+    p=sm(seg(t,2.3,3.2));if(p>0){ctx.save();ctx.globalAlpha=p;const gr=ctx.createRadialGradient(W/2,935,40,W/2,935,470);gr.addColorStop(0,"rgba(239,228,207,.95)");gr.addColorStop(.7,"rgba(239,228,207,.85)");gr.addColorStop(1,"rgba(239,228,207,0)");ctx.fillStyle=gr;ctx.fillRect(60,893,W-120,80);
+      ctx.fillStyle=NAVY;let fs=58;ctx.font=titleFont(fs);while(ctx.measureText(title).width>900&&fs>30){fs-=2;ctx.font=titleFont(fs)}ctx.fillText(title,W/2,955+(1-p)*14);ctx.restore()}
     // gulls
     GL.forEach((g,i)=>{const q=cl((t-g.s)/g.d);if(q<=0||q>=1)return;const e=q*q,sc=.25+5.2*e,f=Math.sin(t*2*Math.PI*(2.2+i*.25)+i);
       const x=g.x+g.dx*e,y=g.y+g.dy*e+Math.sin(t*1.6+i)*6;ctx.save();ctx.globalAlpha=Math.min(cl(q*6),1-cl((q-.88)/.12))*.8;ctx.translate(x,y);ctx.scale(sc,sc);
@@ -102,7 +102,7 @@ async function buildSepia(items){
       const lp=sm(seg(t,5.8,6.6));ctx.beginPath();ctx.rect(85,-60,260*lp,140);ctx.clip();ctx.strokeStyle=RED;ctx.lineWidth=4;ctx.globalAlpha=m*.65;
       for(let r=0;r<4;r++){ctx.beginPath();const y0=-40+r*18;ctx.moveTo(100,y0);for(let j=0;j<4;j++){ctx.quadraticCurveTo(100+j*56+14,y0-12,100+j*56+28,y0);ctx.quadraticCurveTo(100+j*56+42,y0+12,100+j*56+56,y0)}ctx.stroke()}ctx.restore()}
     // footer
-    p=sm(seg(t,6.4,7.3));if(p>0){ctx.save();ctx.globalAlpha=p;ctx.translate(0,(1-p)*30);ctx.font=serif("",30);const bw=Math.min(900,ctx.measureText(btn).width+88),bx=(W-bw)/2,by=1786;
+    p=sm(seg(t,6.4,7.3));if(p>0){ctx.save();ctx.globalAlpha=p;ctx.translate(0,(1-p)*30);ctx.font=serif("",30);const bw=Math.min(900,ctx.measureText(btn).width+88),bx=(W-bw)/2,by=1796;
       ctx.shadowColor="rgba(27,42,82,.3)";ctx.shadowBlur=18;ctx.shadowOffsetY=8;ctx.fillStyle=NAVY;ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,bw,62,31):ctx.rect(bx,by,bw,62);ctx.fill();ctx.shadowColor="transparent";
       ctx.fillStyle="#f6efe0";ctx.textBaseline="middle";ctx.fillText(btn,W/2,by+32);ctx.fillStyle=BROWN;ctx.font=serif("",21);ctx.direction="ltr";ctx.fillText("Selmanipak Cad. No:9, Sultantepe · Üsküdar, İstanbul",W/2,by+92);ctx.restore()}
     ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(vg,0,0);
@@ -127,7 +127,7 @@ async function buildAir(items){
   const N=items.length,NV="#1f2f5c",RD="#b8322a",pmC=postmark(todayStr());
   const paper=noisePaper("#f1e6cf","#e0cdaa");
   // fotoğraflar
-  const cols=N<=4?1:2,rows=Math.ceil(N/cols),PX0=48,PX1=470,PY0=292,PY1=1610,G=22;
+  const cols=N<=4?1:2,rows=Math.ceil(N/cols),PX0=48,PX1=530,PY0=292,PY1=1610,G=22;
   const pw=(PX1-PX0-G*(cols-1))/cols,ph=Math.min((PY1-PY0-G*(rows-1))/rows,pw*.82);
   const oy=PY0+(PY1-PY0-(ph*rows+G*(rows-1)))/2;
   const ph_=items.map((it,i)=>{const c=i%cols,r=Math.floor(i/cols);return{x:PX0+c*(pw+G),y:oy+r*(ph+G),w:pw,h:ph,r:[-1.5,1.2,-.8,1,1.4,-1.2,.8,-1][i],cv:warmCrop(it.img,pw-24,ph-24)}});
@@ -150,20 +150,21 @@ async function buildAir(items){
     // fotoğraflar
     for(let i=0;i<N;i++){const a0=3.6+i*Math.min(.55,2.2/N),q=sm(seg(t,a0,a0+.9));if(q<=0)continue;const P=ph_[i];
       ctx.save();ctx.globalAlpha=q;ctx.translate(P.x+P.w/2,P.y+P.h/2-(1-q)*36);ctx.rotate((P.r+(1-q)*2)*Math.PI/180);ctx.shadowColor="rgba(60,40,10,.28)";ctx.shadowBlur=20;ctx.shadowOffsetY=10;
-      ctx.fillStyle="#fbf9f3";ctx.fillRect(-P.w/2,-P.h/2,P.w,P.h);ctx.shadowColor="transparent";ctx.drawImage(P.cv,-P.w/2+12,-P.h/2+12,P.w-24,P.h-24);ctx.restore()}
+      ctx.fillStyle="#fbf9f3";ctx.fillRect(-P.w/2,-P.h/2,P.w,P.h);ctx.shadowColor="transparent";ctx.drawImage(P.cv,-P.w/2+10,-P.h/2+10,P.w-20,P.h-20);ctx.restore()}
     // başlık
     ctx.textAlign="center";ctx.direction=RTLL()?"rtl":"ltr";
     p=seg(t,3.9,5.2);if(p>0){ctx.save();ctx.beginPath();RTLL()?ctx.rect(1000-500*p,380,500*p,240):ctx.rect(505,380,500*p,240);ctx.clip();ctx.fillStyle=NV;ctx.font=titleFont(70);const L=wrap(ctx,title,480).slice(0,3);
       L.forEach((l,i)=>{const fs=fitFont(ctx,l,490,70,titleFont,30);ctx.fillText(l,755,470+i*74)});ctx.restore()}
-    const ly=470+74*Math.min(2,Math.max(1,(()=>{ctx.font=titleFont(70);return wrap(ctx,title,480).length})()))-30;
+    const ly=470+74*(Math.min(3,Math.max(1,(()=>{ctx.font=titleFont(70);return wrap(ctx,title,480).length})()))-1)+30;
     q=sm(seg(t,5,5.6));if(q>0){ctx.fillStyle=NV;ctx.fillRect(525,ly,460*q,3)}
     // liste
-    const LY0=ly+40,LY1=1590,ih=(LY1-LY0)/N,f1=Math.min(38,Math.max(20,ih*.3)),f2=Math.min(28,Math.max(16,ih*.2));
+    const LY0=ly+40,LY1=1590,ih=(LY1-LY0)/N,f1o=Math.min(42,Math.max(23,ih*.33)),f2o=Math.min(30,Math.max(18,ih*.22));
     for(let i=0;i<N;i++){const a0=3.6+i*Math.min(.55,2.2/N)+.9,q=sm(seg(t,a0,a0+.7));if(q<=0)continue;const it=items[i],cy=LY0+ih*i+ih/2;
-      ctx.save();ctx.globalAlpha=q;ctx.translate(0,(1-q)*12);ctx.fillStyle=RD;ctx.font=serif("700",f1);const L=clampLines(ctx,wrap(ctx,it.top,390),N>4?1:2,390);
-      const tot=L.length*f1*1.15+(it.bot?f2*1.3:0);let y=cy-tot/2+f1*.9;L.forEach(l=>{ctx.fillText(l,755,y);y+=f1*1.15});
-      if(it.bot){ctx.fillStyle=NV;ctx.font=serif("italic",f2);ctx.direction="ltr";ctx.fillText(it.bot,755,y-f1*.15+f2*.3);ctx.direction=RTLL()?"rtl":"ltr"}
-      if(i>0){ctx.globalAlpha=q*.6;ctx.fillStyle=NV;ctx.fillRect(650,LY0+ih*i-1,210,1.5)}ctx.restore()}
+      ctx.save();ctx.globalAlpha=q;ctx.translate(0,(1-q)*12);ctx.fillStyle=RD;let F1=f1o,F2=f2o,L,tot;const mx=N>4?2:3;
+      for(;;){ctx.font=serif("700",F1);L=clampLines(ctx,wrap(ctx,it.top,360),mx,360);tot=L.length*F1*1.15+(it.bot?F2*1.3:0);if(tot<=ih*.86||F1<=17)break;F1-=1;F2=Math.max(14,F2-.6)}
+      const f1=F1,f2=F2;ctx.font=serif("700",f1);let y=cy-tot/2+f1*.9;L.forEach(l=>{ctx.fillText(l,790,y);y+=f1*1.15});
+      if(it.bot){ctx.fillStyle=NV;ctx.font=serif("italic",f2);ctx.direction="ltr";ctx.fillText(it.bot,790,y-f1*.15+f2*.3);ctx.direction=RTLL()?"rtl":"ltr"}
+      if(i>0&&N<=4){ctx.globalAlpha=q*.6;ctx.fillStyle=NV;ctx.fillRect(685,LY0+ih*i-1,210,1.5)}ctx.restore()}
     gullsDraw(ctx,t,GL,"#3a3a48");
     // alt
     q=sm(seg(t,7,7.8));if(q>0){ctx.save();ctx.globalAlpha=q;ctx.translate(0,(1-q)*20);if(logo){const lw=340;ctx.drawImage(logo,128,1646,lw,lw*logo.height/logo.width)}
@@ -178,14 +179,14 @@ async function buildGreet(items){
   await fonts();const [logo,tower]=await Promise.all([load("img/logo-lacivert.png"),load("img/kart-tower.png")]);
   const N=items.length,NV="#1b2c5e",GOLD="#b8924e",pmC=postmark(todayStr());
   const paper=noisePaper("#f4ecdd","#d8c19c");
-  const cols=N<=2?N:N<=4?2:N<=6?3:4,rows=Math.ceil(N/cols),X0=62,X1=1018,Y0=880,Y1=1722,G=18;
+  const cols=N<=2?N:N<=4?2:N<=6?3:4,rows=Math.ceil(N/cols),X0=40,X1=1040,Y0=868,Y1=1735,G=16;
   const fw=(X1-X0-G*(cols-1))/cols,fh=Math.min((Y1-Y0-G*(rows-1))/rows,fw*(N===1?.85:1.05));
   const oy=Y0+(Y1-Y0-(fh*rows+G*(rows-1)))/2;
   const fr=await Promise.all(items.map(async(it,i)=>{const r=Math.floor(i/cols),inRow=Math.min(cols,N-r*cols),ox=X0+(X1-X0-(fw*inRow+G*(inRow-1)))/2,c=i-r*cols;
     const x=ox+c*(fw+G),y=oy+r*(fh+G);const k=2,cv=off(Math.round(fw*k),Math.round(fh*k)),g=cv.getContext("2d");g.scale(k,k);
     g.fillStyle="#f5ecd9";g.fillRect(0,0,fw,fh);g.globalCompositeOperation="destination-out";for(let j=-10;j<fw+10;j+=20){g.beginPath();g.arc(j+10,0,7,0,7);g.arc(j+10,fh,7,0,7);g.fill()}for(let j=-10;j<fh+10;j+=20){g.beginPath();g.arc(0,j+10,7,0,7);g.arc(fw,j+10,7,0,7);g.fill()}g.globalCompositeOperation="source-over";
     g.fillStyle="#f8f1e2";g.fillRect(12,12,fw-24,fh-24);g.strokeStyle=GOLD;g.lineWidth=2;g.strokeRect(13,13,fw-26,fh-26);g.lineWidth=1;g.strokeRect(19,19,fw-38,fh-38);
-    const f1=Math.max(16,Math.min(34,fw*.075)),f2=Math.max(13,Math.min(22,fw*.05));g.font=serif("700",f1);const L=clampLines(g,wrap(g,it.top,fw-60),fw>300?2:3,fw-60);
+    const f1=Math.max(19,Math.min(40,fw*.088)),f2=Math.max(15,Math.min(26,fw*.058));g.font=serif("700",f1);const L=clampLines(g,wrap(g,it.top,fw-60),fw>300?2:3,fw-60);
     const capH=12+L.length*f1*1.15+(it.bot?f2*1.35:0)+8,phh=fh-38-capH;
     g.drawImage(warmCrop(it.img,fw-52,phh),26,26,fw-52,phh);
     // köşe süsleri
@@ -217,7 +218,7 @@ async function buildGreet(items){
       ctx.fillStyle="#f6efe0";ctx.textBaseline="middle";ctx.fillText(btn,790,1811);ctx.restore()}
     ctx.setTransform(1,0,0,1,0,0);const vg=ctx.createRadialGradient(RW/2,RH*.45,RW*.5,RW/2,RH*.45,RH*.78);vg.addColorStop(0,"rgba(140,100,50,0)");vg.addColorStop(1,"rgba(140,100,50,.3)");ctx.fillStyle=vg;ctx.fillRect(0,0,RW,RH);
   }}
-const DESIGNS=[{id:"sepya",build:buildSepia,sfx:"sepya"},{id:"ucak",build:buildAir,sfx:"ucak"},{id:"greet",build:buildGreet,sfx:"greet"}];
+const DESIGNS=[{id:"sepya",build:buildSepia,sfx:"sepya"},{id:"ucak",build:buildAir,sfx:"ucak"},{id:"greet",build:buildGreet,sfx:"greet"}];window.__kartD=DESIGNS;window.__kartItems=()=>items();
 // ---------- ses ----------
 async function audioGraph(ac,kind,N){const dst=ac.createMediaStreamDestination();
   const names=["dalga-1","dalga-2","marti-4","marti-1","marti-3","marti-2","daktilo-1","damga-1","kagit-1"];const bufs={};
