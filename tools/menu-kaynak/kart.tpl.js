@@ -69,7 +69,7 @@ async function buildSepia(items){
   const nz=px.getImageData(0,0,RW,RH),a=nz.data;for(let i=0;i<a.length;i+=4){const v=(Math.random()-.5)*14;a[i]+=v;a[i+1]+=v*.9;a[i+2]+=v*.7}px.putImageData(nz,0,0);
   const vg=off(RW,RH),vx=vg.getContext("2d"),g=vx.createRadialGradient(RW/2,RH*.45,RW*.45,RW/2,RH*.45,RH*.75);g.addColorStop(0,"rgba(110,80,40,0)");g.addColorStop(1,"rgba(110,80,40,.25)");vx.fillStyle=g;vx.fillRect(0,0,RW,RH);
   const GL=[{x:560,y:640,dx:-640,dy:-520,s:.4,d:4.8},{x:600,y:650,dx:620,dy:-380,s:1.7,d:4.6},{x:540,y:660,dx:-560,dy:-120,s:3.1,d:4.6},{x:620,y:640,dx:600,dy:-560,s:4.6,d:4.6},{x:580,y:650,dx:-420,dy:-600,s:6,d:4}];
-  const one=N===1,title=S(one?2:3),tag=S(1),btn=S(4)+"  →";
+  const one=N===1,title=S(one?2:3),tag=S(1),btn=S(4);
   return function draw(ctx,t){
     ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(paper,0,0);
     const k=RW/W,z=1+.02*Math.min(t,10)/10;ctx.setTransform(k*z,0,0,k*z,W/2*k*(1-z),H*.4*k*(1-z));
@@ -133,7 +133,7 @@ async function buildAir(items){const title0=()=>S(items.length===1?2:3);
   const pw=Math.min(colW*(cols>1?.46:.5),rowH*1.3),ph=Math.min(rowH,pw*1.05);
   const ph_=items.map((it,i)=>{const c=i%cols,r=Math.floor(i/cols);const x=CX0+c*(colW+G),y=R0+r*(rowH+G);return{x,y:y+(rowH-ph)/2,w:pw,h:ph,tx:x+pw+16,tw:colW-pw-16,r:[-1.5,1.2,-.8,1,1.4,-1.2,.8,-1][i],cv:warmCrop(it.img,pw-20,ph-20)}});
   if(N===1){const s=Math.min(700,R1-R0-170),P=ph_[0];Object.assign(P,{w:s,h:s,x:(W-s)/2,y:R0+10,tx:CX0,tw:CX1-CX0,ty:R0+10+s+80,r:-1.2,cv:warmCrop(items[0].img,s-20,s-20)})}
-  const one=N===1,title=S(one?2:3),wish=S(11),btn=S(4)+" →";
+  const one=N===1,title=S(one?2:3),wish=S(11),btn=S(4);
   const GL=[{x:760,y:1560,dx:-560,dy:-900,s:4.8,d:4.4,k:4.2},{x:820,y:1550,dx:300,dy:-1000,s:5.8,d:4,k:4.2},{x:700,y:1570,dx:-260,dy:-700,s:7,d:3,k:4.2}];
   return function draw(ctx,t){
     const k=RW/W;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(paper,0,0);const z=1+.015*Math.min(t,10)/10;ctx.setTransform(k*z,0,0,k*z,W/2*k*(1-z),H*.45*k*(1-z));
@@ -194,7 +194,7 @@ async function buildGreet(items){
     g.textAlign="center";g.textBaseline="top";g.fillStyle=NV;g.direction=RTLL()?"rtl":"ltr";let yy=26+phh+10;g.font=serif("700",f1);L.forEach(l=>{g.fillText(l,fw/2,yy);yy+=f1*1.15});
     if(it.bot){g.direction="ltr";g.font=serif("italic",f2);g.fillStyle="#5a4a30";g.fillText(it.bot,fw/2,yy+2)}
     return{x,y,w:fw,h:fh,cv}}));
-  const head=S(0),tag=S(1),one=N===1,btn=S(4)+" →";
+  const head=S(0),tag=S(1),one=N===1,btn=S(4);
   const GL=[{x:880,y:430,dx:-700,dy:-300,s:3.4,d:4.4,k:4.4},{x:930,y:450,dx:420,dy:-380,s:4.6,d:4.2,k:4.4},{x:860,y:470,dx:-520,dy:220,s:5.8,d:3.8,k:4.4},{x:900,y:440,dx:380,dy:120,s:6.9,d:3,k:4.4}];
   return function draw(ctx,t){
     const k=RW/W;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(paper,0,0);const z=1+.015*Math.min(t,10)/10;ctx.setTransform(k*z,0,0,k*z,W/2*k*(1-z),H*.45*k*(1-z));
