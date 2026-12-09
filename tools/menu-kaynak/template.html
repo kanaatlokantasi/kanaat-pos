@@ -458,6 +458,7 @@ const LI={tr:0,en:1,ar:2,ru:3,es:4,fr:5,zh:6,de:7,ja:8,ko:9,lv:10,fi:11,pt:12,it
 const SEASON_OFF={"Çoban Salata":[10,11,12,1,2,3,4],"Söğüş Salata":[10,11,12,1,2,3,4],"Mevsim Salata":[5,6,7,8,9],"İlave Dondurma":[12,1,2,3,4],"Porsiyon Dondurma":[12,1,2,3,4],"Dondurma (1 kg)":[12,1,2,3,4],"Hindi İç Pilavlı Kestaneli":[3,4,5,6,7,8,9,10,11]};
 {let mo=new Date().getMonth()+1;try{mo=+new Intl.DateTimeFormat("en",{timeZone:"Europe/Istanbul",month:"numeric"}).format(new Date())}catch(_){}
  for(const c of MENU)c.items=c.items.filter(it=>!(SEASON_OFF[it.tr]||[]).includes(mo));}
+for(const c of MENU)c.items.sort((a,b)=>(b.img?1:0)-(a.img?1:0));
 const RTL=l=>l==="ar"||l==="fa"||l==="he"||l==="prs";
 const FLAG={tr:"🇹🇷",en:"🇬🇧",ar:"🇸🇦",ru:"🇷🇺",es:"🇪🇸",fr:"🇫🇷",zh:"🇨🇳",de:"🇩🇪",ja:"🇯🇵",ko:"🇰🇷",lv:"🇱🇻",fi:"🇫🇮",pt:"🇵🇹",it:"🇮🇹",el:"🇬🇷",ca:"🌐",fa:"🇮🇷",nl:"🇳🇱",ro:"🇷🇴",pl:"🇵🇱",he:"🇮🇱",bg:"🇧🇬",sq:"🇦🇱",hi:"🇮🇳",prs:"🇦🇫","zh-TW":"🇹🇼",th:"🇹🇭",vi:"🇻🇳",id:"🇮🇩",fil:"🇵🇭",uk:"🇺🇦",hu:"🇭🇺",cs:"🇨🇿",sk:"🇸🇰",hr:"🇭🇷",lt:"🇱🇹",sv:"🇸🇪",da:"🇩🇰",uz:"🇺🇿",tk:"🇹🇲",mn:"🇲🇳",kk:"🇰🇿",bs:"🇧🇦"};
 const UI={
