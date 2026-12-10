@@ -53,6 +53,7 @@ input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--li
 .more{background:none;border:0;color:var(--acc);font:inherit;font-size:13px;padding:6px 0;cursor:pointer}
 .ver{font-size:11px;color:var(--mute);text-align:center;margin-top:20px}
 .hide{display:none!important}
+.vbox{background:#fff;border:1px solid #e5e0d4;border-radius:14px;padding:12px 14px;margin:0 0 14px;display:flex;flex-direction:column;gap:6px}.vbox small{color:#777}.vbox div{display:flex;gap:8px}.vbox input{flex:1;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:10px}.vbox .btn{width:auto;padding:8px 16px;margin:0}#vmsg{font-size:13px;color:#2d6a4f}
 </style>
 </head>
 <body>
@@ -66,13 +67,14 @@ input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--li
     <button class="btn" type="submit">Giriş yap</button>
   </form>
   <section id="app" class="hide">
+    <div class="vbox"><b>Menü fiyat geçerlilik tarihi</b><small>QR menüde "Fiyatlar … tarihinden itibaren geçerlidir" olarak görünür.</small><div><input type="date" id="vdate"><button class="btn" type="button" id="vsave">Kaydet</button></div><span id="vmsg"></span></div>
     <div class="range" id="range">
       <button data-r="0" type="button">Bugün</button><button data-r="1" type="button">Dün</button><button data-r="7" type="button" class="on">Son 7 gün</button><button data-r="30" type="button">Son 30 gün</button><button data-r="m" type="button">Bu ay</button><button data-r="all" type="button">Tümü</button>
     </div>
     <div class="dates"><input type="date" id="from"> – <input type="date" id="to"></div>
     <div id="out2"><p class="empty">Yükleniyor…</p></div>
   </section>
-  <p class="ver">Kişisel veri tutulmaz: isim, telefon, IP, konum, cihaz bilgisi yok. Sayaçlar günlük toplamdır; görüşlerde sadece puan, yorum ve dil saklanır. · 190 · 09.12.2026</p>
+  <p class="ver">Kişisel veri tutulmaz: isim, telefon, IP, konum, cihaz bilgisi yok. Sayaçlar günlük toplamdır; görüşlerde sadece puan, yorum ve dil saklanır. · 191 · 10.12.2026</p>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -178,7 +180,10 @@ function drawFb(F){const box=document.createElement("div");box.className="grid";
     F.length?kv([["Yemek",`<span style="color:#E8A317">${st(av("y"))}</span> ${av("y").toLocaleString("tr-TR",{maximumFractionDigits:1})}`],["Servis",`<span style="color:#E8A317">${st(av("s"))}</span> ${av("s").toLocaleString("tr-TR",{maximumFractionDigits:1})}`],["Temizlik ve ortam",`<span style="color:#E8A317">${st(av("t"))}</span> ${av("t").toLocaleString("tr-TR",{maximumFractionDigits:1})}`]])+L.map(one).join(""):'<p class="empty">Bu tarih aralığında görüş yok.</p>');
   box.firstElementChild.style.gridColumn="1/-1";
   if(!$("out2").querySelector(".kpis"))$("out2").innerHTML="";const k=$("out2").querySelector(".kpis");k?k.after(box):$("out2").appendChild(box);box.style.marginBottom="12px"}
-auth.onAuthStateChanged(u=>{try{u?localStorage.setItem("kanaat-rapor","1"):localStorage.removeItem("kanaat-rapor")}catch(_){}$("login").classList.toggle("hide",!!u);$("app").classList.toggle("hide",!u);$("out").classList.toggle("hide",!u);if(u)setRange("7")});
+async function vLoad(){try{const d=await db.collection("config").doc("menu").get();if(d.exists)$("vdate").value=d.data().validFrom||""}catch(e){$("vmsg").textContent="Okunamadı: "+(e.code||e.message)}}
+$("vsave").onclick=async()=>{const v=$("vdate").value;if(!v){$("vmsg").textContent="Tarih seçin.";return}$("vmsg").textContent="Kaydediliyor…";
+  try{await db.collection("config").doc("menu").set({validFrom:v,at:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});$("vmsg").textContent="✓ Kaydedildi. Menüde hemen görünür."}catch(e){$("vmsg").textContent="Kaydedilemedi: "+(e.code||e.message)}};
+auth.onAuthStateChanged(u=>{if(u)vLoad();try{u?localStorage.setItem("kanaat-rapor","1"):localStorage.removeItem("kanaat-rapor")}catch(_){}$("login").classList.toggle("hide",!!u);$("app").classList.toggle("hide",!u);$("out").classList.toggle("hide",!u);if(u)setRange("7")});
 $("login").onsubmit=async e=>{e.preventDefault();$("lerr").textContent="";try{await auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value)}catch(err){$("lerr").textContent="Giriş başarısız: "+(err.code||err.message)}};
 $("out").onclick=()=>auth.signOut();
 </script>

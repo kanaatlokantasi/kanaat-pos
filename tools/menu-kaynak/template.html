@@ -97,6 +97,7 @@ html[dir=rtl] .trname{text-align:right}
 .kcal{font-size:12px;color:var(--muted);margin-inline-start:2px;align-self:center}
 .empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
 footer{margin:28px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer .legal{display:flex;align-items:center;gap:12px;margin:10px 0}footer .legal img{width:120px;height:auto;flex:none;opacity:.9}footer .legal p{margin:0;color:var(--ink);font-size:13px}
 footer h3{margin:0 0 8px;color:var(--ink);font-size:14px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .alert{background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:14px}
@@ -406,6 +407,7 @@ body.searching #menu{min-height:100vh}
     <h3 id="t-legend"></h3>
     <div class="legend" id="legend"></div>
     <p id="t-prices"></p>
+    <div class="legal"><img src="img/yerli-uretim.png" alt="Yerli Üretim" width="120" height="47"><p><span id="t-valid"></span> <span id="t-tax"></span></p></div>
     <p id="t-hours"></p>
     <p><a href="https://maps.google.com/?q=Kanaat+Lokantas%C4%B1+Selmanipak+Cad.+No:9+%C3%9Csk%C3%BCdar+%C4%B0stanbul" target="_blank" rel="noopener">Selmanipak Cad. No:9, Üsküdar, İstanbul</a></p>
     <p><a href="tel:+902163415444" dir="ltr">+90 216 341 54 44</a></p>
@@ -622,6 +624,11 @@ function pickLang(){
   return "en";
 }
 const L=a=>a[LI[lang]];
+const VF=["Fiyatlar {d} tarihinden itibaren geçerlidir.", "Prices valid from {d}.", "الأسعار سارية اعتبارًا من {d}.", "Цены действительны с {d}.", "Precios vigentes desde el {d}.", "Prix en vigueur depuis le {d}.", "价格自 {d} 起生效。", "Preise gültig ab {d}.", "価格は {d} から適用されています。", "가격은 {d}부터 적용됩니다.", "Cenas spēkā no {d}.", "Hinnat voimassa {d} alkaen.", "Preços em vigor desde {d}.", "Prezzi validi dal {d}.", "Οι τιμές ισχύουν από {d}.", "Preus vigents des del {d}.", "قیمت‌ها از تاریخ {d} معتبر است.", "Prijzen geldig vanaf {d}.", "Prețuri valabile din {d}.", "Ceny obowiązują od {d}.", "המחירים בתוקף החל מ-{d}.", "Цените са валидни от {d}.", "Çmimet të vlefshme nga {d}.", "कीमतें {d} से लागू हैं।", "قیمت‌ها از تاریخ {d} اعتبار دارد.", "價格自 {d} 起生效。", "ราคามีผลตั้งแต่วันที่ {d}", "Giá áp dụng từ ngày {d}.", "Harga berlaku sejak {d}.", "Epektibo ang mga presyo mula {d}.", "Ціни дійсні з {d}.", "Az árak {d}-tól érvényesek.", "Ceny platí od {d}.", "Ceny platia od {d}.", "Cijene vrijede od {d}.", "Kainos galioja nuo {d}.", "Priserna gäller från {d}.", "Priserne gælder fra {d}.", "Narxlar {d} dan amal qiladi.", "Bahalar {d} senesinden başlap hereketde.", "Үнэ {d}-с эхлэн хүчинтэй.", "Бағалар {d} бастап жарамды.", "Cijene važe od {d}."],TX=["Fiyatlarımıza tüm vergiler dahildir.", "All taxes are included in our prices.", "جميع الضرائب مشمولة في أسعارنا.", "Все налоги включены в цены.", "Todos los impuestos están incluidos en nuestros precios.", "Toutes taxes comprises.", "所有价格均已含税。", "Alle Preise inklusive aller Steuern.", "価格はすべて税込みです。", "모든 가격은 세금 포함입니다.", "Cenās ir iekļauti visi nodokļi.", "Hinnat sisältävät kaikki verot.", "Todos os impostos estão incluídos nos preços.", "Tutte le tasse sono incluse nei prezzi.", "Όλοι οι φόροι περιλαμβάνονται στις τιμές.", "Tots els impostos estan inclosos als preus.", "همه مالیات‌ها در قیمت‌ها لحاظ شده است.", "Alle belastingen zijn inbegrepen in onze prijzen.", "Toate taxele sunt incluse în prețuri.", "Wszystkie podatki są wliczone w ceny.", "כל המסים כלולים במחירים.", "Всички данъци са включени в цените.", "Të gjitha taksat janë të përfshira në çmime.", "हमारी कीमतों में सभी कर शामिल हैं।", "همه مالیات‌ها در قیمت‌ها شامل است.", "所有價格均已含稅。", "ราคารวมภาษีทั้งหมดแล้ว", "Giá đã bao gồm tất cả các loại thuế.", "Semua pajak sudah termasuk dalam harga.", "Kasama na ang lahat ng buwis sa aming presyo.", "Усі податки включено в ціни.", "Áraink minden adót tartalmaznak.", "Ceny zahrnují všechny daně.", "Ceny zahŕňajú všetky dane.", "Svi porezi su uključeni u cijene.", "Visi mokesčiai įskaičiuoti į kainas.", "Alla skatter ingår i priserna.", "Alle skatter er inkluderet i priserne.", "Narxlarga barcha soliqlar kiritilgan.", "Bahalara ähli salgytlar goşulan.", "Үнэд бүх татвар багтсан.", "Бағаларға барлық салықтар кіреді.", "Svi porezi su uključeni u cijene."];
+let VALID="";try{VALID=localStorage.getItem("kanaat-valid")||""}catch(_){}
+function validShow(){const a=$("t-tax");if(!a)return;a.textContent=L(TX);const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(VALID);$("t-valid").textContent=m?L(VF).replace("{d}",`${m[3]}.${m[2]}.${m[1]}`):""}
+try{fetch("https://firestore.googleapis.com/v1/projects/kanaat-qr-menu/databases/(default)/documents/config/menu?key=AIzaSyA86Pe-CM-mkAWzJKtNikJFAM-z3LTgtx0").then(r=>r.ok?r.json():null).then(j=>{const v=j&&j.fields&&j.fields.validFrom&&j.fields.validFrom.stringValue;if(v&&v!==VALID){VALID=v;try{localStorage.setItem("kanaat-valid",v)}catch(_){}validShow()}}).catch(()=>{})}catch(_){}
+
 const Lt=a=>a[LI[lang]+1];
 function price(p){if(p==null)return "";const f=Math.round(p*100)%100!==0;return p.toLocaleString("tr-TR",{minimumFractionDigits:f?2:0,maximumFractionDigits:2})+" ₺"}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -689,7 +696,7 @@ function render(){
   $("t-allergy").innerHTML="⚠️ "+esc(L(UI.allergy)+" "+L(NOSEA))+` <u>${esc(L(ALGI.title))} ›</u>`;
   $("algbtn").textContent="ⓘ "+L(ALGI.title);
   $("t-legend").textContent=L(UI.legend);
-  $("t-prices").textContent=L(UI.prices);
+  $("t-prices").textContent=L(UI.prices);validShow();
   $("t-hours").textContent=L(UI.hours);
   const XF={xG:["🌾",DIET.GF],xN:["🌰",DIET.NF],xM:["🥛",DIET.DF]};
   document.querySelectorAll(".fbtn[data-f]").forEach(b=>{const k=b.dataset.f;if(k==="pop"){b.textContent="⭐ "+L(POP);return}if(XF[k]){b.textContent=XF[k][0]+" "+Lt(XF[k][1]);return}const src=MEAT[k]||DIET[k];b.textContent=src[0]+" "+Lt(src)});
