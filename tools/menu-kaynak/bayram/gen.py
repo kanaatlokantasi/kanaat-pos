@@ -3,18 +3,17 @@ import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import 
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 SRC=os.path.join(HERE,'../../../menu/img/flags/')
+PAL=json.load(open(os.path.join(HERE,'palettes.json')))
+def snap(c):
+    r,gg,b=(int(c[k:k+2],16) for k in (1,3,5))
+    if min(r,gg,b)>205: return '#ffffff'
+    if max(r,gg,b)<45: return '#000000'
+    return c
 def palette(cc):
     if cc=='AF': return None,['#2e7d32','#d9677a','#e9b949']
     if cc=='*ZH': return None,['#d7262e','#e9b949','#b3121b']
-    s=open(SRC+cc.lower()+'.svg').read()
-    cols=[c.lower() for c in re.findall(r'fill="(#[0-9a-fA-F]{3,6})"',s)]
-    def lum(c):
-        c=c.lstrip('#');c=''.join(x*2 for x in c) if len(c)==3 else c
-        r,g,b=(int(c[i:i+2],16)/255 for i in (0,2,4));return .2126*r+.7152*g+.0722*b
-    cols=[c for c in cols if 0.03<lum(c)<0.9]
-    seen=[];[seen.append(c) for c in cols if c not in seen]
-    if len(seen)<2: seen+=['#c9a227']
-    return cc.lower(),seen[:3]
+    OVR={'CN':['#ee1c25','#ffde00'],'MA':['#c1272d','#006233']}  # küçük yıldızlar alan eşiğinin altında kalıyor
+    return cc.lower(),OVR.get(cc) or [snap(x.split(':')[0]) for x in PAL[cc.lower()]]
 OUT=[]
 for d,cc,n,g in data.H:
     fl,pal=palette(cc)

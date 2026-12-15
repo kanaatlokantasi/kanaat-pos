@@ -2,7 +2,7 @@ const BAYCSS=`#bay{position:fixed;inset:0;z-index:90;display:flex;align-items:ce
 #bay.on{opacity:1}#bay canvas{position:absolute;inset:0;pointer-events:none}
 .bcard{position:relative;box-sizing:border-box;width:min(86vw,350px);background:#fbf7ef;border-radius:26px;padding:30px 24px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28);overflow:hidden;transform:translateY(18px) scale(.96);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
 #bay.on .bcard{transform:none}
-.bcard::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,var(--c1) 0 33.3%,var(--c2) 33.3% 66.6%,var(--c3) 66.6%)}
+.bcard::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.08);background:linear-gradient(90deg,var(--c1) 0 33.3%,var(--c2) 33.3% 66.6%,var(--c3) 66.6%)}
 .bcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c1) 14%,transparent),transparent 60%)}
 .bfl{position:relative;width:132px;height:99px;margin:6px auto 18px;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);animation:bwave 3.2s ease-in-out infinite;transform-origin:0 50%}
 .bfl img{width:100%;height:100%;object-fit:cover;display:block}
@@ -13,7 +13,7 @@ const BAYCSS=`#bay{position:fixed;inset:0;z-index:90;display:flex;align-items:ce
 .bgr{font-family:var(--serif,Georgia,serif);font-size:25px;line-height:1.2;font-weight:700;color:#1f2a24;margin:0 0 10px}
 .bnm{font-size:15.5px;line-height:1.35;color:#3d463f;font-weight:600}
 .bdt{font-size:12.5px;color:#8a8577;margin-top:6px;letter-spacing:.02em}
-.bor{margin:16px 0 14px;display:flex;justify-content:center;gap:8px}.bor i{width:6px;height:6px;border-radius:50%;background:var(--c1)}.bor i:nth-child(2){background:var(--c2);width:24px;border-radius:3px}.bor i:nth-child(3){background:var(--c3)}
+.bor{margin:16px 0 14px;display:flex;justify-content:center;gap:8px}.bor i{width:6px;height:6px;border-radius:50%;background:var(--c1);box-shadow:0 0 0 1px rgba(0,0,0,.12)}.bor i:nth-child(2){background:var(--c2);width:24px;border-radius:3px}.bor i:nth-child(3){background:var(--c3)}
 .bft{display:flex;justify-content:center}.bft img{height:42px;opacity:.9}
 .bx{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.06);font-size:20px;line-height:32px;color:#555;z-index:2}
 [dir=rtl] .bx{right:auto;left:12px}
