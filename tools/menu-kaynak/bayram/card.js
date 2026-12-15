@@ -43,6 +43,8 @@ function bayCountry(lg){const want=lg==="zh-TW"?"zh":lg;
     const r=p.slice(1).find(x=>/^[A-Za-z]{2}$/.test(x));if(r)return r.toUpperCase()}
   return BAYHOME[lg]||null}
 function bayThx(y){const d=new Date(Date.UTC(y,10,1));const first=(4-d.getUTCDay()+7)%7+1;return y+"-11-"+String(first+21).padStart(2,"0")}
-function bayToday(today,lg){const cc=bayCountry(lg);if(!cc&&!lg.startsWith("zh"))return null;const md=today.slice(5),thx=bayThx(+today.slice(0,4));
+function bayToday(today,lg){const cc=bayCountry(lg);if(!cc&&!lg.startsWith("zh"))return null;
+  if(lg==="tr"&&cc==="TR")return null; // şimdilik Türkçe + Türkiye bölgeli telefonlara bayram kartı gösterilmiyor
+const md=today.slice(5),thx=bayThx(+today.slice(0,4));
   return BAYRAM.find(h=>h.n[lg]&&(h.c===cc||(h.c==="*ZH"&&lg.startsWith("zh")))&&h.d.some(k=>k===md||k===today||(k==="THX"&&today===thx)))||null}
 function bayFind(q){const m=/^([A-Z*]{2,3})-(.+)$/.exec(q);if(!m)return null;return BAYRAM.find(h=>h.c===m[1]&&h.d.includes(m[2]))||null}
