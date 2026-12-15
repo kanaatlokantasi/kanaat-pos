@@ -863,7 +863,7 @@ function chefOpen(){
   $("chef").classList.add("open");ST.add("chefShow");
 }
 function availBlink(){document.querySelectorAll(".avail").forEach(e=>{e.classList.remove("blink");void e.offsetWidth;e.classList.add("blink")})}
-function chefClose(){$("chef").classList.remove("open")}
+function chefClose(){const w=$("chef").classList.contains("open");$("chef").classList.remove("open");if(w&&window.__bayAfterChef)window.__bayAfterChef()}
 $("cx").addEventListener("click",chefClose);
 $("chef").addEventListener("click",e=>{if(e.target===e.currentTarget)chefClose()});
 $("cfab").addEventListener("click",()=>chatOpen());
@@ -1656,6 +1656,18 @@ try{if(sessionStorage.getItem("kanaat-open")!=="1"){sessionStorage.setItem("kana
 $("cfab").setAttribute("aria-label",CL(CHAT.title));
 let seen=false;try{seen=sessionStorage.getItem("kanaat-chef")==="1"}catch(_){}
 availBlink();if(!seen&&chefItem()){window._chefT=setTimeout(()=>{if(document.querySelector(".chat.open,.calc.open,.cart.open"))return;chefOpen();try{sessionStorage.setItem("kanaat-chef","1")}catch(_){}},14000)}
+// Milli bayram kartı: misafirin ülkesinin bayramıysa, şefin önerisi kapandıktan 1,5 sn sonra (günde bir kez)
+(function(){const qb=new URLSearchParams(location.search).get("bayram");const today=ST.day().d;let bs="";try{bs=localStorage.getItem("kanaat-bayram")||""}catch(_){}
+  if(!qb&&bs===today)return;const chefWill=!seen&&!!chefItem();
+  const sc=document.createElement("script");sc.src="bayram.js?v="+encodeURIComponent("__VER__");sc.onload=()=>{
+    const pick=()=>qb?bayFind(qb):bayToday(today,lang);if(!qb&&!pick())return;let done=false;
+    const fire=()=>{if(done)return;if(document.getElementById("snowcard")){setTimeout(fire,3000);return}const h=pick();if(!h)return;done=true;
+      const lg=h.n[lang]?lang:Object.keys(h.n)[0];if(!qb){try{localStorage.setItem("kanaat-bayram",today)}catch(_){}ST.add("bayram")}
+      const o=bayShow(h,lg,new Date(today+"T12:00:00"));setTimeout(()=>o.close(),12000)};
+    if(qb)setTimeout(fire,600);
+    else if(chefWill){window.__bayAfterChef=()=>setTimeout(fire,1500);setTimeout(fire,14000+20000)}
+    else setTimeout(fire,3000)};
+  document.head.appendChild(sc)})();
 }
 
 /* ❄️ Kar: Üsküdar'da kar yağıyorsa kısa animasyon + Kuzu Haşlama önerisi (günde 1 kez; ?kar=1 deneme) */
