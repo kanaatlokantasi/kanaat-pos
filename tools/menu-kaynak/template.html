@@ -428,6 +428,7 @@ body.searching #menu{min-height:100vh}
 .algnote{list-style:none;margin-inline-start:-20px;color:var(--muted);font-size:13px}
 .algn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .algn>span{display:flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--muted)}
+.name .qty{display:block;font-size:.66em;font-weight:500;opacity:.72;margin-top:2px;letter-spacing:.01em}
 </style>
 </head>
 <body>
@@ -706,6 +707,7 @@ try{fetch("https://firestore.googleapis.com/v1/projects/kanaat-qr-menu/databases
 
 const Lt=a=>a[LI[lang]+1];
 function price(p){if(p==null)return "";const f=Math.round(p*100)%100!==0;return p.toLocaleString("tr-TR",{minimumFractionDigits:f?2:0,maximumFractionDigits:2})+" ₺"}
+function nmH(s){s=String(s);const m=s.match(/^(.*?)\s*[(（]([^()（）]*\d[^()（）]*)[)）]\s*$/);return m&&m[1]?esc(m[1])+`<span class="qty">${esc(m[2].replace(/(\d) /g,"$1\u00a0"))}</span>`:esc(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function norm(s){return String(s).toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i")}
 function imgTag(it){
@@ -748,8 +750,8 @@ function sayBtn(it){return lang!=="tr"&&CAN_SAY?`<button class="say" type="butto
 function headHTML(it){
   const fx=pfx(it.p,lang);
   const pr=`<div class="pwrap"><span class="price" dir="ltr">${price(it.p)}</span>${fx?`<small class="pfx" dir="ltr">${esc(fx)}</small>`:""}</div>`;
-  if(lang==="tr")return popB(it)+`<div class="row"><h3 class="name" lang="tr">${esc(it.tr)}</h3>${pr}</div>`;
-  return popB(it)+`<div class="row"><h3 class="name tl">${esc(it.t[LI[lang]-1])}</h3>${pr}</div><p class="trname" lang="tr" dir="ltr">${esc(it.tr)}</p>`;
+  if(lang==="tr")return popB(it)+`<div class="row"><h3 class="name" lang="tr">${nmH(it.tr)}</h3>${pr}</div>`;
+  return popB(it)+`<div class="row"><h3 class="name tl">${nmH(it.t[LI[lang]-1])}</h3>${pr}</div><p class="trname" lang="tr" dir="ltr">${esc(it.tr)}</p>`;
 }
 function itemDesc(it){
   const parts=[];
@@ -970,7 +972,7 @@ function chefOpen(){
   const d=$("cdish");
   if(it.img){d.classList.remove("hide");d.dataset.r=REMOTE+"images/"+encodeURIComponent(it.img);d.onerror=()=>{if(d.dataset.r){d.src=d.dataset.r;d.dataset.r=""}else d.classList.add("hide")};d.src="img/"+it.loc}else d.classList.add("hide");
   const notes=itemDesc(it);
-  $("cbody").innerHTML=popB(it)+`<div class="row crow1"><h3 class="name">${esc(lang==="tr"?it.tr:it.t[LI[lang]-1])}</h3>${CAN_SAY&&lang!=="tr"?`<button class="say csay" type="button" id="csay" aria-label="🔊"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}<span class="price" dir="ltr">${price(it.p)}</span></div>${lang!=="tr"?`<p class="trname" lang="tr" dir="ltr">${esc(it.tr)}</p>`:""}`+(notes.length?`<p class="sub">${notes.map(esc).join(" · ")}</p>`:"")+tags(it)+
+  $("cbody").innerHTML=popB(it)+`<div class="row crow1"><h3 class="name">${nmH(lang==="tr"?it.tr:it.t[LI[lang]-1])}</h3>${CAN_SAY&&lang!=="tr"?`<button class="say csay" type="button" id="csay" aria-label="🔊"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}<span class="price" dir="ltr">${price(it.p)}</span></div>${lang!=="tr"?`<p class="trname" lang="tr" dir="ltr">${esc(it.tr)}</p>`:""}`+(notes.length?`<p class="sub">${notes.map(esc).join(" · ")}</p>`:"")+tags(it)+
     `<button class="cbtn" id="cshow" type="button">${esc(CL(CHEF_UI.show))}</button><p class="cfine">${esc(CL(AVAIL_UI.chef))}</p>`;
   $("cshow").onclick=()=>{ST.add("chefGo");chefClose();fsel=null;$("q").value="";document.querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",false));filter();
     jumpTo(document.querySelector(`.item[data-id="${it.id}"]`))};
