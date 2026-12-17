@@ -707,7 +707,9 @@ try{fetch("https://firestore.googleapis.com/v1/projects/kanaat-qr-menu/databases
 
 const Lt=a=>a[LI[lang]+1];
 function price(p){if(p==null)return "";const f=Math.round(p*100)%100!==0;return p.toLocaleString("tr-TR",{minimumFractionDigits:f?2:0,maximumFractionDigits:2})+" ₺"}
-function nmH(s){s=String(s);const m=s.match(/^(.*?)\s*[(（]([^()（）]*\d[^()（）]*)[)）]\s*$/);return m&&m[1]?esc(m[1])+`<span class="qty">${esc(m[2].replace(/(\d) /g,"$1\u00a0"))}</span>`:esc(s)}
+function nmH(s){s=String(s);let m=s.match(/^(.*?)\s*[(（]([^()（）]*\d[^()（）]*)[)）]\s*$/)||s.match(/^(.*?)\s*[,，、]\s*(\d[\d.,]*\s*\S{1,8})\s*$/),main,q;
+  if(m&&m[1]){main=m[1];q=m[2]}else{m=s.match(/^(.*?)\s*[(（](\d[^()（）]*)[)）]\s*([:：].*)$/);if(m&&m[1]){main=m[1]+m[3];q=m[2]}}
+  return q?esc(main)+`<span class="qty">${esc(q.replace(/(\d) /g,"$1\u00a0"))}</span>`:esc(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function norm(s){return String(s).toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i")}
 function imgTag(it){
