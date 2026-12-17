@@ -1766,7 +1766,7 @@ else if(HASH.startsWith("#o=")){approvedView(decodeURIComponent(HASH.slice(3)))}
 else{
 lang=pickLang();
 // Mini yemek videoları: yemek detayında fotoğrafın yerinde sessiz döngü; listede ▶ işareti
-window.VID={}; // onaydan sonra: {"Etli Biber Dolması":"vid/etli-biber-dolmasi.mp4"}
+window.VID={"Etli Biber Dolması":"vid/etli-biber-dolmasi.mp4"};
 function vidMark(){document.querySelectorAll(".item[data-id]").forEach(e=>{const it=BYID[e.dataset.id];const ph=e.querySelector(".ph");if(ph&&it&&VID[it.tr])ph.classList.add("hasvid")})}
 new MutationObserver(()=>{if(!$("photov").classList.contains("open")){const v=$("pvid");if(v){v.pause();v.remove();$("pimg").classList.remove("hide")}}}).observe(document.getElementById("photov"),{attributes:true,attributeFilter:["class"]});
 CHAT.q=CHAT.q.filter(x=>x.id!=="olive");
