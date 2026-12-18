@@ -733,7 +733,7 @@ const USE_FILES=true; // ElevenLabs Türkçe sesleri (menu/ses11/<h>.mp3)
 const CAN_SAY=true;
 let SAY_AU=null;
 function sayTr(t,btn){const h=USE_FILES&&SAYH[t];
-  if(h){try{if(SAY_AU){SAY_AU.pause();SAY_AU=null}if(HAS_TTS)speechSynthesis.cancel();const a=new Audio("ses11/"+h+".mp3");SAY_AU=a;
+  if(h){try{if(SAY_AU){SAY_AU.pause();SAY_AU=null}if(HAS_TTS)speechSynthesis.cancel();const a=new Audio(SAYB[h]||("ses11/"+h+".mp3"));SAY_AU=a;if(!SAYB[h])sayGet(h);
     if(btn)btn.classList.add("on");const done=()=>{if(btn)btn.classList.remove("on")};a.onended=done;
     let fb=false;const fall=()=>{if(fb)return;fb=true;done();if(SAY_AU===a)SAY_AU=null;sayTts(t,btn)};
     a.onerror=fall;const pr=a.play();if(pr&&pr.catch)pr.catch(fall);ST.add("say");return}catch(_){}}
@@ -741,13 +741,16 @@ function sayTr(t,btn){const h=USE_FILES&&SAYH[t];
 function sayTts(t,btn){if(!HAS_TTS)return;try{const u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";u.rate=.8;const v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;
   if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on")}speechSynthesis.cancel();speechSynthesis.speak(u);ST.add("say")}catch(_){}}
 if(HAS_TTS){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(_){}}
-/* Sesleri menü açıldıktan sonra, boşta iken sırayla önceden indir (ilk açılışı yavaşlatmaz) */
-(function(){if(!USE_FILES)return;const nc=navigator.connection;if(nc&&(nc.saveData||/2g/.test(nc.effectiveType||"")))return;
-  const files=[...new Set(Object.values(SAYH))];let i=0;
-  const idle=f=>("requestIdleCallback" in window)?requestIdleCallback(f,{timeout:4000}):setTimeout(f,300);
-  const next=()=>{if(i>=files.length)return;const h=files[i++];
-    fetch("ses11/"+h+".mp3",{priority:"low"}).catch(()=>{}).finally(()=>idle(next))};
-  addEventListener("load",()=>setTimeout(()=>idle(next),1500));})();
+/* Sesler: ekranda görünen yemeklerin sesi arka planda indirilir ve bellekte tutulur (iPhone'da dokununca anında çalar). Hepsini birden indirmez. */
+const SAYB={},SAYQ=[],SAYP={};let SAYN=0;
+function sayGet(h){if(SAYB[h]||SAYP[h])return;SAYP[h]=1;SAYQ.push(h);sayPump()}
+function sayPump(){while(SAYN<2&&SAYQ.length){const h=SAYQ.shift();SAYN++;
+  fetch("ses11/"+h+".mp3").then(r=>r.ok?r.blob():null).then(b=>{if(b&&b.size)SAYB[h]=URL.createObjectURL(b)}).catch(()=>{}).finally(()=>{SAYN--;delete SAYP[h];sayPump()})}}
+(function(){if(!USE_FILES||!("IntersectionObserver" in window))return;const nc=navigator.connection;if(nc&&nc.saveData)return;
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);const h=SAYH[e.target.dataset.say];if(h)sayGet(h)}},{rootMargin:"300px 0px"});
+  const scan=()=>document.querySelectorAll("button.say[data-say]:not([data-io])").forEach(b=>{b.dataset.io="1";io.observe(b)});
+  new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,250)}).observe(document.body,{childList:true,subtree:true});
+  addEventListener("load",()=>setTimeout(scan,800))})();
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-say]");if(!b)return;e.preventDefault();e.stopPropagation();sayTr(b.dataset.say,b)},true);
 function sayBtn(it){return lang!=="tr"&&CAN_SAY?`<button class="say" type="button" data-say="${esc(it.tr)}" aria-label="🔊 ${esc(it.tr)}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}
 function headHTML(it){
@@ -979,7 +982,7 @@ function chefOpen(){
     `<button class="cbtn" id="cshow" type="button">${esc(CL(CHEF_UI.show))}</button><p class="cfine">${esc(CL(AVAIL_UI.chef))}</p>`;
   $("cshow").onclick=()=>{ST.add("chefGo");chefClose();fsel=null;$("q").value="";document.querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",false));filter();
     jumpTo(document.querySelector(`.item[data-id="${it.id}"]`))};
-  if($("csay"))$("csay").onclick=e=>{e.stopPropagation();ST.add("chefSay");sayTr(it.tr,$("csay"))};
+  if(USE_FILES&&SAYH[it.tr])sayGet(SAYH[it.tr]);if($("csay"))$("csay").onclick=e=>{e.stopPropagation();ST.add("chefSay");sayTr(it.tr,$("csay"))};
   $("chef").classList.add("open");ST.add("chefShow");
 }
 function availBlink(){document.querySelectorAll(".avail").forEach(e=>{e.classList.remove("blink");void e.offsetWidth;e.classList.add("blink")})}
