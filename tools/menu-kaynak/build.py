@@ -131,6 +131,10 @@ def main():
         if not line.strip() or line.startswith("#"): continue
         f = line.split("|")
         cat, tr, price, img, kcal, meat, alg, diet, notes, trn = f[:10]
+        for _a in (alg.split(",") if alg else []):
+            assert _a in ("G","M","E","N","C","F","S"), f"Geçersiz alerjen kodu {_a!r}: {tr}"
+        for _m in meat:
+            assert _m in ("b","l","c","t","f"), f"Geçersiz et kodu {_m!r}: {tr}"
         diet_l = diet.split(",") if diet else []
         if "V" in diet_l and "v" not in diet_l:  # vegan ise vejetaryen de
             diet_l.insert(diet_l.index("V") + 1, "v")
