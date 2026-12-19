@@ -203,6 +203,8 @@ html.yeni .photo figcaption{position:relative;margin-top:-26px;background:var(--
 html.yeni .photo figcaption b{font:600 24px/1.2 "Playfair Display","Noto Serif",Georgia,serif}
 html.yeni #pclose{top:calc(14px + env(safe-area-inset-top));background:rgba(255,255,255,.94);color:#1B2A4A;box-shadow:0 2px 12px rgba(0,0,0,.18)}
 html.yeni .ppair{border-top:0;padding:0 20px 28px}
+html.yeni .photo.tight .ppair .dchips img{aspect-ratio:16/10;height:auto;object-fit:cover}
+html.yeni .photo.tight figcaption{padding-top:16px;padding-bottom:6px}
 html.yeni .ppair p{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 html.yeni .avail{background:#1D3A7A;border-radius:16px}
 html.yeni .avail.blink{animation-name:availBlinkY}@keyframes availBlinkY{0%,100%{background:#1D3A7A;box-shadow:0 0 0 0 rgba(29,58,122,0)}50%{background:#2F55A8;box-shadow:0 0 0 5px rgba(29,58,122,.3)}}
@@ -932,8 +934,15 @@ $("menu").addEventListener("click",e=>{
   {let pl=$("plk");if(!pl){pl=document.createElement("div");pl.id="plk";$("ptags").after(pl)}pl.innerHTML=likeBtn(it)}
   const pp=$("ppair"),pr=pairsFor(it.tr);if(pr&&pr.length){const ts=pr.map(findByName).filter(Boolean);ST.add("pairShow_"+it.c);pp.innerHTML=`<p>${esc(L(PAIR_UI))}</p><div class="dchips">${ts.map(t=>`<button type="button" data-pair="${t.id}" data-from="${it.c}">${thumb(t)}<span><b>${esc(lang==="tr"?t.tr:t.t[LI[lang]-1])}</b>${pairTags(t)}</span></button>`).join("")}</div>`;pp.classList.remove("hide")}else{pp.classList.add("hide");pp.innerHTML=""}
   const ps=$("psay");ps.classList.add("hide");if(CAN_SAY&&lang!=="tr"){ps.dataset.say=it.tr;ps.setAttribute("aria-label","🔊 "+it.tr);ps.classList.remove("hide")}
-  $("photov").classList.add("open");ST.add("photo_"+it.c);
+  $("photov").classList.add("open");fitPV();ST.add("photo_"+it.c);
 });
+function fitPV(){const o=$("photov");if(!document.documentElement.classList.contains("yeni")||!o.classList.contains("open"))return;
+  const m=$("pvid")||$("pimg"),f=o.querySelector("figure");m.style.height="";m.style.aspectRatio="";o.scrollTop=0;o.classList.remove("tight");
+  const fit=()=>{const rest=f.scrollHeight-m.offsetHeight,H=o.clientHeight;let want=H-rest;
+    if(want<H*.34&&!o.classList.contains("tight")){o.classList.add("tight");return requestAnimationFrame(fit)}
+    if(want<m.offsetHeight||m.style.height){m.style.height=Math.max(Math.round(H*.28),want)+"px";m.style.aspectRatio="auto";m.style.objectFit="cover"}};
+  requestAnimationFrame(fit);f.querySelectorAll("#ppair img").forEach(x=>{if(!x.complete)x.addEventListener("load",()=>requestAnimationFrame(fit),{once:true})});setTimeout(()=>requestAnimationFrame(fit),350)}
+addEventListener("resize",()=>fitPV());
 $("photov").addEventListener("click",e=>{const lb=e.target.closest("[data-like]");if(lb){e.stopPropagation();const id=lb.dataset.like,it=BYID[id];if(!it)return;
   const on=!LK.has(id);on?LK.add(id):LK.delete(id);likeSave();ST.add("like_"+it.c,on?1:-1);ST.add("likeL_"+lang+"_"+it.c,on?1:-1);ST.flush();
   lb.outerHTML=likeBtn(it);likeMark();kartLoad();if(on&&navigator.vibrate)try{navigator.vibrate(15)}catch(_){}return}
