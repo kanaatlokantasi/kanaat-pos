@@ -1245,7 +1245,8 @@ const keyOf=(c,v)=>v?c+"~"+v:c;
 const splitKey=k=>{const [c,v]=k.split("~");return [c,v||""]};
 let TIP=null; // {k:"p",v:10} yüzde | {k:"m",v:kuruş}
 let SPLIT=1,FX=null;
-fetch("../fx.json?t="+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.EUR>0&&j.USD>0){FX=j;if(typeof cartPaint==="function")cartPaint()}}).catch(()=>{});
+function fxPaint(){document.querySelectorAll(".item[data-id] .pwrap").forEach(w=>{if(w.querySelector(".pfx"))return;const it=BYID[w.closest(".item").dataset.id];const f=it&&pfx(it.p,lang);if(f){const sm=document.createElement("small");sm.className="pfx";sm.dir="ltr";sm.textContent=f;w.appendChild(sm)}})}
+fetch("../fx.json?t="+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.EUR>0&&j.USD>0){FX=j;fxPaint();if(typeof cartPaint==="function")cartPaint()}}).catch(()=>{});
 const LOC=g=>g==="zh"?"zh-CN":g;
 function fxText(tl,g){return pfx(tl,g)}
 const FX_CUR={en:"GBP",ar:"SAR",ru:"RUB",zh:"CNY",ja:"JPY",ko:"KRW",ro:"RON",sv:"SEK",da:"DKK",kk:"KZT"};
