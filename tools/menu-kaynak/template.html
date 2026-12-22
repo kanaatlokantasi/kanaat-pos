@@ -432,6 +432,7 @@ body.searching #menu{min-height:100vh}
 .algn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .algn>span{display:flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--muted)}
 .name .qty{display:block;font-size:.66em;font-weight:500;opacity:.72;margin-top:2px;letter-spacing:.01em}
+.catvid{display:flex;justify-content:center;margin:4px 0 14px}.catvid video{width:min(78vw,320px);aspect-ratio:1;border-radius:22px;box-shadow:0 10px 28px rgba(40,10,10,.28);background:#3a0d12;object-fit:cover}
 </style>
 </head>
 <body>
@@ -792,7 +793,7 @@ function render(){
   for(const c of MENU){
     const ci=catImg(c);
     nav+=`<a href="#c-${c.id}" data-c="${c.id}">${ci?`<i class="ci" style="background-image:url('${ci}')"></i>`:""}<span>${esc(L(CAT[c.id]))}</span></a>`;
-    const cb=catBanner(c);html+=`<section class="cat" id="c-${c.id}"><h2${cb?` style="--ci:url('${cb}');--cp:${CAT_POS[c.id]||"center"}"`:""}><span>${esc(L(CAT[c.id]))}</span></h2>`;
+    const cb=catBanner(c);html+=`<section class="cat" id="c-${c.id}"><h2${cb?` style="--ci:url('${cb}');--cp:${CAT_POS[c.id]||"center"}"`:""}><span>${esc(L(CAT[c.id]))}</span></h2>`;if(CAT_VID[c.id])html+=`<div class="catvid"><video muted loop playsinline preload="none" poster="${CAT_VID[c.id]}.jpg" data-src="${CAT_VID[c.id].replace("img/","vid/")}.mp4" aria-hidden="true"></video></div>`;
     if(CNOTE[c.id])html+=`<p class="cnote">${esc(L(CNOTE[c.id]))}</p>`;
     html+=`<div class="items">`;
     for(const it of c.items){
@@ -840,6 +841,11 @@ function wbVis(){const w=$("wb");if(w)w.classList.toggle("hide",!!($("q").value.
 const CAT_PIC={soup:"Kuzu Ayak Paça Çorbası",kofte:"Kadınbudu Köfte",rice:"Fırın Makarna",veg:"Karnıyarık",meat:"Kuzu Haşlama",grill:"Izgara Köfte",olive:"Zeytinyağlı Enginar",compote:"Vişne Komposto",dessert:"Ayva Tatlısı (Kaymaklı)",drink:"Türk Kahvesi",togo:"Kazandibi (4'lü)",yog:"Çömlekte Koyun Yoğurdu (1 kg)",jam:"Ayva Reçeli"};
 const CAT_BANNER={veg:"Karnıyarık"};
 const CAT_POS={drink:"center 28%"};
+const CAT_VID={compote:"img/kompostolar-cark"};
+(function(){if(!("IntersectionObserver" in window))return;const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(rm)continue;if(!v.src){v.src=v.dataset.src}v.play().catch(()=>{})}else if(v.src)v.pause()}},{rootMargin:"200px 0px"});
+  const scan=()=>document.querySelectorAll(".catvid video:not([data-io])").forEach(v=>{v.dataset.io="1";io.observe(v)});
+  new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,200)}).observe(document.documentElement,{childList:true,subtree:true});scan()})();
 function catBanner(c){const it=CAT_BANNER[c.id]&&c.items.find(i=>i.tr===CAT_BANNER[c.id]&&i.img);return it?`img/${it.loc||it.img}`:catImg(c)}
 function catImg(c){const m=+ST.day().d.slice(5,7);const want=c.id==="salad"?(m>=5&&m<=9?"Çoban Salata":"Mevsim Salata"):CAT_PIC[c.id];
   const it=c.items.find(i=>i.tr===want&&i.img)||c.items.find(i=>i.img&&i.notes.includes("pop"))||c.items.find(i=>i.img);return it?`img/${it.loc||it.img}`:""}
