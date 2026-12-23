@@ -148,6 +148,7 @@ b3ce961f91	Türlü
 b3f6dbe7c2	Zeytinyağlı Domates Dolması
 b67df035e0	Kuzu Ciğer Sarma
 b6b9d073f3	Bir kiloluk gül tatlısı.
+b7a7caa34c	Mercimek
 b7fd2d2738	Zeytinyağlı Enginar
 b967959d93	Özbek Pilavı
 b99ee773de	Cacık
