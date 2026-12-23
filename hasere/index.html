@@ -276,6 +276,13 @@ footer{padding-block:30px 90px;color:var(--muted);font-size:13px}
 .lb-bar{min-width:0}
 .lb-view{min-width:0;width:100%}
 
+.cklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (max-width:560px){.cklist{grid-template-columns:minmax(0,1fr)}}
+.ck{display:grid;grid-template-columns:auto minmax(0,1fr) 84px;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer;background:var(--surface)}
+.ck.on{border-color:var(--accent);background:var(--accent-soft)}
+.ck input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.ckn{font-size:14px;line-height:1.25}
+.ckq{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 8px;width:100%;min-width:0;font-size:15px}
 </style>
 </head>
 <body>
@@ -451,7 +458,7 @@ function render(){
   document.body.classList.toggle("placing",!!placing);
   spy();
 }
-function footer(){return`<footer class="wrap"><div>Bu sayfa ${esc(META&&META.business?META.business.legal:"Kanaat Lokantası")} tarafından tutulur.</div><div class="ver" id="ver">Haşere · Sürüm 10</div></footer>`}
+function footer(){return`<footer class="wrap"><div>Bu sayfa ${esc(META&&META.business?META.business.legal:"Kanaat Lokantası")} tarafından tutulur.</div><div class="ver" id="ver">Haşere · Sürüm 11</div></footer>`}
 function countByType(){const st=META.stations||[];return Object.keys(TYPES).map(t=>[t,st.filter(s=>s.type===t).length]).filter(x=>x[1]).map(([t,n])=>`${n} ${TYPES[t].kisa}`).join(" · ")}
 function stationsSorted(){const o=Object.keys(TYPES);return (META.stations||[]).slice().sort((a,b)=>o.indexOf(a.type)-o.indexOf(b.type)||(parseInt(a.no)||0)-(parseInt(b.no)||0))}
 function popHtml(){
@@ -681,6 +688,16 @@ function sheet(html){
   ov.addEventListener("click",e=>{if(e.target===ov&&!f.dataset.busy)ov.remove()});
   return{f,ov}}
 function datalist(id,arr){return`<datalist id="${id}">${[...new Set(arr.filter(Boolean))].map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>`}
+/* paper-form style checklists: tick what the form shows, type the amount */
+const FORM_BIO=["Maxforce Prime","Alfamax SE","Zagor Pasta","Alfa Tagro SC"];
+function bioNames(){const out=FORM_BIO.slice();(META&&META.products||[]).forEach(p=>{if(p.name&&!out.some(x=>norm(x)===norm(p.name)))out.push(p.name)});return out}
+function checkList(name,items,rows,unit){
+  const chosen=new Map((rows||[]).map(r=>[norm(r.name),r]));const known=new Set(items.map(norm));
+  const html=`<div class="cklist" data-ck="${name}">${items.map(it=>{const r=chosen.get(norm(it));return`<label class="ck${r?" on":""}"><input type="checkbox" value="${esc(it)}" ${r?"checked":""}><span class="ckn">${esc(it)}</span><input type="text" class="ckq" value="${esc(r?r.qty:"")}" placeholder="${unit}" inputmode="decimal" aria-label="${esc(it)} miktarı"></label>`}).join("")}</div>`;
+  return{html,extras:(rows||[]).filter(r=>!known.has(norm(r.name)))}}
+function readChecks(f,name){return[...f.querySelectorAll(`[data-ck="${name}"] .ck`)].map(l=>{const c=l.querySelector("input[type=checkbox]"),q=l.querySelector(".ckq").value.trim();return c.checked||q?{name:c.value,qty:q}:null}).filter(Boolean)}
+document.addEventListener("input",e=>{const q=e.target.closest(".ckq");if(!q)return;const l=q.closest(".ck"),c=l.querySelector("input[type=checkbox]");if(q.value.trim()&&!c.checked){c.checked=true}l.classList.toggle("on",c.checked)});
+document.addEventListener("change",e=>{const c=e.target.closest(".ck input[type=checkbox]");if(!c)return;const l=c.closest(".ck");l.classList.toggle("on",c.checked);if(c.checked){const q=l.querySelector(".ckq");if(!q.value)setTimeout(()=>q.focus(),0)}});
 function rowsHtml(name,rows,listId){return(rows.length?rows:[{name:"",qty:""}]).map(r=>`<div class="rowx"><input type="text" name="${name}-n" value="${esc(r.name)}" list="${listId}" placeholder="Ad" aria-label="Ad"><input type="text" name="${name}-q" value="${esc(r.qty)}" placeholder="Miktar" aria-label="Miktar"><button type="button" class="btn sm" data-rm aria-label="Satırı sil">×</button></div>`).join("")}
 function readRows(f,name){const ns=[...f.querySelectorAll(`[name="${name}-n"]`)],qs=[...f.querySelectorAll(`[name="${name}-q"]`)];return ns.map((n,i)=>({name:n.value.trim(),qty:qs[i].value.trim()})).filter(r=>r.name)}
 const delConfirm=(f,sel,label)=>{f.querySelector(sel).innerHTML=`<div class="confirm">${label} <span style="display:flex;gap:6px"><button type="button" class="btn sm" data-nodel>Hayır</button><button type="button" class="btn sm danger" data-yesdel>Evet, sil</button></span></div>`};
@@ -709,6 +726,9 @@ function visitForm(v){
   const isNew=!v;
   v=v?JSON.parse(JSON.stringify(v)):{id:uid(),date:iso(today),sira:"",reasons:["Rutin"],scope:["Uygulama"],areas:"Genel",activity:"yok",target:"Yürüyen haşere",materials:[],biocides:[],applicator:"",lead:"",signedBy:"",note:"",photos:[],pdfs:[]};
   const pend=[];const people=k=>VISITS.map(x=>x[k]);
+  if(isNew){const lastV=visitsSorted()[0];if(lastV){v.applicator=lastV.applicator||"";v.lead=lastV.lead||""}}
+  const ckMat=checkList("mat",MATERIALS,v.materials,"adet");
+  const ckBio=checkList("bio",bioNames(),v.biocides,"gr / ml");
   const {f,ov}=sheet(`
     <h2>${isNew?"Yeni ziyaret":"Ziyareti düzenle"}</h2>
     <div class="grid2"><div class="field"><label for="vf-date">Uygulama tarihi</label><input id="vf-date" type="date" name="date" value="${v.date}" required></div>
@@ -721,8 +741,8 @@ function visitForm(v){
     <div class="grid2"><div class="field"><label for="vf-areas">Kontrol edilen bölümler</label><input id="vf-areas" type="text" name="areas" value="${esc(v.areas)}"></div>
       <div class="field"><label for="vf-act">Zararlı aktivitesi</label><select id="vf-act" name="activity"><option value="yok" ${v.activity==="yok"?"selected":""}>Yok</option><option value="var" ${v.activity==="var"?"selected":""}>Var</option><option value="belirsiz" ${v.activity==="belirsiz"?"selected":""}>Formda belirtilmemiş</option></select></div></div>
     <div class="field"><label for="vf-target">Hedef zararlı / aktivite açıklaması</label><input id="vf-target" type="text" name="target" value="${esc(v.target)}"></div>
-    <div class="field"><span class="lab">Kullanılan malzemeler</span><div class="rowsx" data-rows="mat">${rowsHtml("mat",v.materials,"dl-mat")}</div><button type="button" class="btn sm" data-add="mat" style="justify-self:start">+ Satır</button></div>
-    <div class="field"><span class="lab">Kullanılan biyosidal ürünler</span><div class="rowsx" data-rows="bio">${rowsHtml("bio",v.biocides,"dl-bio")}</div><button type="button" class="btn sm" data-add="bio" style="justify-self:start">+ Satır</button></div>
+    <div class="field"><span class="lab">Kullanılan malzemeler <span class="muted" style="font-weight:400">· formda işaretli olanları seçin, adedini yazın</span></span>${ckMat.html}<div class="rowsx" data-rows="mat">${ckMat.extras.length?rowsHtml("mat",ckMat.extras,"dl-mat"):""}</div><button type="button" class="btn sm" data-add="mat" style="justify-self:start">+ Listede olmayan malzeme</button></div>
+    <div class="field"><span class="lab">Kullanılan biyosidal ürünler <span class="muted" style="font-weight:400">· miktarı gr / ml olarak yazın</span></span>${ckBio.html}<div class="rowsx" data-rows="bio">${ckBio.extras.length?rowsHtml("bio",ckBio.extras,"dl-bio"):""}</div><button type="button" class="btn sm" data-add="bio" style="justify-self:start">+ Listede olmayan ürün</button></div>
     <div class="grid2"><div class="field"><label for="vf-app">Uygulayıcı</label><input id="vf-app" type="text" name="applicator" value="${esc(v.applicator)}" list="dl-app"></div>
       <div class="field"><label for="vf-lead">Ekip sorumlusu</label><input id="vf-lead" type="text" name="lead" value="${esc(v.lead)}" list="dl-lead"></div></div>
     <div class="field"><label for="vf-sign">İşletme adına imzalayan</label><input id="vf-sign" type="text" name="signedBy" value="${esc(v.signedBy)}" list="dl-sign"></div>
@@ -749,7 +769,7 @@ function visitForm(v){
     try{
       if(pend.length){const bar=$("#vf-bar");bar.hidden=false;btn.textContent="Yükleniyor…";const up=await uploadPending(pend,false,r=>bar.firstChild.style.width=Math.round(r*100)+"%");
         up.forEach(p=>p.kind==="img"?v.photos.push({f:p.f,t:p.thumb}):v.pdfs.push({f:p.f,name:p.name}));pend.length=0}
-      const data={date:fd.get("date"),sira:fd.get("sira").trim(),reasons:fd.getAll("reason"),scope:fd.getAll("scope"),areas:fd.get("areas").trim(),activity:fd.get("activity"),target:fd.get("target").trim(),materials:readRows(f,"mat"),biocides:readRows(f,"bio"),applicator:fd.get("applicator").trim(),lead:fd.get("lead").trim(),signedBy:fd.get("signedBy").trim(),note:fd.get("note").trim(),photos:v.photos,pdfs:v.pdfs};
+      const data={date:fd.get("date"),sira:fd.get("sira").trim(),reasons:fd.getAll("reason"),scope:fd.getAll("scope"),areas:fd.get("areas").trim(),activity:fd.get("activity"),target:fd.get("target").trim(),materials:readChecks(f,"mat").concat(readRows(f,"mat")),biocides:readChecks(f,"bio").concat(readRows(f,"bio")),applicator:fd.get("applicator").trim(),lead:fd.get("lead").trim(),signedBy:fd.get("signedBy").trim(),note:fd.get("note").trim(),photos:v.photos,pdfs:v.pdfs};
       if(isNew)await db.collection("hk_visits").doc(v.id).set({...data,...stamp()});else await db.collection("hk_visits").doc(v.id).update({...data,...editStamp()});
       ov.remove();toast(isNew?"Ziyaret kaydedildi":"Ziyaret güncellendi")
     }catch(x){delete f.dataset.busy;btn.disabled=false;btn.textContent="Kaydet";$("#vf-err").textContent=errMsg(x)}});
@@ -929,7 +949,7 @@ async function runSetup(){
 
 /* ---------- toast & update ---------- */
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;t.setAttribute("role","status");document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
-const MY_VER=10;
+const MY_VER=11;
 async function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+"?ver="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const MY_VER=(\d+);/);const v=m?parseInt(m[1]):0;
     if(v>MY_VER&&!$(".updbar")){const d=document.createElement("div");d.className="updbar";d.innerHTML=`<span>Yeni sürüm hazır.</span><button type="button">Yenile</button>`;d.querySelector("button").onclick=()=>location.replace(location.pathname+"?v="+v);document.body.appendChild(d)}}catch(e){}}
