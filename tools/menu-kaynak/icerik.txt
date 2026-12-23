@@ -1,0 +1,5 @@
+# Ürün içerikleri (Türkçe, ambalaj etiketinden / mutfaktan). Biçim: Ürün adı (items.txt'teki gibi)|Miktar|İçindekiler
+Kola|330 ml|Su, şeker, karbondioksit, renklendirici (karamel), asitlik düzenleyici (fosforik asit), doğal aroma vericiler, kafein (98 mg/l). Kafein içerir.
+Kola Zero Sugar|330 ml|Su, karbondioksit, renklendirici (karamel), asitlik düzenleyiciler (fosforik asit, sodyum sitrat), tatlandırıcılar (sukraloz, asesülfam K), aroma vericiler, koruyucu (sodyum benzoat), kafein (96 mg/l). Kafein ve tatlandırıcı içerir.
+Fanta|330 ml|Su, şeker veya fruktoz-glukoz şurubu, karbondioksit, portakal suyu konsantresi (meyve oranı en az %3), asitliği düzenleyiciler (sitrik asit, malik asit, sodyum sitrat), C vitamini, koruyucu (potasyum sorbat), aroma vericiler, tatlandırıcılar (sodyum siklamat, sakkarin), renklendirici (beta karoten), kıvam arttırıcı (keçiboynuzu gamı). Şeker ve tatlandırıcı içerir.
+Maden Suyu|200 ml|Doğal mineralli su, karbondioksit.

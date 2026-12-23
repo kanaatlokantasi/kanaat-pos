@@ -2,7 +2,7 @@
 # (15.11.2026'da yeniden yazıldı; çıktısı v103 ile birebir doğrulandı)
 import json, zlib, hashlib, os, re, sys
 
-VERSION = "235 · 23.12.2026"
+VERSION = "236 · 23.12.2026"
 REMOTE = "https://public.takeaseat.io/restaurants/7abc0ee3-bfdc-497b-91a6-ef20a58bacec/"
 B = os.path.dirname(os.path.abspath(__file__))
 ITEMS = os.environ.get("ITEMS", os.path.join(B, "items.txt"))
@@ -127,6 +127,12 @@ def split_langs(html, codes, items, full_t):
 def main():
     az = json.load(open(os.path.join(B, "azrules.json"), encoding="utf-8"))
     cats = {c: [] for c in CATS}
+    ING = {}
+    ip = os.path.join(B, "icerik.txt")
+    if os.path.exists(ip):
+        for l in open(ip, encoding="utf-8").read().split("\n"):
+            if l.strip() and not l.startswith("#"):
+                nm, vol, ing = l.split("|", 2); ING[nm.strip()] = (vol.strip(), ing.strip())
     for n, line in enumerate(open(ITEMS, encoding="utf-8").read().split("\n")):
         if not line.strip() or line.startswith("#"): continue
         f = line.split("|")
@@ -146,6 +152,7 @@ def main():
                    "notes": notes.split(",") if notes else [], "trn": trn, "t": f[10:52]})
         assert len(it["t"]) == 42, (tr, len(it["t"]))
         for k, v in az.get(tr, {}).items(): it[k] = v
+        if tr in ING: it["vol"], it["ing"] = ING[tr]
         cats[cat].append(it)
     menu = [{"id": c, "items": cats[c]} for c in CATS if cats[c]]
     items = [it for c in menu for it in c["items"]]
