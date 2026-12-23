@@ -2,7 +2,7 @@
 # (15.11.2026'da yeniden yazıldı; çıktısı v103 ile birebir doğrulandı)
 import json, zlib, hashlib, os, re, sys
 
-VERSION = "247 · 23.12.2026"
+VERSION = "248 · 23.12.2026"
 REMOTE = "https://public.takeaseat.io/restaurants/7abc0ee3-bfdc-497b-91a6-ef20a58bacec/"
 B = os.path.dirname(os.path.abspath(__file__))
 ITEMS = os.environ.get("ITEMS", os.path.join(B, "items.txt"))
@@ -124,6 +124,46 @@ def split_langs(html, codes, items, full_t):
     html = html[:j] + "\nfor(const c in LX){const i=LI[c]-1,T=LX[c].t;if(i>0&&T){let k=0;for(const g of MENU)for(const it of g.items){if(T[k]!=null)it.t[i]=T[k];k++}}}" + html[j:]
     return html
 
+def ing_langs(items):
+    """İçindekiler çevirileri: menu/ing/<dil>.json (her misafir yalnız kendi dilini indirir)."""
+    cp = os.path.join(B, "icerik-ceviri.json")
+    if not os.path.exists(cp): return
+    AL = json.load(open(cp, encoding="utf-8"))
+    NORM = {"tereyağ": "tereyağı", "zeytinyağ": "zeytinyağı", "eski kaşar peyniri": "eski kaşar"}
+    DR = ["Kola", "Kola Zero Sugar", "Fanta", "Maden Suyu", "Ayran"]
+    d = os.path.join(OUT, "ing"); os.makedirs(d, exist_ok=True)
+    miss = set()
+    for lg, L in AL.items():
+        T = L["t"]; sep = "、" if lg in ("zh", "zh-TW", "ja") else ("، " if lg in ("ar", "fa", "prs") else ", ")
+        end = "。" if lg in ("zh", "zh-TW", "ja") else ("।" if lg == "hi" else ("" if lg == "th" else "."))
+        cap = lambda x: x[:1].upper() + x[1:] if lg not in ("de",) else x[:1].upper() + x[1:]
+        def tok(t):
+            b = "**" in t; t = t.replace("**", "").strip(); k = trlower(t)
+            m = re.match(r"%(\d+) (.*)", k); pre = ""
+            if m: pre, k = m.group(1) + "% ", m.group(2)
+            k = NORM.get(k, k)
+            if k not in T: miss.add(k); return None
+            v = pre + T[k]
+            return f"**{v}**" if b else v
+        out = {}
+        for it in items:
+            if not it.get("ing"): continue
+            tr = it["tr"]
+            if tr in DR: out[it["id"]] = L["d"][DR.index(tr)]; continue
+            if tr == "Karışık Izgara":
+                g = lambda k: T[k]
+                s2 = (f"{cap(g('köfte'))} 150 g{sep}{g('kuzu şiş')} 100 g{sep}{g('kuzu pirzola')} 100 g ({g('çiğ ağırlık')}){end} "
+                      f"{cap(g('köfte'))}: 80% {g('dana kıyma')}{sep}20% {g('kuzu kıyma')}{sep}**{g('yumurta')}**{sep}{g('tuz')}{sep}{g('karabiber')}{end}")
+                out[it["id"]] = s2; continue
+            ts = [tok(x) for x in it["ing"].rstrip(".").split(", ")]
+            if None in ts: continue
+            first = ts[0]
+            if first.startswith("**"): ts[0] = "**" + cap(first[2:])
+            else: ts[0] = cap(first)
+            out[it["id"]] = sep.join(ts) + end
+        json.dump({"ui": L["ui"], "s": out}, open(os.path.join(d, lg + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    if miss: print("ÇEVİRİSİ EKSİK:", sorted(miss))
+
 def main():
     az = json.load(open(os.path.join(B, "azrules.json"), encoding="utf-8"))
     cats = {c: [] for c in CATS}
@@ -173,6 +213,7 @@ def main():
     html = split_langs(html, codes, items, full_t)
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
+    ing_langs(items)
 
     with open(os.path.join(OUT, "ses.txt"), "w", encoding="utf-8") as fo:
         for h in sorted(rows):
