@@ -7,10 +7,10 @@ Ayran|290 ml|Pastörize inek **sütü**, su, ayran kültürü ve tuz (en fazla %
 Mercimek Çorbası||Mercimek, bitkisel yağ, **un**, su, tuz.
 Ezogelin Çorbası||Mercimek, kırmızı toz biber, nane, su, bitkisel yağ, **un**, et suyu, tuz.
 Terbiyeli İşkembe Çorbası||Dana işkembe, **un**, **yoğurt**, **yumurta**, bitkisel yağ, et suyu, su, tuz.
-Kuzu Ayak Paça Çorbası||Kuzu ayak, **un**, **yoğurt**, **yumurta**, bitkisel Yağ, et suyu, su, tuz.
+Kuzu Ayak Paça Çorbası||Kuzu ayak, **un**, **yoğurt**, **yumurta**, bitkisel yağ, et suyu, su, tuz.
 Yayla Çorbası||Pirinç, **yoğurt**, **un**, nane, bitkisel yağ, maydanoz, **yumurta**, et suyu, su, tuz.
 Domatesli Pirinç Çorbası||Pirinç, domates, biber, soğan, maydanoz, bitkisel yağ, et suyu, su, tuz.
-Domates Çorbası||Domates, salça, **un**, bitkisel Yağ, et suyu, su, tuz, **eski kaşar peyniri**.
+Domates Çorbası||Domates, salça, **un**, bitkisel yağ, et suyu, su, tuz, **eski kaşar peyniri**.
 Tavuk Suyu Şehriye Çorbası||Tavuk suyu, **tel şehriye**, tavuk ciğeri, **un**, bitkisel yağ, tuz.
 Kadınbudu Köfte||%80 dana kıyma, %20 kuzu kıyma, pirinç, maydanoz, **irmik**, tuz, karabiber, **yumurta**.
 İzmir Köfte||%80 dana kıyma, %20 kuzu kıyma, **ekmek**, **yumurta**, tuz, karabiber, salça, et suyu.
@@ -28,7 +28,7 @@ Bulgur Pilavı||**Bulgur**, domates, sivri biber, soğan, salça, **tereyağ**, 
 Fırın Makarna||**Makarna**, **un**, **yumurta**, **peynir**, maydanoz, **tereyağ**, tuz.
 Zeytinyağlı Patlıcanlı Pilav||Pirinç, soğan, patlıcan, nane, zeytinyağı, su, tuz, şeker.
 Tekke Pilavı (Kuzu Etli)||Pirinç, havuç, soğan, kuş üzümü, **dolmalık fıstık**, kuzu eti, kestane, nohut, **tereyağ**, tuz, karabiber.
-Özbek Pilavı||Pirinç, havuç, kuzu Eti, nohut, kuş üzümü, **dolmalık fıstık**, soğan, et suyu, **tereyağ**, tuz.
+Özbek Pilavı||Pirinç, havuç, kuzu eti, nohut, kuş üzümü, **dolmalık fıstık**, soğan, et suyu, **tereyağ**, tuz.
 Zeytinyağlı Baklalı Pilav||Pirinç, iç bakla, soğan, dereotu, zeytinyağı, su, tuz, şeker.
 Patates Püresi||Patates, **süt**, bitkisel yağ, tuz.
 Kuru Fasulye||Kuru fasulye, kuzu eti, soğan, salça, su, tuz.
@@ -40,13 +40,13 @@ Etli Lahana Sarma||%70 dana kıyma, %30 kuzu kıyma, pirinç, maydanoz, nane, ke
 Kapuska||Lahana, kuzu eti, soğan, salça, bitkisel yağ, su, tuz, pul biber.
 Taze Fasulye||Taze fasulye, kuzu eti, soğan, salça, bitkisel yağ, su, tuz.
 Türlü||Taze fasulye, kabak, patlıcan, sivri biber, domates, sarımsak, kuzu eti, soğan, bitkisel yağ, salça, su, tuz.
-Terbiyeli Kereviz||**Kereviz**, havuç, kuzu eti, **un**, **yumurta**, bitkisel Yağ, su, tuz.
+Terbiyeli Kereviz||**Kereviz**, havuç, kuzu eti, **un**, **yumurta**, bitkisel yağ, su, tuz.
 Etli Biber Dolması||%70 dana kıyma, %30 kuzu kıyma, dolmalık biber, pirinç, salça, bitkisel yağ, tuz, nane, kekik, karabiber.
 Karnıyarık||%70 dana kıyma, %30 kuzu kıyma, patlıcan, salça, ayçiçek yağı, tuz, karabiber.
 Pırasalı Kereviz||**Kereviz**, pırasa, havuç, kuzu eti, bitkisel yağ, su, tuz.
 Kıymalı Yumurta||%70 dana kıyma, %30 kuzu kıyma, **yumurta**, soğan, salça, karabiber, tuz.
 Güveç Türlü||Taze fasulye, patlıcan, kabak, domates, sivri biber, kuzu eti, sarımsak, bitkisel yağ, su, tuz.
-Beğendi (etsiz)||Patlıcan, **süt**, **eski Kaşar**, pirinç unu, bitkisel yağ, tuz.
+Beğendi (etsiz)||Patlıcan, **süt**, **eski kaşar**, pirinç unu, bitkisel yağ, tuz.
 Hindi İç Pilavlı Kestaneli||Hindi, kestane, pirinç, havuç, soğan, kuş üzümü, **dolmalık fıstık**, karabiber, et suyu, tuz.
 Sac Kavurma||Dana eti, domates, sivri biber, soğan, **tereyağ**, su, tuz.
 Kuzu Haşlama||Kuzu eti, patates, havuç, maydanoz, bitkisel yağ, su, tuz.
@@ -55,12 +55,12 @@ Patlıcan Kebabı||Dana eti, patlıcan, soğan, domates, sivri biber, salça, ay
 Soğanlı Kebap||Dana eti, arpacık soğan, salça, bitkisel yağ, su, tuz.
 Kuzu Ciğer Sarma||Kuzu ciğeri, pirinç, kuzu gömlek, soğan, kuş üzümü, **dolmalık fıstık**, salça, karabiber, tuz, su, **yumurta**.
 Çiftlik Kebabı (Kuzu)||Kuzu eti, taze fasulye, patlıcan, domates, sivri biber, salça, bitkisel yağ, su, tuz.
-Hünkar Beğendi||Patlıcan, **süt**, **eski Kaşar**, bitkisel yağ, pirinç unu, dana eti, soğan, salça, su, tuz.
+Hünkar Beğendi||Patlıcan, **süt**, **eski kaşar**, bitkisel yağ, pirinç unu, dana eti, soğan, salça, su, tuz.
 Elbasan Tava||Kuzu eti, **un**, **tereyağ**, **yumurta**, **yoğurt**, su, tuz.
 Kağıt Kebabı||Dana eti, soğan, havuç, bezelye, patlıcan, domates, salça, bitkisel yağ, su, tuz.
 Mantarlı Tavuk||Tavuk, kültür mantarı, domates, sivri biber, bitkisel yağ, su, kekik, tuz, karabiber.
 Kuzu Kapama||Kuzu eti, pazı, soğan, **un**, **yumurta**, **tereyağ**, su, tuz.
-Fırın Bonfile||Dana bonfile, patates, bezelye, domates, sivri Biber, salça, ayçiçek yağı, bitkisel yağ, kekik, tuz.
+Fırın Bonfile||Dana bonfile, patates, bezelye, domates, sivri biber, salça, ayçiçek yağı, bitkisel yağ, kekik, tuz.
 Kuzu Kaburga Dolması||Kuzu kaburga, salça, pirinç, havuç, soğan, kuş üzümü, **dolmalık fıstık**, tavuk ciğeri, **tereyağ**, et suyu, su, tuz, karabiber.
 Döner Kebap||%80 dana kıyma, %20 kuzu kıyma, soğan, **yumurta**, tuz, karabiber.
 Tavuk Kızartma||Tavuk, patates, domates, sivri biber, salça, bitkisel yağ, su, tuz.
@@ -150,8 +150,8 @@ Gül Tatlısı (Cevizli)||**Un**, ayçiçek yağı, **yoğurt**, **yumurta**, ka
 Cevizli Kabak Tatlısı||Bal kabağı, şeker, su, **ceviz**.
 Kadayıf Dolma||**Un**, tuz, maya, su, **ceviz**, **yumurta**, şeker, limon.
 Kalburabastı||**Un**, zeytinyağı, **yumurta**, **süt**, kabartma tozu, tuz, su, şeker, limon.
-Kazandibi||**İnek sütü**, **koyun Sütü**, şeker, pirinç, tavuk göğsü.
-Tavukgöğsü||**İnek sütü**, **koyun Sütü**, şeker, pirinç, tavuk göğsü.
+Kazandibi||**İnek sütü**, **koyun sütü**, şeker, pirinç, tavuk göğsü.
+Tavukgöğsü||**İnek sütü**, **koyun sütü**, şeker, pirinç, tavuk göğsü.
 Kaymaçina||**Süt**, şeker, **yumurta**.
 Kemalpaşa||**Tuzsuz peynir**, **un**, **yumurta**, su, kabartma tozu, şeker.
 Keşkül||**İnek sütü**, **koyun sütü**, şeker, **yumurta**, pirinç, vanilya, hindistan cevizi, **antep fıstığı**.
@@ -168,15 +168,15 @@ Zerde||Pirinç, safran, gül suyu, su, şeker, **dolmalık fıstık**, kuş üz�
 Su Muhallebisi||**İnek sütü**, **koyun sütü**, pirinç, pudra şekeri, gül suyu.
 Vişneli Ekmek Kadayıfı (Kaymaklı)||**Buğday unu**, yaş hamur mayası, tuz, vişne, su, şeker, **manda sütü**.
 Porsiyon Dondurma||**Koyun sütü**, mevsim meyveleri, şeker, salep.
-Reçel - Kaymak||Meyve, şeker, su, limon Tuzu, **manda sütü**.
+Reçel - Kaymak||Meyve, şeker, su, limon tuzu, **manda sütü**.
 Sakızlı Muhallebi||**İnek sütü**, **koyun sütü**, çam sakızı, pirinç, şeker.
 Kaymaklı Kayısı Tatlısı||Kuru kayısı, şeker, su, limon, **manda sütü**.
 Güllaç||Mısır nişastası, su, **buğday nişastası**, **buğday unu**, **inek sütü**, **koyun sütü**, **ceviz**, şeker.
 Büyük Aşure (1 kg)||**Buğday**, nohut, kuru fasulye, kuru incir, kuru kayısı, kuru üzüm, pirinç, şeker, su, gül suyu, **fındık**, **ceviz**, nar.
 Büyük Keşkül (1 kg)||**İnek sütü**, **koyun sütü**, şeker, **yumurta**, pirinç, vanilya, hindistan cevizi, **antep fıstığı**.
 Büyük Zerde (1 kg)||Pirinç, safran, gül suyu, su, şeker, **dolmalık fıstık**, kuş üzümü.
-Tavukgöğsü (1 kg)||**İnek sütü**, **koyun Sütü**, şeker, pirinç, tavuk göğsü.
-Kazandibi (4'lü)||**İnek sütü**, **koyun Sütü**, şeker, pirinç, tavuk göğsü.
+Tavukgöğsü (1 kg)||**İnek sütü**, **koyun sütü**, şeker, pirinç, tavuk göğsü.
+Kazandibi (4'lü)||**İnek sütü**, **koyun sütü**, şeker, pirinç, tavuk göğsü.
 Ekmek Kadayıfı (1 kg)||**Buğday unu**, yaş hamur mayası, tuz, su, şeker.
 İrmik Helvası (1 kg)||**İrmik**, **tereyağı**, şeker, su, **badem**.
 Revani (1 kg)||**İrmik**, **un**, **yumurta**, şeker, su.
@@ -192,10 +192,10 @@ Gül Tatlısı (1 kg)||**Un**, ayçiçek yağı, **yoğurt**, **yumurta**, kabar
 Kadayıf Dolması (1 kg)||**Un**, tuz, maya, su, **ceviz**, **yumurta**, şeker, limon.
 İncir Tatlısı (Kaymaksız, 1 kg)||Kuru incir, şeker, **ceviz**, su, limon.
 Kaymaklı İncir Tatlısı (1 kg)||Kuru incir, şeker, **ceviz**, su, limon, **manda süt**.
-Rulo Kaymak (250 gr)||**Manda Sütü**.
+Rulo Kaymak (250 gr)||**Manda sütü**.
 Dondurma (1 kg)||**Koyun sütü**, mevsim meyveleri, şeker, salep.
 Güllaç (1 kg)||Mısır nişastası, su, **buğday nişastası**, **buğday unu**, **inek sütü**, **koyun sütü**, **ceviz**, şeker.
-Çömlekte Koyun Yoğurdu (1 kg)||**Koyun Sütü**, **yoğurt**.
+Çömlekte Koyun Yoğurdu (1 kg)||**Koyun sütü**, **yoğurt**.
 Ayva Reçeli||Ayva, su, şeker, limon tuzu.
 Portakal Reçeli||Portakal, su, şeker, limon tuzu.
 Turunç Reçeli||Turunç, su, şeker, limon tuzu.
