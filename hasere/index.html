@@ -284,6 +284,25 @@ footer{padding-block:30px 90px;color:var(--muted);font-size:13px}
 .ck input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin:0}
 .ckn{font-size:14px;line-height:1.25}
 .ckq{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 8px;width:100%;min-width:0;font-size:15px}
+.summary>div.st-ok{background:var(--ok-soft)}
+.summary>div.st-ok .s{color:var(--ok)}
+.summary>div.st-warn{background:var(--warn-soft)}
+.summary>div.st-warn .s,.summary>div.st-warn .v{color:var(--warn)}
+.summary>div.st-late{background:var(--bad);}
+.summary>div.st-late .v,.summary>div.st-late .s,.summary>div.st-late .eyebrow{color:#fff}
+.alerts{background:var(--surface);border-bottom:1px solid var(--line)}
+.alerts .wrap{padding-block:12px;display:grid;gap:8px}
+.alerts.ok .wrap{display:block;color:var(--ok);font-size:14px}
+.al-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.al{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;text-decoration:none;color:var(--ink);border-radius:8px;padding:9px 12px;border:1px solid transparent}
+.al b{display:block;font-size:14.5px}
+.al small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:2px}
+.al-dot{width:10px;height:10px;border-radius:50%;margin-top:5px}
+.al-bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.al-bad .al-dot{background:var(--bad)}
+.al-bad b{color:var(--bad)}
+.al-warn{background:var(--warn-soft)}
+.al-warn .al-dot{background:var(--warn)}
 </style>
 </head>
 <body>
@@ -383,7 +402,10 @@ function render(){
   if(!META){app.innerHTML=`<div class="wrap"><div class="notice"><h2>Haşere Kontrol Dosyası</h2>${isAdm()?setupHtml():`<p class="muted" style="margin:0">Dosya henüz kurulmadı.</p>${me?`<p class="muted" style="margin:0">Kurulumu yönetici yapar.</p>`:`<button class="btn primary" data-act="login" style="justify-self:start">Personel girişi</button>`}`}</div></div>`+footer();bindSetup();return}
   const vs=visitsSorted(),last=vs[0],lastRoutine=vs.find(v=>(v.reasons||[]).includes("Rutin"));
   let nextTxt="—",nextSub="";
-  if(lastRoutine){const due=new Date(pd(lastRoutine.date));due.setDate(due.getDate()+30);const left=daysBetween(today,due);nextTxt=fmt(iso(due));nextSub=left>=0?`${left} gün içinde · sözleşmeye göre ayda 1`:`${-left} gün gecikti`}
+  let nextCls="";
+  if(lastRoutine){const due=new Date(pd(lastRoutine.date));due.setDate(due.getDate()+30);const left=daysBetween(today,due);nextTxt=fmt(iso(due));
+    if(!me)nextSub="sözleşmeye göre ayda 1";
+    else{nextSub=left>5?`${left} gün içinde · sözleşmeye göre ayda 1`:left>=0?(left===0?"bugün":`${left} gün kaldı`):`${-left} gün gecikti`;nextCls=left>5?"st-ok":left>=0?"st-warn":"st-late"}}
   const lastAct=last?(last.activity==="yok"?"Yok":last.activity==="var"?"Var":"Belirtilmemiş"):"—";
   const sinceLast=last?daysBetween(pd(last.date),today):null;
   const st=META.stations||[];
@@ -401,11 +423,12 @@ function render(){
     </div>
     <div class="summary">
       <div><span class="eyebrow">Son ziyaret</span><span class="v">${last?fmt(last.date):"—"}</span><span class="s">${sinceLast!=null?(sinceLast===0?"bugün":sinceLast+" gün önce"):""}${last?" · "+esc((last.reasons||[]).join(" + ")):""}</span></div>
-      <div><span class="eyebrow">Sonraki rutin ziyaret</span><span class="v">${nextTxt}</span><span class="s">${nextSub}</span></div>
+      <div class="${nextCls}"><span class="eyebrow">Sonraki rutin ziyaret</span><span class="v">${nextTxt}</span><span class="s">${nextSub}</span></div>
       <div><span class="eyebrow">Son ziyarette zararlı aktivitesi</span><span class="v">${lastAct}</span><span class="s">${last&&last.target?"Hedef: "+esc(last.target):"Servis raporuna göre"}</span></div>
       <div><span class="eyebrow">İzleme noktası</span><span class="v">${st.length}</span><span class="s">${countByType()}</span></div>
     </div>
   </div></header>
+  ${me?alertsHtml():""}
   <nav class="index" aria-label="Bölümler"><div class="wrap">
     <a href="#ziyaretler" data-sec="ziyaretler">Ziyaretler</a>
     <a href="#plan" data-sec="plan">Yerleşim planı</a>
@@ -461,7 +484,7 @@ function render(){
   document.body.classList.toggle("placing",!!placing);
   spy();
 }
-function footer(){return`<footer class="wrap"><div>Bu sayfa ${esc(META&&META.business?META.business.legal:"Kanaat Lokantası")} tarafından tutulur.</div><div class="ver" id="ver">Haşere · Sürüm 12</div></footer>`}
+function footer(){return`<footer class="wrap"><div>Bu sayfa ${esc(META&&META.business?META.business.legal:"Kanaat Lokantası")} tarafından tutulur.</div><div class="ver" id="ver">Haşere · Sürüm 13</div></footer>`}
 function countByType(){const st=META.stations||[];return Object.keys(TYPES).map(t=>[t,st.filter(s=>s.type===t).length]).filter(x=>x[1]).map(([t,n])=>`${n} ${TYPES[t].kisa}`).join(" · ")}
 function stationsSorted(){const o=Object.keys(TYPES);return (META.stations||[]).slice().sort((a,b)=>o.indexOf(a.type)-o.indexOf(b.type)||(parseInt(a.no)||0)-(parseInt(b.no)||0))}
 function popHtml(){
@@ -500,17 +523,40 @@ function prodCard(p){
   const uses=VISITS.filter(v=>(v.biocides||[]).some(b=>norm(b.name)===norm(p.name))).sort((a,b)=>b.date.localeCompare(a.date));
   const doc=p.doc?DOCS.find(d=>d.id===p.doc):null;
   return`<div class="prod">
-    <div class="prod-top"><h3>${esc(p.name)}</h3>${p.onList?`<span class="pill p-ok">Onaylı listede</span>`:`<span class="pill p-warn">Listeye eklenmesi talep edildi</span>`}</div>
+    <div class="prod-top"><h3>${esc(p.name)}</h3>${p.onList?`<span class="pill p-ok">Onaylı listede</span>`:me?`<span class="pill p-warn">Listeye eklenmesi talep edildi</span>`:""}</div>
     <dl><dt>Uygulama şekli</dt><dd>${esc(p.form)}</dd><dt>Aktif madde</dt><dd>${esc(p.active)}</dd><dt>Antidot</dt><dd>${esc(p.antidote)}</dd><dt>Ruhsat</dt><dd class="mono">${esc(p.ruhsat)}</dd>${p.target?`<dt>Hedef</dt><dd>${esc(p.target)}</dd>`:""}</dl>
     <div class="use"><span>${uses.length?`${uses.length} ziyarette kullanıldı · son ${fmt(uses[0].date)}`:"Bu dönemde kullanılmadı"}</span>
-      <span style="display:flex;gap:6px">${doc&&doc.file?`<button class="btn sm" data-act="open-file" data-f="${esc(doc.file.f)}">Ruhsat ve güvenlik bilgi formu</button>`:`<span class="muted">Ruhsat/GBF kopyası talep edildi</span>`}${isAdm()?`<button class="btn sm" data-act="edit-prod" data-id="${esc(p.id)}">Düzenle</button>`:""}</span></div>
+      <span style="display:flex;gap:6px">${doc&&doc.file?`<button class="btn sm" data-act="open-file" data-f="${esc(doc.file.f)}">Ruhsat ve güvenlik bilgi formu</button>`:(me?`<span class="muted">Ruhsat/GBF kopyası talep edildi</span>`:"")}${isAdm()?`<button class="btn sm" data-act="edit-prod" data-id="${esc(p.id)}">Düzenle</button>`:""}</span></div>
   </div>`;
 }
+/* "Dikkat edilecekler": only for signed-in staff (admin and Sevil Hanım), never on the inspector's screen */
+function alertsHtml(){
+  const out=[];const vs=visitsSorted();const lr=vs.find(v=>(v.reasons||[]).includes("Rutin"));
+  if(lr){const due=new Date(pd(lr.date));due.setDate(due.getDate()+30);const left=daysBetween(today,due);
+    if(left<0)out.push(["bad",`Rutin ziyaret ${-left} gün gecikti`,`Son rutin ziyaret ${fmt(lr.date)}; bir sonraki ${fmt(iso(due))} olmalıydı. Kılavuz IPM'yi arayın: 444 68 19.`,"ziyaretler"]);
+    else if(left<=5)out.push(["warn",left===0?"Rutin ziyaret bugün":`Rutin ziyarete ${left} gün kaldı`,`Planlanan tarih ${fmt(iso(due))}.`,"ziyaretler"])}
+  const exp=DOCS.filter(d=>d.valid&&pd(d.valid)<today&&d.status!=="arsiv");
+  if(exp.length)out.push(["bad",`Süresi dolmuş ${exp.length} belge`,exp.map(d=>`${d.title} (${fmt(d.valid)})`).join(" · "),"belgeler"]);
+  const soon=DOCS.filter(d=>d.valid&&pd(d.valid)>=today&&daysBetween(today,pd(d.valid))<=30);
+  if(soon.length)out.push(["warn",`Süresi 30 gün içinde dolacak ${soon.length} belge`,soon.map(d=>`${d.title} (${fmt(d.valid)})`).join(" · "),"belgeler"]);
+  const req=DOCS.filter(d=>d.status==="talep");
+  if(req.length)out.push(["warn",`Kılavuz'dan güncel kopyası beklenen ${req.length} belge`,req.map(d=>d.title).join(" · "),"belgeler"]);
+  const off=(META.products||[]).filter(p=>!p.onList&&VISITS.some(v=>(v.biocides||[]).some(b=>norm(b.name)===norm(p.name))));
+  if(off.length)out.push(["warn","Onaylı listede olmayan ürün kullanılmış",off.map(p=>p.name).join(", ")+" · onaylı pestisit listesine eklenmesi gerekiyor","urunler"]);
+  const nophoto=vs.filter(v=>!(v.photos||[]).length&&!(v.pdfs||[]).length);
+  if(nophoto.length)out.push(["warn",`Servis formu eklenmemiş ${nophoto.length} ziyaret`,nophoto.map(v=>fmt(v.date)).join(", "),"ziyaretler"]);
+  const months=[...new Set(vs.map(v=>v.date.slice(0,7)))].filter(m=>m<iso(today).slice(0,7)).sort();
+  const inv=new Set(INVOICES.map(x=>x.period||(x.date||"").slice(0,7)));
+  const noinv=months.filter(m=>!inv.has(m));
+  if(noinv.length)out.push(["warn",`Faturası girilmemiş ${noinv.length} ay`,noinv.map(mfmt).join(", "),"faturalar"]);
+  if(!out.length)return`<div class="alerts ok"><div class="wrap"><b>Her şey yolunda.</b> <span>Gecikmiş ziyaret, süresi dolmuş belge ya da eksik kayıt yok.</span> <span class="private">Yalnızca giriş yapanlar görür</span></div></div>`;
+  return`<div class="alerts"><div class="wrap"><div class="al-head"><b>Dikkat edilecekler</b><span class="private">Yalnızca giriş yapanlar görür; denetçi sayfasında çıkmaz</span></div>
+    ${out.map(([k,t,d,sec])=>`<a class="al al-${k}" href="#${sec}" data-sec="${sec}"><span class="al-dot"></span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`).join("")}</div></div>`}
 function docRow(d){
   const st=STATUS[d.status]||STATUS.dosyada;const expired=d.valid&&pd(d.valid)<today;
-  const meta=[d.ref&&`No ${d.ref}`,d.date&&`Tarih ${fmt(d.date)}`,d.valid&&`Geçerlilik ${fmt(d.valid)}${expired?" (doldu)":""}`,d.note].filter(Boolean).map(esc).join(" · ");
+  const meta=[d.ref&&`No ${d.ref}`,d.date&&`Tarih ${fmt(d.date)}`,d.valid&&`Geçerlilik ${fmt(d.valid)}${expired&&me?" (doldu)":""}`,me&&d.note].filter(Boolean).map(esc).join(" · ");
   return`<div class="doc"><div><div class="t">${esc(d.title)} ${d.hidden?`<span class="chip">Denetçiye gizli</span>`:""}</div><div class="m">${meta}${d.addedBy&&isUser()?` · ekleyen ${esc(d.addedBy)}`:""}</div></div>
-    <div class="acts"><span class="pill ${st[1]}">${st[0]}${d.status==="talep"&&d.requested?` · ${fmt(d.requested)}`:""}</span>${d.file?`<button class="btn sm" data-act="open-file" data-f="${esc(d.file.f)}">${d.file.mime==="application/pdf"?"PDF":"Görüntüle"}</button>`:""}${isAdm()?`<button class="btn sm" data-act="edit-doc" data-id="${esc(d.id)}">Düzenle</button>`:""}</div></div>`;
+    <div class="acts">${me?`<span class="pill ${expired?"p-bad":st[1]}">${expired&&d.status!=="talep"?"Süresi doldu":st[0]}${d.status==="talep"&&d.requested?` · ${fmt(d.requested)}`:""}</span>`:""}${d.file?`<button class="btn sm" data-act="open-file" data-f="${esc(d.file.f)}">${d.file.mime==="application/pdf"?"PDF":"Görüntüle"}</button>`:""}${isAdm()?`<button class="btn sm" data-act="edit-doc" data-id="${esc(d.id)}">Düzenle</button>`:""}</div></div>`;
 }
 function logsHtml(){
   const d0=new Date();d0.setHours(0,0,0,0);const m0=new Date(d0.getFullYear(),d0.getMonth(),1);
@@ -556,7 +602,7 @@ function spy(){if(spyObs)spyObs.disconnect();if(!("IntersectionObserver" in wind
 
 /* ---------- events ---------- */
 document.addEventListener("click",async e=>{
-  const nav=e.target.closest(".index a");
+  const nav=e.target.closest(".index a, a.al");
   if(nav){e.preventDefault();const t=document.getElementById(nav.dataset.sec);if(t)t.scrollIntoView({behavior:"smooth"});return}
   const planbox=e.target.closest("#planbox"),el=e.target.closest("[data-act]");
   if(placing&&planbox&&(!el||el.dataset.act!=="sel-st")){
@@ -977,7 +1023,7 @@ async function runSetup(){
 
 /* ---------- toast & update ---------- */
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;t.setAttribute("role","status");document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
-const MY_VER=12;
+const MY_VER=13;
 async function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+"?ver="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const MY_VER=(\d+);/);const v=m?parseInt(m[1]):0;
     if(v>MY_VER&&!$(".updbar")){const d=document.createElement("div");d.className="updbar";d.innerHTML=`<span>Yeni sürüm hazır.</span><button type="button">Yenile</button>`;d.querySelector("button").onclick=()=>location.replace(location.pathname+"?v="+v);document.body.appendChild(d)}}catch(e){}}
