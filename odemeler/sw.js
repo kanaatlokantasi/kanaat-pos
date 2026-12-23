@@ -17,6 +17,8 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope);
   const gun = url.searchParams.get('gun');
+  /* başka bir uygulamanın adresi (örn. Haşere dosyası): doğrudan onu aç */
+  if (!url.href.startsWith(self.registration.scope)) { e.waitUntil(self.clients.openWindow(url.href)); return; }
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     for (const c of list) {
       if (c.url.startsWith(self.registration.scope) && 'focus' in c) {

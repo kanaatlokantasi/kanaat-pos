@@ -1,0 +1,22 @@
+name: Hasere acilma bildirimi
+on:
+  schedule:
+    # Her 5 dakikada bir: haşere dosyası giriş yapılmadan açıldıysa yöneticiye bildirir.
+    # GitHub zamanlanmış görevleri bazen birkaç dakika gecikmeli çalıştırır.
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: hasere-anlik
+jobs:
+  acilma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - run: pip install -q google-auth requests
+      - run: python3 .github/scripts/hasere_bildirim.py
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Haşere Kontrol Dosyası · Kanaat Lokantası</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#1D5A46">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
@@ -333,7 +334,7 @@ const ACC="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.heic,.heif,.webp,.gif,.
 /* ---------- state ---------- */
 let auth=null,db=null,me=null;           // me: {uid,name,role}
 let META=null,VISITS=[],DOCS=[],INVOICES=[],metaLoaded=false,visitsLoaded=false,docsLoaded=false;
-let selSt=null,placing=null,hiddenTypes=new Set(),krokiUrl=null,unsubInv=null,invOk=false,setupOpen=false;
+let selSt=null,placing=null,hiddenTypes=new Set(),krokiUrl=null,unsubInv=null,invOk=false,setupOpen=false,LOGS=[],unsubLog=null,authSeen=false;
 const isAdm=()=>!!(me&&me.role==="admin");
 const isUser=()=>!!me;
 const canEditVisit=v=>isAdm()||(me&&v.addedByUid===me.uid);
@@ -411,6 +412,7 @@ function render(){
     <a href="#urunler" data-sec="urunler">Biyosidal ürünler</a>
     <a href="#belgeler" data-sec="belgeler">Belgeler</a>
     ${invOk||me?`<a href="#faturalar" data-sec="faturalar">Faturalar</a>`:""}
+    ${isAdm()?`<a href="#kayit" data-sec="kayit">Açılma kaydı</a>`:""}
     <a href="#acil" data-sec="acil">Acil durum</a>
   </div></nav>
   <main class="wrap">
@@ -445,6 +447,7 @@ function render(){
       ${Object.keys(DOCGROUPS).map(g=>{const ds=DOCS.filter(d=>d.group===g&&(isUser()||!d.hidden)).sort((a,b)=>(a.order||0)-(b.order||0)||String(a.title).localeCompare(b.title,"tr"));if(!ds.length)return"";return`<div class="docgroup"><h3>${DOCGROUPS[g]}</h3><div class="docs">${ds.map(docRow).join("")}</div></div>`}).join("")}
     </section>
     ${invOk||me?invoicesHtml():""}
+    ${isAdm()?logsHtml():""}
     <section id="acil">
       <div class="sec-head"><div><h2>Acil durum</h2></div></div>
       <div class="emerg">
@@ -458,7 +461,7 @@ function render(){
   document.body.classList.toggle("placing",!!placing);
   spy();
 }
-function footer(){return`<footer class="wrap"><div>Bu sayfa ${esc(META&&META.business?META.business.legal:"Kanaat Lokantası")} tarafından tutulur.</div><div class="ver" id="ver">Haşere · Sürüm 11</div></footer>`}
+function footer(){return`<footer class="wrap"><div>Bu sayfa ${esc(META&&META.business?META.business.legal:"Kanaat Lokantası")} tarafından tutulur.</div><div class="ver" id="ver">Haşere · Sürüm 12</div></footer>`}
 function countByType(){const st=META.stations||[];return Object.keys(TYPES).map(t=>[t,st.filter(s=>s.type===t).length]).filter(x=>x[1]).map(([t,n])=>`${n} ${TYPES[t].kisa}`).join(" · ")}
 function stationsSorted(){const o=Object.keys(TYPES);return (META.stations||[]).slice().sort((a,b)=>o.indexOf(a.type)-o.indexOf(b.type)||(parseInt(a.no)||0)-(parseInt(b.no)||0))}
 function popHtml(){
@@ -509,6 +512,30 @@ function docRow(d){
   return`<div class="doc"><div><div class="t">${esc(d.title)} ${d.hidden?`<span class="chip">Denetçiye gizli</span>`:""}</div><div class="m">${meta}${d.addedBy&&isUser()?` · ekleyen ${esc(d.addedBy)}`:""}</div></div>
     <div class="acts"><span class="pill ${st[1]}">${st[0]}${d.status==="talep"&&d.requested?` · ${fmt(d.requested)}`:""}</span>${d.file?`<button class="btn sm" data-act="open-file" data-f="${esc(d.file.f)}">${d.file.mime==="application/pdf"?"PDF":"Görüntüle"}</button>`:""}${isAdm()?`<button class="btn sm" data-act="edit-doc" data-id="${esc(d.id)}">Düzenle</button>`:""}</div></div>`;
 }
+function logsHtml(){
+  const d0=new Date();d0.setHours(0,0,0,0);const m0=new Date(d0.getFullYear(),d0.getMonth(),1);
+  const tsOf=x=>x.at&&x.at.toDate?x.at.toDate():null;
+  const rows=LOGS.map(x=>({...x,t:tsOf(x)})).filter(x=>x.t);
+  const nToday=rows.filter(x=>x.t>=d0).length,nMonth=rows.filter(x=>x.t>=m0).length,nQr=rows.filter(x=>x.src==="qr").length;
+  const dt=t=>`${String(t.getDate()).padStart(2,"0")}.${String(t.getMonth()+1).padStart(2,"0")}.${t.getFullYear()} · ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}`;
+  return`<section id="kayit">
+    <div class="sec-head"><div><h2>Açılma kaydı</h2><p>Sayfayı giriş yapmadan açanlar (denetçi, ziyaretçi). Siz ve personel girişliyken açtığınızda kaydedilmez. <span class="private">Yalnızca yönetici görür</span></p></div></div>
+    <div class="summary" style="margin-bottom:10px"><div><span class="eyebrow">Bugün</span><span class="v">${nToday}</span></div><div><span class="eyebrow">Bu ay</span><span class="v">${nMonth}</span></div><div><span class="eyebrow">QR ile</span><span class="v">${nQr}</span><span class="s">son ${rows.length} kayıt içinde</span></div><div><span class="eyebrow">Son açılma</span><span class="v" style="font-size:16px">${rows[0]?dt(rows[0].t):"—"}</span></div></div>
+    ${rows.length?`<div class="inv-card"><table class="inv"><thead><tr><th>Tarih · saat</th><th>Nasıl açıldı</th><th>Cihaz</th></tr></thead><tbody>
+      ${rows.map(x=>`<tr><td class="mono">${dt(x.t)}</td><td>${x.src==="qr"?`<span class="pill p-ok">QR etiketi</span>`:`<span class="pill p-neutral">Link</span>`}</td><td>${esc(x.dev||"—")}${x.app?" · ana ekran":""}</td></tr>`).join("")}
+    </tbody></table></div>`:`<p class="muted">Henüz kayıt yok. Biri giriş yapmadan sayfayı açınca burada görünecek.</p>`}
+  </section>`}
+/* every open without sign-in is logged once per browser session */
+function devName(){const u=navigator.userAgent||"";if(/iPhone/.test(u))return"iPhone";if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return"iPad";if(/Android/.test(u))return"Android";if(/Macintosh/.test(u))return"Mac";if(/Windows/.test(u))return"Windows";return"Diğer"}
+const OPEN_SRC=(()=>{try{const q=new URLSearchParams(location.search);const src=q.get("k")==="qr"?"qr":"link";if(q.has("k")){q.delete("k");history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}return src}catch(e){return"link"}})();
+function logOpen(){
+  try{if(sessionStorage.getItem("hkLogged"))return;sessionStorage.setItem("hkLogged","1")}catch(e){}
+  const app=!!(window.navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches));
+  db.collection("hk_log").doc(uid()).set({at:firebase.firestore.FieldValue.serverTimestamp(),src:OPEN_SRC,dev:devName(),app,lang:String(navigator.language||"").slice(0,5)}).catch(()=>{});
+}
+function subLog(){if(unsubLog){try{unsubLog()}catch(e){}unsubLog=null}LOGS=[];
+  if(!isAdm())return;
+  unsubLog=db.collection("hk_log").orderBy("at","desc").limit(200).onSnapshot(s=>{LOGS=s.docs.map(x=>({id:x.id,...x.data()}));if(!setupOpen)render()},()=>{})}
 function invoicesHtml(){
   const rows=INVOICES.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   const total=rows.reduce((s,x)=>s+(isFinite(x.amount)?x.amount:0),0);
@@ -908,12 +935,13 @@ function loginForm(){
     catch(x){b.disabled=false;b.textContent="Giriş yap";const c=x&&x.code||"";$("#le").textContent=/invalid|wrong-password|user-not-found/.test(c)?"Ad soyad veya şifre hatalı.":/too-many/.test(c)?"Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.":/network/.test(c)?"İnternet bağlantısı yok.":"Giriş yapılamadı ("+c+")."}});
 }
 async function onAuth(u){
-  if(!u){me=null;subInv();render();return}
+  const first=!authSeen;authSeen=true;
+  if(!u){me=null;subInv();subLog();if(first)logOpen();render();return}
   try{const s=await db.collection("users").doc(u.uid).get();
     if(!s.exists){await auth.signOut();toast("Bu hesabın erişimi yok. Yöneticiyle görüşün.");return}
     const d=s.data();me={uid:u.uid,name:d.name,role:d.role};
   }catch(e){me=null;toast("Giriş doğrulanamadı ("+(e.code||e)+")");render();return}
-  subInv();
+  subInv();subLog();
   render();
 }
 
@@ -949,7 +977,7 @@ async function runSetup(){
 
 /* ---------- toast & update ---------- */
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;t.setAttribute("role","status");document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
-const MY_VER=11;
+const MY_VER=12;
 async function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
   try{const r=await fetch(location.pathname+"?ver="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const MY_VER=(\d+);/);const v=m?parseInt(m[1]):0;
     if(v>MY_VER&&!$(".updbar")){const d=document.createElement("div");d.className="updbar";d.innerHTML=`<span>Yeni sürüm hazır.</span><button type="button">Yenile</button>`;d.querySelector("button").onclick=()=>location.replace(location.pathname+"?v="+v);document.body.appendChild(d)}}catch(e){}}
