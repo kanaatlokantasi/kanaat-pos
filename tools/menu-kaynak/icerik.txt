@@ -199,3 +199,4 @@ Güllaç (1 kg)||Mısır nişastası, su, **buğday nişastası**, **buğday unu
 Ayva Reçeli||Ayva, su, şeker, limon tuzu.
 Portakal Reçeli||Portakal, su, şeker, limon tuzu.
 Turunç Reçeli||Turunç, su, şeker, limon tuzu.
+Mercimek||Yeşil mercimek, kuzu eti, soğan, bitkisel yağ, salça, tuz.
