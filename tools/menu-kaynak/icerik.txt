@@ -31,10 +31,10 @@ Tekke Pilavı (Kuzu Etli)||Pirinç, havuç, soğan, kuş üzümü, **dolmalık f
 Özbek Pilavı||Pirinç, havuç, kuzu eti, nohut, kuş üzümü, **dolmalık fıstık**, soğan, et suyu, **tereyağ**, tuz.
 Zeytinyağlı Baklalı Pilav||Pirinç, iç bakla, soğan, dereotu, zeytinyağı, su, tuz, şeker.
 Patates Püresi||Patates, **süt**, bitkisel yağ, tuz.
-Kuru Fasulye||Kuru fasulye, kuzu eti, soğan, salça, su, tuz.
-Nohut||Nohut, kuzu eti, soğan, salça, su, tuz.
+Kuru Fasulye||Kuru fasulye, kuzu eti, soğan, salça, bitkisel yağ, su, tuz.
+Nohut||Nohut, kuzu eti, soğan, salça, bitkisel yağ, su, tuz.
 Etli Yaprak Sarma||%70 dana kıyma, %30 kuzu kıyma, asma yaprak, pirinç, maydanoz, nane, kekik, tuz.
-Patlıcan Musakka||Patlıcan, %70 dana kıyma, %30 kuzu kıyma, salça, ayçiçek yağı, karabiber, tuz.
+Patlıcan Musakka||Patlıcan, %70 dana kıyma, %30 kuzu kıyma, salça, ayçiçek yağı, bitkisel yağ, karabiber, tuz.
 Ispanak||Ispanak, kuzu eti, soğan, pirinç, bitkisel yağ, su, tuz.
 Etli Lahana Sarma||Lahana, %70 dana kıyma, %30 kuzu kıyma, pirinç, maydanoz, nane, kekik, tuz.
 Kapuska||Lahana, kuzu eti, soğan, salça, bitkisel yağ, su, tuz, pul biber.
@@ -42,9 +42,9 @@ Taze Fasulye||Taze fasulye, kuzu eti, soğan, salça, bitkisel yağ, su, tuz.
 Türlü||Taze fasulye, kabak, patlıcan, sivri biber, domates, sarımsak, kuzu eti, soğan, bitkisel yağ, salça, su, tuz.
 Terbiyeli Kereviz||**Kereviz**, havuç, kuzu eti, **un**, **yumurta**, bitkisel yağ, su, tuz.
 Etli Biber Dolması||%70 dana kıyma, %30 kuzu kıyma, dolmalık biber, pirinç, salça, bitkisel yağ, tuz, nane, kekik, karabiber.
-Karnıyarık||%70 dana kıyma, %30 kuzu kıyma, patlıcan, salça, ayçiçek yağı, tuz, karabiber.
+Karnıyarık||%70 dana kıyma, %30 kuzu kıyma, patlıcan, salça, ayçiçek yağı, bitkisel yağ, tuz, karabiber.
 Pırasalı Kereviz||**Kereviz**, pırasa, havuç, kuzu eti, bitkisel yağ, su, tuz.
-Kıymalı Yumurta||%70 dana kıyma, %30 kuzu kıyma, **yumurta**, soğan, salça, karabiber, tuz.
+Kıymalı Yumurta||%70 dana kıyma, %30 kuzu kıyma, **yumurta**, soğan, salça, bitkisel yağ, karabiber, tuz.
 Güveç Türlü||Taze fasulye, patlıcan, kabak, domates, sivri biber, kuzu eti, sarımsak, bitkisel yağ, su, tuz.
 Beğendi (etsiz)||Patlıcan, **süt**, **eski kaşar**, pirinç unu, bitkisel yağ, tuz.
 Hindi İç Pilavlı Kestaneli||Hindi, kestane, pirinç, havuç, soğan, kuş üzümü, **dolmalık fıstık**, karabiber, et suyu, tuz.
