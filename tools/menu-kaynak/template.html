@@ -229,7 +229,7 @@ html.yeni #pvid{max-height:none;aspect-ratio:1/0.92}
 .chef.open{display:flex;animation:fade .25s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
-.ccard{position:relative;background:var(--card);width:100%;max-width:380px;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .3s ease}
+.ccard{position:relative;background:var(--card);width:100%;max-width:380px;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .3s ease;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
 .chead{display:flex;align-items:center;gap:12px;padding:16px 16px 10px;background:var(--green);color:#fff}
 @media (prefers-color-scheme:dark){.chead{background:#12392C}}
 .chead img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex:none;background:#fff}
@@ -1005,8 +1005,8 @@ function chefOpen(){
   $("cx").setAttribute("aria-label",CL(CHEF_UI.close));
   const d=$("cdish");
   if(it.img){d.classList.remove("hide");d.dataset.r=REMOTE+"images/"+encodeURIComponent(it.img);d.onerror=()=>{if(d.dataset.r){d.src=d.dataset.r;d.dataset.r=""}else d.classList.add("hide")};d.src="img/"+it.loc}else d.classList.add("hide");
-  const notes=itemDesc(it);
-  $("cbody").innerHTML=popB(it)+`<div class="row crow1"><h3 class="name">${nmH(lang==="tr"?it.tr:it.t[LI[lang]-1])}</h3>${CAN_SAY&&lang!=="tr"?`<button class="say csay" type="button" id="csay" aria-label="🔊"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}<span class="price" dir="ltr">${price(it.p)}</span></div>${lang!=="tr"?`<p class="trname" lang="tr" dir="ltr">${esc(it.tr)}</p>`:""}`+(notes.length?`<p class="sub">${notes.map(esc).join(" · ")}</p>`:"")+tags(it)+
+  const notes=itemDesc(it);$("cbody").dataset.id=it.id;
+  $("cbody").innerHTML=popB(it)+`<div class="row crow1"><h3 class="name">${nmH(lang==="tr"?it.tr:it.t[LI[lang]-1])}</h3>${CAN_SAY&&lang!=="tr"?`<button class="say csay" type="button" id="csay" aria-label="🔊"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>`:""}<span class="price" dir="ltr">${price(it.p)}</span></div>${lang!=="tr"?`<p class="trname" lang="tr" dir="ltr">${esc(it.tr)}</p>`:""}`+(notes.length?`<p class="sub">${notes.map(esc).join(" · ")}</p>`:"")+ingCard(it)+tags(it)+
     `<button class="cbtn" id="cshow" type="button">${esc(CL(CHEF_UI.show))}</button><p class="cfine">${esc(CL(AVAIL_UI.chef))}</p>`;
   $("cshow").onclick=()=>{ST.add("chefGo");chefClose();fsel=null;$("q").value="";document.querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",false));filter();
     jumpTo(document.querySelector(`.item[data-id="${it.id}"]`))};
@@ -1016,6 +1016,7 @@ function chefOpen(){
 function availBlink(){document.querySelectorAll(".avail").forEach(e=>{e.classList.remove("blink");void e.offsetWidth;e.classList.add("blink")})}
 function chefClose(){const w=$("chef").classList.contains("open");$("chef").classList.remove("open");if(w&&window.__bayAfterChef)window.__bayAfterChef()}
 $("cx").addEventListener("click",chefClose);
+$("cbody").addEventListener("click",e=>{const ib=e.target.closest(".ingt");if(!ib)return;e.stopPropagation();const o=ib.getAttribute("aria-expanded")!=="true";ib.setAttribute("aria-expanded",o);if(o){const it=BYID[$("cbody").dataset.id];if(it)ST.add("ing_"+it.c)}});
 $("chef").addEventListener("click",e=>{if(e.target===e.currentTarget)chefClose()});
 $("cfab").addEventListener("click",()=>chatOpen());
 addEventListener("keydown",e=>{if(e.key==="Escape")chefClose()});
@@ -1087,7 +1088,7 @@ function ingLbl(i){const u=ING_L[lang]&&ING_L[lang].ui;return u?u[i]:(i?(ING_UI[
 function ingTxt(it){const s=lang!=="tr"&&ING_L[lang]&&ING_L[lang].s&&ING_L[lang].s[it.id];return s?[s,0]:[it.ing,1]}
 function ingBody(it){const [s,trk]=ingTxt(it);return (lang!=="tr"&&it.vol?esc(it.vol)+" · ":"")+ingH(s)}
 function ingCard(it){if(!it.ing)return"";const tk=ingTxt(it)[1];return `<button type="button" class="ingt" aria-expanded="false">${esc(ingLbl(0))} <span aria-hidden="true">▾</span></button><p class="ingx"${tk?' lang="tr" dir="ltr"':""}>${ingBody(it)}</p>`}
-function ingPaint(){document.querySelectorAll(".item[data-id]").forEach(a=>{const it=BYID[a.dataset.id],x=a.querySelector(".ingx"),b=a.querySelector(".ingt");if(!it||!x)return;x.innerHTML=ingBody(it);const tk=ingTxt(it)[1];if(tk){x.lang="tr";x.dir="ltr"}else{x.removeAttribute("lang");x.removeAttribute("dir")}if(b)b.firstChild.nodeValue=ingLbl(0)+" "})}
+function ingPaint(){document.querySelectorAll(".item[data-id],#cbody[data-id]").forEach(a=>{const it=BYID[a.dataset.id],x=a.querySelector(".ingx"),b=a.querySelector(".ingt");if(!it||!x)return;x.innerHTML=ingBody(it);const tk=ingTxt(it)[1];if(tk){x.lang="tr";x.dir="ltr"}else{x.removeAttribute("lang");x.removeAttribute("dir")}if(b)b.firstChild.nodeValue=ingLbl(0)+" "})}
 const ING_UI=["İçindekiler:","Ingredients (TR label):","المكونات (الملصق التركي):","Состав (турецкая этикетка):","Ingredientes (etiqueta turca):","Ingrédients (étiquette turque) :","配料（土耳其语标签）：","Zutaten (türkisches Etikett):"];
 const PAIR_UI=["👨‍🍳 Şefimiz yanına öneriyor:", "👨‍🍳 The chef suggests pairing it with:", "👨‍🍳 يقترح الشيف معه:", "👨‍🍳 Шеф советует к этому блюду:", "👨‍🍳 El chef recomienda acompañarlo con:", "👨‍🍳 Le chef suggère d'accompagner de :", "👨‍🍳 主厨建议搭配：", "👨‍🍳 Der Küchenchef empfiehlt dazu:", "👨‍🍳 シェフおすすめの組み合わせ：", "👨‍🍳 셰프 추천 곁들임:", "👨‍🍳 Šefpavārs iesaka kopā ar:", "👨‍🍳 Keittiömestari suosittelee kaveriksi:", "👨‍🍳 O chef sugere acompanhar com:", "👨‍🍳 Lo chef consiglia di abbinare:", "👨‍🍳 Ο σεφ προτείνει να το συνοδέψετε με:", "👨‍🍳 El xef recomana acompanyar-ho amb:", "👨‍🍳 سرآشپز پیشنهاد می‌کند در کنارش:", "👨‍🍳 De chef raadt erbij aan:", "👨‍🍳 Bucătarul-șef recomandă alături:"];
 function goItem(it){
