@@ -434,7 +434,7 @@ body.searching #menu{min-height:100vh}
 .ingt{display:inline-flex;align-items:center;gap:4px;margin:6px 0 0;padding:4px 0;border:0;background:none;color:var(--green);font:650 13.5px/1.2 system-ui,sans-serif;cursor:pointer}
 .ingt span{transition:transform .2s}.ingt[aria-expanded=true] span{transform:rotate(180deg)}
 .ingx{display:none;margin:4px 0 2px;padding:8px 10px;border-radius:10px;background:rgba(120,100,60,.09);font:500 13px/1.45 system-ui,sans-serif;text-align:left}
-.ingt[aria-expanded=true]+.ingx{display:block}.ingx b{font-weight:800}
+.ingt[aria-expanded=true]+.ingx{display:block}.ingx b,#ping .ingb b{font-weight:800;text-transform:uppercase}
 #ping{margin:8px 0 0;font:500 12.5px/1.45 system-ui,sans-serif;opacity:.85;text-align:left}#ping b{font:inherit;font-weight:700;display:inline;color:inherit}
 .name .qty{display:block;font-size:.66em;font-weight:500;opacity:.72;margin-top:2px;letter-spacing:.01em}
 .catvid{display:flex;justify-content:center;margin:4px 0 14px}.catvid video{width:min(78vw,320px);aspect-ratio:1;border-radius:22px;box-shadow:0 10px 28px rgba(40,10,10,.28);background:#3a0d12;object-fit:cover}
@@ -944,7 +944,7 @@ $("menu").addEventListener("click",e=>{
   {let pb=$("ppop");if(!pb){pb=document.createElement("div");pb.id="ppop";$("pname").before(pb)}pb.innerHTML=popB(it)}
   $("pdesc").textContent=lang==="tr"?(it.trn||""):it.tr;
   {let pi=$("ping");if(!pi){pi=document.createElement("p");pi.id="ping";pi.lang="tr";pi.dir="ltr";$("pdesc").after(pi)}
-   pi.innerHTML=it.ing?`<b>${esc(ingLbl(1))}</b> ${ingBody(it)}`:"";if(it.ing){if(ingTxt(it)[1]){pi.lang="tr";pi.dir="ltr"}else{pi.removeAttribute("lang");pi.removeAttribute("dir")}}pi.classList.toggle("hide",!it.ing)}
+   pi.innerHTML=it.ing?`<b>${esc(ingLbl(1))}</b> <span class="ingb">${ingBody(it)}</span>`:"";if(it.ing){if(ingTxt(it)[1]){pi.lang="tr";pi.dir="ltr"}else{pi.removeAttribute("lang");pi.removeAttribute("dir")}}pi.classList.toggle("hide",!it.ing)}
   {let pt=$("ptags");if(!pt){pt=document.createElement("div");pt.id="ptags";$("ping").after(pt)}pt.innerHTML=pairTags(it)}
   {let pl=$("plk");if(!pl){pl=document.createElement("div");pl.id="plk";$("ptags").after(pl)}pl.innerHTML=likeBtn(it)}
   const pp=$("ppair"),pr=pairsFor(it.tr);if(pr&&pr.length){const ts=pr.map(findByName).filter(Boolean);ST.add("pairShow_"+it.c);pp.innerHTML=`<p>${esc(L(PAIR_UI))}</p><div class="dchips">${ts.map(t=>`<button type="button" data-pair="${t.id}" data-from="${it.c}">${thumb(t)}<span><b>${esc(lang==="tr"?t.tr:t.t[LI[lang]-1])}</b>${pairTags(t)}</span></button>`).join("")}</div>`;pp.classList.remove("hide")}else{pp.classList.add("hide");pp.innerHTML=""}
