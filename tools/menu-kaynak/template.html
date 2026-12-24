@@ -862,6 +862,13 @@ function temaSet(v,save){if(v!=="yeni"&&v!=="klasik")return;if(save){try{localSt
 temaSet(TEMA,false);
 document.addEventListener("click",e=>{if(e.target.closest("#fopen")){e.preventDefault();document.documentElement.classList.toggle("fopen-on")}});
 function fcountPaint(){const f=$("fcount");if(f)f.classList.toggle("hide",!fsel)}
+function fOK(it){if(!fsel)return true;
+  if(fsel[0]==="x")return !it.alg.includes(fsel[1])&&!(fsel==="xN"&&it.notes.includes("fistik"))&&!(fsel==="xG"&&FRY.has(it.tr));
+  if(fsel==="pop")return it.notes.includes("pop");if(fsel==="V")return it.diet.includes("V");
+  if(fsel==="v")return it.diet.includes("v")||it.diet.includes("V");return it.meat.includes(fsel)}
+/* Filtre açıkken bölüm kapak fotoğrafı: filtreye uyan bir üründen seçilir */
+function fPic(c,def){const src=it=>`img/${it.loc||it.img}`;const d=c.items.find(i=>i.img&&src(i)===def);if(d&&fOK(d))return def;
+  const it=c.items.find(i=>i.img&&fOK(i)&&i.notes.includes("pop"))||c.items.find(i=>i.img&&fOK(i));return it?src(it):def}
 function filter(){if(window.fcountPaint)fcountPaint();if(window.fsVis)fsVis();if(window.wbVis)wbVis();
   const q=norm($("q").value.trim());
   document.body.classList.toggle("searching",!!q);
@@ -872,17 +879,14 @@ function filter(){if(window.fcountPaint)fcountPaint();if(window.fsVis)fsVis();if
     let vis=0;
     for(const el of sec.querySelectorAll(".item")){
       const it=BYID[el.dataset.id];
-      let ok=true;
-      if(fsel&&fsel[0]==="x")ok=!it.alg.includes(fsel[1])&&!(fsel==="xN"&&it.notes.includes("fistik"))&&!(fsel==="xG"&&FRY.has(it.tr));
-      else if(fsel==="pop")ok=it.notes.includes("pop");
-      else if(fsel==="V")ok=it.diet.includes("V");
-      else if(fsel==="v")ok=it.diet.includes("v")||it.diet.includes("V");
-      else if(fsel)ok=it.meat.includes(fsel);
+      let ok=fOK(it);
       if(ok&&q){const hay=norm(it.tr+" "+(lang==="tr"?"":it.t[LI[lang]-1])+" "+it.t[0]);ok=hay.includes(q)}
       el.classList.toggle("hide",!ok); if(ok)vis++;
     }
     sec.classList.toggle("hide",!vis);
     const a=document.querySelector(`.cats a[data-c="${sec.id.slice(2)}"]`); if(a)a.classList.toggle("hide",!vis);
+    if(vis){const c=MENU.find(x=>x.id===sec.id.slice(2));if(c){const h=sec.querySelector("h2"),b=fsel?fPic(c,catBanner(c)):catBanner(c),n=fsel?fPic(c,catImg(c)):catImg(c);
+      if(h&&b)h.style.setProperty("--ci",`url('${b}')`);const ci=a&&a.querySelector(".ci");if(ci&&n)ci.style.backgroundImage=`url('${n}')`}}
     if(vis)any=true;
   }
   $("empty").style.display=any?"none":"block";
