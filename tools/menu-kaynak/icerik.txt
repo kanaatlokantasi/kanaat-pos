@@ -34,9 +34,9 @@ Patates Püresi||Patates, **süt**, bitkisel yağ, tuz.
 Kuru Fasulye||Kuru fasulye, kuzu eti, soğan, salça, su, tuz.
 Nohut||Nohut, kuzu eti, soğan, salça, su, tuz.
 Etli Yaprak Sarma||%70 dana kıyma, %30 kuzu kıyma, asma yaprak, pirinç, maydanoz, nane, kekik, tuz.
-Patlıcan Musakka||%70 dana kıyma, %30 kuzu kıyma, salça, ayçiçek yağı, karabiber, tuz.
+Patlıcan Musakka||Patlıcan, %70 dana kıyma, %30 kuzu kıyma, salça, ayçiçek yağı, karabiber, tuz.
 Ispanak||Ispanak, kuzu eti, soğan, pirinç, bitkisel yağ, su, tuz.
-Etli Lahana Sarma||%70 dana kıyma, %30 kuzu kıyma, pirinç, maydanoz, nane, kekik, tuz.
+Etli Lahana Sarma||Lahana, %70 dana kıyma, %30 kuzu kıyma, pirinç, maydanoz, nane, kekik, tuz.
 Kapuska||Lahana, kuzu eti, soğan, salça, bitkisel yağ, su, tuz, pul biber.
 Taze Fasulye||Taze fasulye, kuzu eti, soğan, salça, bitkisel yağ, su, tuz.
 Türlü||Taze fasulye, kabak, patlıcan, sivri biber, domates, sarımsak, kuzu eti, soğan, bitkisel yağ, salça, su, tuz.
