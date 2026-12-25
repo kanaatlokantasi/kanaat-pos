@@ -262,7 +262,8 @@
   "az": 135
  },
  "Kemalpaşa": {
-  "az": 135
+  "az": 135,
+  "g": 240
  },
  "Revani": {
   "az": 135,
@@ -422,5 +423,35 @@
  },
  "Rulo Kaymak (250 gr)": {
   "k100": 350
+ },
+ "Şeftali Komposto": {
+  "g": 350
+ },
+ "Ayva Komposto": {
+  "g": 350
+ },
+ "Armut Komposto": {
+  "g": 350
+ },
+ "Vişne Komposto": {
+  "g": 350
+ },
+ "Çilek Komposto": {
+  "g": 350
+ },
+ "Erik Komposto": {
+  "g": 350
+ },
+ "Kayısı Komposto": {
+  "g": 350
+ },
+ "Elma Komposto": {
+  "g": 350
+ },
+ "Karışık Komposto": {
+  "g": 350
+ },
+ "Kemalpaşa (1 kg)": {
+  "k100": 188
  }
 }
