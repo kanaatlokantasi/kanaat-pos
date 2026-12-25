@@ -732,7 +732,8 @@ function tags(it){
   if(it.notes.includes("tahin"))h+=`<span class="t a">${ALG.S[0]} ${esc(L(NOTE.tahin))}</span>`;
   if(it.notes.includes("fistik"))h+=`<span class="t a">${ALG.N[0]} ${esc(L(NOTE.fistik))}</span>`;
   for(const d of it.diet){ h+=`<span class="t d">${DIET[d][0]} ${esc(Lt(DIET[d]))}</span>`}
-  if(it.kcal)h+=`<span class="kcal">${it.kcal} kcal</span>`;
+  if(it.kcal)h+=`<span class="kcal" dir="ltr">${it.g?it.g+" g · ":""}${it.kcal} kcal</span>`;
+  else if(it.k100)h+=`<span class="kcal" dir="ltr">${it.k100} kcal / 100 g</span>`;
   return h?`<div class="tags">${h}</div>`:"";
 }
 const HAS_TTS="speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";

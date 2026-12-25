@@ -222,19 +222,24 @@
   "az": 135
  },
  "Samsa Tatlısı": {
-  "az": 135
+  "az": 135,
+  "g": 240
  },
  "Ekmek Kadayıfı (Kaymaklı)": {
-  "az": 175
+  "az": 175,
+  "g": 330
  },
  "Ekmek Kadayıfı (Sade)": {
-  "az": 135
+  "az": 135,
+  "g": 280
  },
  "Kaymaklı Cevizli İncir Tatlısı": {
-  "az": 210
+  "az": 210,
+  "g": 190
  },
  "İncir Tatlısı (Kaymaksız)": {
-  "az": 160
+  "az": 160,
+  "g": 140
  },
  "İrmik Helvası": {
   "az": 135
@@ -243,10 +248,12 @@
   "az": 135
  },
  "Cevizli Kabak Tatlısı": {
-  "az": 135
+  "az": 135,
+  "g": 300
  },
  "Kadayıf Dolma": {
-  "az": 135
+  "az": 135,
+  "g": 230
  },
  "Kalburabastı": {
   "az": 135
@@ -258,13 +265,15 @@
   "az": 135
  },
  "Revani": {
-  "az": 135
+  "az": 135,
+  "g": 240
  },
  "Tulumba": {
   "az": 135
  },
  "İlave Kaymak": {
-  "az": 60
+  "az": 60,
+  "g": 50
  },
  "İlave Dondurma": {
   "az": 85
@@ -273,7 +282,8 @@
   "az": 135
  },
  "Vişneli Ekmek Kadayıfı (Kaymaklı)": {
-  "az": 175
+  "az": 175,
+  "g": 330
  },
  "Porsiyon Dondurma": {
   "az": 170
@@ -337,5 +347,80 @@
  },
  "Amerikan Salatası": {
   "az": 160
+ },
+ "Keşkül": {
+  "g": 330
+ },
+ "Kazandibi": {
+  "g": 210
+ },
+ "Krem Şokola": {
+  "g": 330
+ },
+ "Zerde": {
+  "g": 330
+ },
+ "Sütlaç": {
+  "g": 290
+ },
+ "Tavukgöğsü": {
+  "g": 190
+ },
+ "Şekerpare": {
+  "g": 230
+ },
+ "Aşure": {
+  "g": 350
+ },
+ "Tel Kadayıf": {
+  "g": 160
+ },
+ "Yassı Kadayıf": {
+  "g": 220
+ },
+ "Büyük Aşure (1 kg)": {
+  "k100": 91
+ },
+ "Büyük Keşkül (1 kg)": {
+  "k100": 91
+ },
+ "Büyük Zerde (1 kg)": {
+  "k100": 91
+ },
+ "Tavukgöğsü (1 kg)": {
+  "k100": 158
+ },
+ "Kazandibi (4'lü)": {
+  "k100": 143
+ },
+ "Ekmek Kadayıfı (1 kg)": {
+  "k100": 125
+ },
+ "Şekerpare (1 kg)": {
+  "k100": 196
+ },
+ "Revani (1 kg)": {
+  "k100": 188
+ },
+ "Cevizli Samsa Tatlısı (1 kg)": {
+  "k100": 188
+ },
+ "Kabak Tatlısı (1 kg)": {
+  "k100": 100
+ },
+ "Tel Kadayıf (1 kg)": {
+  "k100": 344
+ },
+ "Kadayıf Dolması (1 kg)": {
+  "k100": 196
+ },
+ "İncir Tatlısı (Kaymaksız, 1 kg)": {
+  "k100": 214
+ },
+ "Kaymaklı İncir Tatlısı (1 kg)": {
+  "k100": 237
+ },
+ "Rulo Kaymak (250 gr)": {
+  "k100": 350
  }
 }
