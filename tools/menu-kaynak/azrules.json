@@ -257,7 +257,8 @@
   "g": 230
  },
  "Kalburabastı": {
-  "az": 135
+  "az": 135,
+  "g": 230
  },
  "Kaymaçina": {
   "az": 135
@@ -461,5 +462,17 @@
  },
  "İrmik Helvası (1 kg)": {
   "k100": 205
+ },
+ "Ayva Tatlısı": {
+  "g": 240
+ },
+ "Ayva Tatlısı (Kaymaklı)": {
+  "g": 290
+ },
+ "Ayva Tatlısı (1 kg)": {
+  "k100": 125
+ },
+ "Kalburabastı (1 kg)": {
+  "k100": 196
  }
 }
