@@ -167,6 +167,7 @@ Zerde||Pirinç, safran, gül suyu, su, şeker, **dolmalık fıstık**, kuş üz�
 İlave Dondurma||**Koyun sütü**, salep, şeker.
 Su Muhallebisi||**İnek sütü**, **koyun sütü**, pirinç, pudra şekeri, gül suyu.
 Vişneli Ekmek Kadayıfı (Kaymaklı)||**Buğday unu**, yaş hamur mayası, tuz, vişne, su, şeker, **manda sütü**.
+Vişneli Ekmek Kadayıfı (Sade)||**Buğday unu**, yaş hamur mayası, tuz, vişne, su, şeker.
 Porsiyon Dondurma||**Koyun sütü**, mevsim meyveleri, şeker, salep.
 Reçel - Kaymak||Meyve, şeker, su, limon tuzu, **manda sütü**.
 Sakızlı Muhallebi||**İnek sütü**, **koyun sütü**, çam sakızı, pirinç, şeker.

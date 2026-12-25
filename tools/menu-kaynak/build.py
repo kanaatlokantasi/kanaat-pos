@@ -2,7 +2,7 @@
 # (15.11.2026'da yeniden yazıldı; çıktısı v103 ile birebir doğrulandı)
 import json, zlib, hashlib, os, re, sys
 
-VERSION = "266 · 25.12.2026"
+VERSION = "267 · 25.12.2026"
 REMOTE = "https://public.takeaseat.io/restaurants/7abc0ee3-bfdc-497b-91a6-ef20a58bacec/"
 B = os.path.dirname(os.path.abspath(__file__))
 ITEMS = os.environ.get("ITEMS", os.path.join(B, "items.txt"))
@@ -193,7 +193,10 @@ def main():
         assert len(it["t"]) == 42, (tr, len(it["t"]))
         for k, v in az.get(tr, {}).items(): it[k] = v
         if tr in ING: it["vol"], it["ing"] = ING[tr]
-        cats[cat].append(it)
+        _af = it.pop("after", None)
+        _ix = next((k for k, x in enumerate(cats[cat]) if x["tr"] == _af), None) if _af else None
+        if _ix is None: cats[cat].append(it)
+        else: cats[cat].insert(_ix + 1, it)
     menu = [{"id": c, "items": cats[c]} for c in CATS if cats[c]]
     items = [it for c in menu for it in c["items"]]
 

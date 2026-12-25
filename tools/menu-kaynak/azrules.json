@@ -453,5 +453,9 @@
  },
  "Kemalpaşa (1 kg)": {
   "k100": 188
+ },
+ "Vişneli Ekmek Kadayıfı (Sade)": {
+  "g": 280,
+  "after": "Vişneli Ekmek Kadayıfı (Kaymaklı)"
  }
 }

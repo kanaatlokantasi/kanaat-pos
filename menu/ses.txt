@@ -93,6 +93,7 @@
 70473cf611	Terbiyeli İşkembe Çorbası
 71d10cea1b	Kuzu Tandır
 73d521c957	Etli Yaprak Sarma
+753ed26f39	Vişneli Ekmek Kadayıfı, Sade
 78a5d2a63d	Bir kiloluk çömlekte koyun yoğurdu.
 795c7977bb	Tavukgöğsü
 7c260bf825	Bir kiloluk irmik helvası.
