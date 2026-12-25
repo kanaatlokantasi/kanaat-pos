@@ -242,7 +242,8 @@
   "g": 140
  },
  "İrmik Helvası": {
-  "az": 135
+  "az": 135,
+  "g": 220
  },
  "Gül Tatlısı (Cevizli)": {
   "az": 135
@@ -457,5 +458,8 @@
  "Vişneli Ekmek Kadayıfı (Sade)": {
   "g": 280,
   "after": "Vişneli Ekmek Kadayıfı (Kaymaklı)"
+ },
+ "İrmik Helvası (1 kg)": {
+  "k100": 205
  }
 }
