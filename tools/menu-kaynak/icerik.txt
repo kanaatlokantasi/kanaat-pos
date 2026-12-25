@@ -141,8 +141,8 @@ Ayva Tatlısı (Kaymaklı)||Ayva, şeker, su, **manda sütü**.
 Ayva Tatlısı||Ayva, şeker, su.
 Aşure||**Buğday**, nohut, kuru fasulye, kuru incir, kuru kayısı, kuru üzüm, pirinç, şeker, su, gül suyu, **fındık**, **ceviz**, nar.
 Samsa Tatlısı||**Ceviz**, **yumurta**, **buğday unu**, margarin, su, tuz, aroma vericiler, maya, şeker, limon.
-Ekmek Kadayıfı (Kaymaklı)||**Buğday unu**, yaş hamur mayası, tuz, su, şeker, **manda sütü**.
-Ekmek Kadayıfı (Sade)||**Buğday unu**, yaş hamur mayası, tuz, su, şeker.
+Ekmek Kadayıfı (Kaymaklı)||**Buğday unu**, **yumurta**, yaş hamur mayası, tuz, su, şeker, **manda sütü**.
+Ekmek Kadayıfı (Sade)||**Buğday unu**, **yumurta**, yaş hamur mayası, tuz, su, şeker.
 Kaymaklı Cevizli İncir Tatlısı||Kuru incir, şeker, **ceviz**, su, limon, **manda sütü**.
 İncir Tatlısı (Kaymaksız)||Kuru incir, şeker, **ceviz**, su, limon.
 İrmik Helvası||**İrmik**, **tereyağı**, şeker, su, **badem**.
@@ -166,8 +166,8 @@ Zerde||Pirinç, safran, gül suyu, su, şeker, **dolmalık fıstık**, kuş üz�
 İlave Kaymak||**Manda sütü**.
 İlave Dondurma||**Koyun sütü**, salep, şeker.
 Su Muhallebisi||**İnek sütü**, **koyun sütü**, pirinç, pudra şekeri, gül suyu.
-Vişneli Ekmek Kadayıfı (Kaymaklı)||**Buğday unu**, yaş hamur mayası, tuz, vişne, su, şeker, **manda sütü**.
-Vişneli Ekmek Kadayıfı (Sade)||**Buğday unu**, yaş hamur mayası, tuz, vişne, su, şeker.
+Vişneli Ekmek Kadayıfı (Kaymaklı)||**Buğday unu**, **yumurta**, yaş hamur mayası, tuz, vişne, su, şeker, **manda sütü**.
+Vişneli Ekmek Kadayıfı (Sade)||**Buğday unu**, **yumurta**, yaş hamur mayası, tuz, vişne, su, şeker.
 Porsiyon Dondurma||**Koyun sütü**, mevsim meyveleri, şeker, salep.
 Reçel - Kaymak||Meyve, şeker, su, limon tuzu, **manda sütü**.
 Sakızlı Muhallebi||**İnek sütü**, **koyun sütü**, çam sakızı, pirinç, şeker.
@@ -178,7 +178,7 @@ Büyük Keşkül (1 kg)||**İnek sütü**, **koyun sütü**, şeker, **yumurta**
 Büyük Zerde (1 kg)||Pirinç, safran, gül suyu, su, şeker, **dolmalık fıstık**, kuş üzümü.
 Tavukgöğsü (1 kg)||**İnek sütü**, **koyun sütü**, şeker, pirinç, tavuk göğsü.
 Kazandibi (4'lü)||**İnek sütü**, **koyun sütü**, şeker, pirinç, tavuk göğsü.
-Ekmek Kadayıfı (1 kg)||**Buğday unu**, yaş hamur mayası, tuz, su, şeker.
+Ekmek Kadayıfı (1 kg)||**Buğday unu**, **yumurta**, yaş hamur mayası, tuz, su, şeker.
 İrmik Helvası (1 kg)||**İrmik**, **tereyağı**, şeker, su, **badem**.
 Revani (1 kg)||**İrmik**, **un**, **yumurta**, şeker, su.
 Kemalpaşa (1 kg)||**Tuzsuz peynir**, **un**, **yumurta**, su, kabartma tozu, şeker.
