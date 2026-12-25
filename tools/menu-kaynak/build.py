@@ -2,7 +2,7 @@
 # (15.11.2026'da yeniden yazıldı; çıktısı v103 ile birebir doğrulandı)
 import json, zlib, hashlib, os, re, sys
 
-VERSION = "271 · 25.12.2026"
+VERSION = "272 · 25.12.2026"
 REMOTE = "https://public.takeaseat.io/restaurants/7abc0ee3-bfdc-497b-91a6-ef20a58bacec/"
 B = os.path.dirname(os.path.abspath(__file__))
 ITEMS = os.environ.get("ITEMS", os.path.join(B, "items.txt"))
@@ -152,7 +152,7 @@ def ing_langs(items):
             if tr in DR: out[it["id"]] = L["d"][DR.index(tr)]; continue
             if tr == "Karışık Izgara":
                 g = lambda k: T[k]
-                s2 = (f"{cap(g('köfte'))} 150 g{sep}{g('kuzu şiş')} 100 g{sep}{g('kuzu pirzola')} 100 g ({g('çiğ ağırlık')}){end} "
+                s2 = (f"{cap(g('kuzu şiş'))} 100 g{sep}{g('kuzu pirzola')} 80 g{sep}{g('köfte')} 80 g{end} "
                       f"{cap(g('köfte'))}: 80% {g('dana kıyma')}{sep}20% {g('kuzu kıyma')}{sep}**{g('yumurta')}**{sep}{g('tuz')}{sep}{g('karabiber')}{end}")
                 out[it["id"]] = s2; continue
             ts = [tok(x) for x in it["ing"].rstrip(".").split(", ")]

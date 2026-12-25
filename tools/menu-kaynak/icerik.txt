@@ -81,7 +81,7 @@ Orman Kebabı||Dana eti, patates, sivri biber, domates, soğan, havuç, bitkisel
 Et Güveç||Dana eti, domates, sivri biber, soğan, salça, bitkisel yağ, su, tuz, karabiber.
 Kuzu Büryan||Kuzu eti, pirinç, salça, bitkisel yağ, su, tuz, nane.
 Kuzu Etli Talaş Böreği||**Un**, margarin, sirke, su, kuzu eti, soğan, kuş üzümü, **dolmalık fıstık**, **yumurta**, tuz, karabiber.
-Karışık Izgara||Köfte 150 g, kuzu şiş 100 g, kuzu pirzola 100 g (çiğ ağırlık). Köfte: %80 dana kıyma, %20 kuzu kıyma, **yumurta**, tuz, karabiber.
+Karışık Izgara||Kuzu şiş 100 g, kuzu pirzola 80 g, köfte 80 g. Köfte: %80 dana kıyma, %20 kuzu kıyma, **yumurta**, tuz, karabiber.
 Tavuk Bonfile||Tavuk bonfile, soğan, karabiber, tuz, kekik, **süt**.
 Zeytinyağlı Lahana Sarma||Lahana, pirinç, kuş üzümü, **dolmalık fıstık**, salça, ayçiçek yağı, tuz, karabiber, nane.
 Barbunya Pilaki||Barbunya, havuç, sarımsak, soğan, maydanoz, salça, zeytinyağı, su, tuz, şeker.
