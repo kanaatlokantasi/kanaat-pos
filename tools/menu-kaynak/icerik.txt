@@ -99,8 +99,8 @@ Zeytinyağlı Yaprak Sarma||Asma yaprak, pirinç, kuş üzümü, **dolmalık fı
 Zeytinyağlı Patlıcan Dolma||Patlıcan, pirinç, kuş üzümü, **dolmalık fıstık**, salça, ayçiçek yağı, tuz, karabiber, nane.
 Zeytinyağlı Biber Dolma||Dolmalık biber, pirinç, kuş üzümü, **dolmalık fıstık**, salça, ayçiçek yağı, tuz, karabiber, nane.
 Zeytinyağlı Brüksel Lahanası||Brüksel lahanası, soğan, pirinç, zeytinyağı, su, tuz, şeker.
-Kabak Kızartma||Kabak, ayçiçek yağı.
-Patlıcan Kızartma||Patlıcan, ayçiçek yağı.
+Kabak Kızartma||Kabak, ayçiçek yağı, **yoğurt**.
+Patlıcan Kızartma||Patlıcan, ayçiçek yağı, **yoğurt**.
 Zeytinyağlı Yer Elması||Yer elması, pirinç, soğan, havuç, zeytinyağı, tuz, nane, şeker.
 Patlıcan Salatası||Köz patlıcan, sarımsak, **yoğurt**, zeytinyağı, tuz.
 Zeytinyağlı Enginar Dolma||Enginar, pirinç, kuş üzümü, **dolmalık fıstık**, salça, ayçiçek yağı, tuz, karabiber, nane.
