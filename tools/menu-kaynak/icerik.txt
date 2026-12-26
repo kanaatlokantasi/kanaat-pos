@@ -78,7 +78,7 @@ Dana Rosto||Dana nuar, havuç, **un**, bitkisel yağ, sarımsak, salça, su, tuz
 Çömlek Kebabı||Dana eti, patates, havuç, sarımsak, bitkisel yağ, kekik, tuz.
 Şehriyeli Tavuk||Tavuk, **arpa şehriye**, soğan, bitkisel yağ, su, tuz.
 Sebzeli Kebap||Dana eti, patates, bezelye, sivri biber, havuç, maydanoz, bitkisel yağ, su, tuz.
-Orman Kebabı||Dana eti, patates, havuç, sarımsak, bitkisel yağ, kekik, tuz.
+Orman Kebabı||Dana eti, patates, bezelye, havuç, sarımsak, bitkisel yağ, kekik, tuz.
 Et Güveç||Dana eti, domates, sivri biber, soğan, salça, bitkisel yağ, su, tuz, karabiber.
 Kuzu Büryan||Kuzu eti, pirinç, salça, bitkisel yağ, su, tuz, nane.
 Kuzu Etli Talaş Böreği||**Un**, margarin, sirke, su, kuzu eti, soğan, kuş üzümü, **dolmalık fıstık**, **yumurta**, tuz, karabiber.
