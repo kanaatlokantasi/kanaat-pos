@@ -483,5 +483,8 @@
  "Domatesli Şehriye Çorbası": {
   "az": 90,
   "after": "Domatesli Pirinç Çorbası"
+ },
+ "Zeytinyağlı Kereviz": {
+  "after": "Kereviz Dolma"
  }
 }

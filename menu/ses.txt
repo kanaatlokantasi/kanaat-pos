@@ -106,6 +106,7 @@
 84e1fa461d	Ayva Komposto
 8526bf3163	Patates Püresi
 85534eb9bb	İncir Tatlısı, Kaymaksız
+8b6e622f84	Zeytinyağlı Kereviz
 8c167b4962	Bir kiloluk kabak tatlısı.
 8c932cd248	Şekerpare
 8cc17e08a1	Ispanak Kökü
