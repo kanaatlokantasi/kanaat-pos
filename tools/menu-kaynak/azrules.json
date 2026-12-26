@@ -479,5 +479,9 @@
  },
  "Tulumba (1 kg)": {
   "k100": 350
+ },
+ "Domatesli Şehriye Çorbası": {
+  "az": 90,
+  "after": "Domatesli Pirinç Çorbası"
  }
 }

@@ -8,6 +8,7 @@
 06fef8d3d3	Karışık Izgara
 0893c27317	Zeytinyağlı Yer Elması
 0ef5e4afc6	Çoban Kavurma
+10cc9ece8b	Domatesli Şehriye Çorbası
 119fb7c2f4	Fanta
 1446a00870	Kapuska
 17b085fac8	Kaymaklı Cevizli İncir Tatlısı

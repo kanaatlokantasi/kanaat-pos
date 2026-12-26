@@ -10,6 +10,7 @@ Terbiyeli İşkembe Çorbası||Dana işkembe, **un**, **yoğurt**, **yumurta**, 
 Kuzu Ayak Paça Çorbası||Kuzu ayak, **un**, **yoğurt**, **yumurta**, bitkisel yağ, et suyu, su, tuz.
 Yayla Çorbası||Pirinç, **yoğurt**, **un**, nane, bitkisel yağ, maydanoz, **yumurta**, et suyu, su, tuz.
 Domatesli Pirinç Çorbası||Pirinç, domates, biber, soğan, maydanoz, bitkisel yağ, et suyu, su, tuz.
+Domatesli Şehriye Çorbası||**Arpa şehriye**, domates, biber, soğan, maydanoz, bitkisel yağ, et suyu, su, tuz.
 Domates Çorbası||Domates, salça, **un**, bitkisel yağ, et suyu, su, tuz, **eski kaşar peyniri**.
 Tavuk Suyu Şehriye Çorbası||Tavuk suyu, **tel şehriye**, tavuk ciğeri, **un**, bitkisel yağ, tuz.
 Kadınbudu Köfte||%80 dana kıyma, %20 kuzu kıyma, pirinç, maydanoz, **irmik**, tuz, karabiber, **yumurta**, ayçiçek yağı.
