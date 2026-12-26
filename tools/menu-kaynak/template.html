@@ -837,7 +837,7 @@ function wbPaint(){const old=$("wb");if(old)old.remove();if(!WB_SHOW)return;
   const first=document.querySelector("section.cat");if(!first)return;
   const d=document.createElement("section");d.id="wb";d.className="wb";
   if(!items.length)d.classList.add("only");
-  d.innerHTML=`<h3>${esc(L(WB_T))}</h3>`+(!items.length?"":`<p>${esc(L(WB_S))}</p><div class="sr">${items.map(it=>`<button type="button" class="c" data-wb="${it.id}">${it.img?`<img src="img/${it.loc||it.img}" alt="" loading="lazy">`:`<span class="ni">🍽️</span>`}<s aria-hidden="true">♥</s><b>${esc(lang==="tr"?it.tr:it.t[LI[lang]-1])}</b><i dir="ltr">${price(it.p)}</i></button>`).join("")}</div>`);
+  d.innerHTML=`<h3>${esc(L(WB_T))}</h3>`+(!items.length?"":`<p>${esc(L(WB_S))}</p><div class="sr">${items.map(it=>`<button type="button" class="c" data-wb="${it.id}">${it.img?`<img src="img/${it.th?"k/":""}${it.loc||it.img}" alt="" loading="lazy">`:`<span class="ni">🍽️</span>`}<s aria-hidden="true">♥</s><b>${esc(lang==="tr"?it.tr:it.t[LI[lang]-1])}</b><i dir="ltr">${price(it.p)}</i></button>`).join("")}</div>`);
   first.parentNode.insertBefore(d,first);
   d.onclick=e=>{const b=e.target.closest("[data-wb]");if(!b)return;const it=BYID[b.dataset.wb];if(it){ST.add("wbTap");goItem(it)}};
   if(!wbCounted){wbCounted=true;ST.add("wbShow")}
@@ -853,9 +853,9 @@ const CAT_VID={compote:"img/kompostolar-cark"};
   const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(rm)continue;if(!v.src){v.src=v.dataset.src}v.play().catch(()=>{})}else if(v.src)v.pause()}},{rootMargin:"200px 0px"});
   const scan=()=>document.querySelectorAll(".catvid video:not([data-io])").forEach(v=>{v.dataset.io="1";io.observe(v)});
   new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,200)}).observe(document.documentElement,{childList:true,subtree:true});scan()})();
-function catBanner(c){const it=CAT_BANNER[c.id]&&c.items.find(i=>i.tr===CAT_BANNER[c.id]&&i.img);return it?`img/${it.loc||it.img}`:catImg(c)}
+function catBanner(c){const it=CAT_BANNER[c.id]&&c.items.find(i=>i.tr===CAT_BANNER[c.id]&&i.img);return it?`img/${it.md?"m/":""}${it.loc||it.img}`:catImg(c)}
 function catImg(c){const m=+ST.day().d.slice(5,7);const want=c.id==="salad"?(m>=5&&m<=9?"Çoban Salata":"Mevsim Salata"):CAT_PIC[c.id];
-  const it=c.items.find(i=>i.tr===want&&i.img)||c.items.find(i=>i.img&&i.notes.includes("pop"))||c.items.find(i=>i.img);return it?`img/${it.loc||it.img}`:""}
+  const it=c.items.find(i=>i.tr===want&&i.img)||c.items.find(i=>i.img&&i.notes.includes("pop"))||c.items.find(i=>i.img);return it?`img/${it.md?"m/":""}${it.loc||it.img}`:""}
 const TEMA_Q=new URLSearchParams(location.search).get("tema");
 let TEMA="klasik";try{TEMA=localStorage.getItem("kanaat-tema")||"klasik"}catch(_){}
 function temaSet(v,save){if(v!=="yeni"&&v!=="klasik")return;if(save){try{localStorage.setItem("kanaat-tema",v)}catch(_){}}
@@ -868,7 +868,7 @@ function fOK(it){if(!fsel)return true;
   if(fsel==="pop")return it.notes.includes("pop");if(fsel==="V")return it.diet.includes("V");
   if(fsel==="v")return it.diet.includes("v")||it.diet.includes("V");return it.meat.includes(fsel)}
 /* Filtre açıkken bölüm kapak fotoğrafı: filtreye uyan bir üründen seçilir */
-function fPic(c,def){const src=it=>`img/${it.loc||it.img}`;const d=c.items.find(i=>i.img&&src(i)===def);if(d&&fOK(d))return def;
+function fPic(c,def){const src=it=>`img/${it.md?"m/":""}${it.loc||it.img}`;const d=c.items.find(i=>i.img&&src(i)===def);if(d&&fOK(d))return def;
   const it=c.items.find(i=>i.img&&fOK(i)&&i.notes.includes("pop"))||c.items.find(i=>i.img&&fOK(i));return it?src(it):def}
 function filter(){if(window.fcountPaint)fcountPaint();if(window.fsVis)fsVis();if(window.wbVis)wbVis();
   const q=norm($("q").value.trim());
