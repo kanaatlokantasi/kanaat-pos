@@ -203,4 +203,4 @@ Portakal Reçeli||Portakal, su, şeker, limon tuzu.
 Turunç Reçeli||Turunç, su, şeker, limon tuzu.
 Mercimek||Yeşil mercimek, kuzu eti, soğan, bitkisel yağ, salça, tuz.
 Zeytinyağlı Kereviz||**Kereviz**, patates, havuç, soğan, bezelye, zeytinyağı, su, şeker, tuz, limon, dereotu.
-Etli Kabak Dolma||%70 dana kıyma, %30 kuzu kıyma, kabak, pirinç, **un**, bitkisel yağ, tuz, nane, kekik, karabiber, dereotu.
+Etli Kabak Dolma||%70 dana kıyma, %30 kuzu kıyma, kabak, pirinç, **un**, **yumurta**, bitkisel yağ, tuz, nane, kekik, karabiber, dereotu.
