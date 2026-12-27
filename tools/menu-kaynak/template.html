@@ -3,7 +3,7 @@
 <head>
 <link rel="preload" as="image" href="img/kapak-masa3.jpg" fetchpriority="high">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noimageindex">
 <title>Kanaat Lokantası · Menü</title>
 <meta name="theme-color" content="#1D5A46">
@@ -116,7 +116,7 @@ footer a{color:var(--green)}
 .sheet button[aria-current=true]{color:var(--green);font-weight:600}
 .flag{font-size:22px;margin-inline-end:12px;vertical-align:-2px}
 .sheet button span.en{color:var(--muted);font-size:13px}
-.photo,.photo *{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+html,body{touch-action:pan-x pan-y}.photo,.photo *{touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .photo{align-items:flex-start;padding:calc(58px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .photo figure{margin:auto 0!important}
 #pclose{position:fixed;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;z-index:21;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font:400 30px/44px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)}
@@ -1929,17 +1929,13 @@ else if((seenSnow!==today||seenHeat!==today)&&navigator.onLine!==false){const ac
     else if(seenHeat!==today&&c.temperature_2m>=30){try{localStorage.setItem("kanaat-heat",today)}catch(_){}heatGo()}}).catch(()=>{})}
 }
 </script>
-<script>/* yemek penceresinde iki parmakla büyütmeyi engelle (iPhone) */
-(function(){const pv=document.getElementById("photov");if(!pv)return;
-const vm=document.querySelector('meta[name=viewport]'),V0=vm?vm.content:"";
-const isOpen=()=>pv.classList.contains("open");
-const lock=on=>{if(vm)vm.content=on?V0+",maximum-scale=1,user-scalable=no":V0};
-new MutationObserver(()=>lock(isOpen())).observe(pv,{attributes:true,attributeFilter:["class"]});
-const stop=e=>{if(isOpen()){e.preventDefault();e.stopPropagation()}};
+<script>/* tüm menüde iki parmakla / çift dokunarak büyütmeyi engelle (iPhone) */
+(function(){
+const stop=e=>{e.preventDefault();e.stopPropagation()};
 ["gesturestart","gesturechange","gestureend"].forEach(n=>{document.addEventListener(n,stop,{passive:false,capture:true});window.addEventListener(n,stop,{passive:false,capture:true})});
-["touchstart","touchmove"].forEach(n=>document.addEventListener(n,e=>{if(isOpen()&&e.touches&&e.touches.length>1)e.preventDefault()},{passive:false,capture:true}));
-document.addEventListener("touchmove",e=>{if(isOpen()&&typeof e.scale==="number"&&e.scale!==1)e.preventDefault()},{passive:false,capture:true});
-let lt=0;document.addEventListener("touchend",e=>{if(!isOpen())return;const n=Date.now();if(n-lt<350&&!e.target.closest("button,a,input,video"))e.preventDefault();lt=n},{passive:false,capture:true});
+["touchstart","touchmove"].forEach(n=>document.addEventListener(n,e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false,capture:true}));
+document.addEventListener("touchmove",e=>{if(typeof e.scale==="number"&&e.scale!==1)e.preventDefault()},{passive:false,capture:true});
+let lt=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-lt<350&&!e.target.closest("button,a,input,select,textarea,label,video,[data-zoom],.item"))e.preventDefault();lt=n},{passive:false,capture:true});
 })();
 </script>
 </body>
