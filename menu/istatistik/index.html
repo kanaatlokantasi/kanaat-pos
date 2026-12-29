@@ -76,7 +76,7 @@ input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--li
     <div class="dates"><input type="date" id="from"> – <input type="date" id="to"></div>
     <div id="out2"><p class="empty">Yükleniyor…</p></div>
   </section>
-  <p class="ver">Kişisel veri tutulmaz: isim, telefon, IP, konum, cihaz bilgisi yok. Sayaçlar günlük toplamdır; görüşlerde sadece puan, yorum ve dil saklanır. · 319 · 29.12.2026</p>
+  <p class="ver">Kişisel veri tutulmaz: isim, telefon, IP, konum, cihaz bilgisi yok. Sayaçlar günlük toplamdır; görüşlerde sadece puan, yorum ve dil saklanır. · 320 · 29.12.2026</p>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -96,18 +96,20 @@ const tl=k=>(k/100).toLocaleString("tr-TR",{minimumFractionDigits:0,maximumFract
 function ist(d){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);const g=k=>p.find(x=>x.type===k).value;return g("year")+"-"+g("month")+"-"+g("day")}
 function shift(s,n){const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 function setRange(r){const t=ist(new Date());let f=t,e=t;
-  if(r==="1"){f=e=shift(t,-1)}else if(r==="7")f=shift(t,-6);else if(r==="30")f=shift(t,-29);else if(r==="m")f=t.slice(0,8)+"01";else if(r==="all")f="2026-01-01";
+  if(r==="1"){f=e=shift(t,-1)}else if(r==="7")f=shift(t,-6);else if(r==="30")f=shift(t,-29);else if(r==="m")f=t.slice(0,8)+"01";else if(r==="all")f=START;
   $("from").value=f;$("to").value=e;document.querySelectorAll("#range button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));load()}
 $("range").onclick=e=>{const b=e.target.closest("button");if(b)setRange(b.dataset.r)};
 $("from").onchange=$("to").onchange=()=>{document.querySelectorAll("#range button").forEach(b=>b.classList.remove("on"));load()};
 
+// QR menü 29.12.2026 15:00'te yayına girdi: öncesi sayılmaz.
+const START="2026-12-29",START_H=15;$("from").min=START;$("to").min=START;
 let seq=0;
-async function load(){const my=++seq;const f=$("from").value,t=$("to").value;if(!f||!t)return;
+async function load(){const my=++seq;let f=$("from").value,t=$("to").value;if(!f||!t)return;if(f<START){f=START;$("from").value=f}if(t<START){t=START;$("to").value=t}
   $("out2").innerHTML='<p class="empty">Yükleniyor…</p>';
   try{const id=firebase.firestore.FieldPath.documentId();
     const snap=await db.collection("menuStats").where(id,">=",f).where(id,"<=",t).get();
     if(my!==seq)return;const days=[];const S={};
-    snap.forEach(d=>{const x=d.data();days.push([d.id,x.open||0]);for(const k in x)if(typeof x[k]==="number")S[k]=(S[k]||0)+x[k]});
+    snap.forEach(d=>{const x=Object.assign({},d.data());if(d.id===START){let o=0,hh=false;for(let h=0;h<24;h++){const k="h"+String(h).padStart(2,"0");if(typeof x[k]==="number"){hh=true;if(h<START_H)delete x[k];else o+=x[k]}}if(hh)x.open=o}days.push([d.id,x.open||0]);for(const k in x)if(typeof x[k]==="number")S[k]=(S[k]||0)+x[k]});
     let FBK=[];try{const fs=await db.collection("feedback").where("at",">=",new Date(f+"T00:00:00+03:00")).where("at","<",new Date(shift(t,1)+"T00:00:00+03:00")).orderBy("at","desc").get();fs.forEach(d=>FBK.push(d.data()))}catch(e){FBK=null}
     if(my!==seq)return;draw(S,days,f,t);drawFb(FBK)}catch(e){$("out2").innerHTML='<p class="err">'+(e.code==="permission-denied"?"Bu hesabın raporu görme izni yok. Firebase kurallarındaki e-posta ile giriş yapın.":"Veri okunamadı: "+esc(e.message))+'</p>'}}
 
