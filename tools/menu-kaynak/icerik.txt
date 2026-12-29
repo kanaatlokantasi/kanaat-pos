@@ -34,15 +34,15 @@ Zeytinyağlı Baklalı Pilav||Pirinç, iç bakla, soğan, dereotu, zeytinyağı,
 Patates Püresi||Patates, **süt**, bitkisel yağ, tuz.
 Kuru Fasulye||Kuru fasulye, kuzu eti, soğan, salça, bitkisel yağ, su, tuz.
 Nohut||Nohut, kuzu eti, soğan, salça, bitkisel yağ, su, tuz.
-Etli Yaprak Sarma||%70 dana kıyma, %30 kuzu kıyma, asma yaprak, pirinç, maydanoz, nane, kekik, tuz.
+Etli Yaprak Sarma||%70 dana kıyma, %30 kuzu kıyma, asma yaprak, pirinç, maydanoz, nane, kekik, tuz, **yoğurt (isteğe göre)**.
 Patlıcan Musakka||Patlıcan, %70 dana kıyma, %30 kuzu kıyma, salça, ayçiçek yağı, bitkisel yağ, karabiber, tuz.
 Ispanak||Ispanak, kuzu eti, soğan, pirinç, bitkisel yağ, su, tuz.
-Etli Lahana Sarma||Lahana, %70 dana kıyma, %30 kuzu kıyma, pirinç, maydanoz, nane, kekik, tuz.
+Etli Lahana Sarma||Lahana, %70 dana kıyma, %30 kuzu kıyma, pirinç, maydanoz, nane, kekik, tuz, **yoğurt (isteğe göre)**.
 Kapuska||Lahana, kuzu eti, soğan, salça, bitkisel yağ, su, tuz, pul biber.
 Taze Fasulye||Taze fasulye, kuzu eti, soğan, salça, bitkisel yağ, su, tuz.
 Türlü||Taze fasulye, kabak, patlıcan, sivri biber, domates, sarımsak, kuzu eti, soğan, bitkisel yağ, salça, su, tuz.
 Terbiyeli Kereviz||**Kereviz**, havuç, kuzu eti, **un**, **yumurta**, bitkisel yağ, su, tuz.
-Etli Biber Dolması||%70 dana kıyma, %30 kuzu kıyma, dolmalık biber, pirinç, salça, bitkisel yağ, tuz, nane, kekik, karabiber.
+Etli Biber Dolması||%70 dana kıyma, %30 kuzu kıyma, dolmalık biber, pirinç, salça, bitkisel yağ, tuz, nane, kekik, karabiber, **yoğurt (isteğe göre)**.
 Karnıyarık||%70 dana kıyma, %30 kuzu kıyma, patlıcan, salça, ayçiçek yağı, bitkisel yağ, tuz, karabiber.
 Pırasalı Kereviz||**Kereviz**, pırasa, havuç, kuzu eti, bitkisel yağ, su, tuz.
 Kıymalı Yumurta||%70 dana kıyma, %30 kuzu kıyma, **yumurta**, soğan, salça, bitkisel yağ, karabiber, tuz.
@@ -203,4 +203,4 @@ Portakal Reçeli||Portakal, su, şeker, limon tuzu.
 Turunç Reçeli||Turunç, su, şeker, limon tuzu.
 Mercimek||Yeşil mercimek, kuzu eti, soğan, bitkisel yağ, salça, tuz.
 Zeytinyağlı Kereviz||**Kereviz**, patates, havuç, soğan, bezelye, zeytinyağı, su, şeker, tuz, limon, dereotu.
-Etli Kabak Dolma||%70 dana kıyma, %30 kuzu kıyma, kabak, pirinç, **un**, **yumurta**, bitkisel yağ, tuz, nane, kekik, karabiber, dereotu.
+Etli Kabak Dolma||%70 dana kıyma, %30 kuzu kıyma, kabak, pirinç, **un**, **yumurta**, bitkisel yağ, tuz, nane, kekik, karabiber, dereotu, **yoğurt (isteğe göre)**.
