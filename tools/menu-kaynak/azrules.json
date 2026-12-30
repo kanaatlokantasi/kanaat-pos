@@ -285,7 +285,8 @@
   "g": 50
  },
  "İlave Dondurma": {
-  "az": 85
+  "az": 85,
+  "g": 100
  },
  "Su Muhallebisi": {
   "az": 135
@@ -295,10 +296,12 @@
   "g": 330
  },
  "Porsiyon Dondurma": {
-  "az": 170
+  "az": 170,
+  "g": 200
  },
  "Reçel - Kaymak": {
-  "az": 100
+  "az": 100,
+  "g": 150
  },
  "Pırasalı Kereviz": {
   "az": 160
@@ -403,7 +406,7 @@
   "k100": 200
  },
  "Ekmek Kadayıfı (1 kg)": {
-  "k100": 250
+  "k100": 241
  },
  "Şekerpare (1 kg)": {
   "k100": 196
@@ -490,5 +493,8 @@
  },
  "Zeytinyağlı Kereviz": {
   "after": "Kereviz Dolma"
+ },
+ "Sakızlı Muhallebi": {
+  "g": 300
  }
 }
