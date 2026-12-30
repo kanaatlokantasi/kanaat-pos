@@ -2,7 +2,7 @@
 # (15.11.2026'da yeniden yazıldı; çıktısı v103 ile birebir doğrulandı)
 import json, zlib, hashlib, os, re, sys
 
-VERSION = "338 · 30.12.2026"
+VERSION = "339 · 30.12.2026"
 REMOTE = "https://public.takeaseat.io/restaurants/7abc0ee3-bfdc-497b-91a6-ef20a58bacec/"
 B = os.path.dirname(os.path.abspath(__file__))
 ITEMS = os.environ.get("ITEMS", os.path.join(B, "items.txt"))
@@ -212,6 +212,8 @@ def main():
         _ix = next((k for k, x in enumerate(cats[cat]) if x["tr"] == _af), None) if _af else None
         if _ix is None: cats[cat].append(it)
         else: cats[cat].insert(_ix + 1, it)
+    # Fotoğrafı olmayan ürünler kendi kategorisinin sonunda (fotoğraf gelince eski yerine döner)
+    for c in cats: cats[c].sort(key=lambda x: 0 if x["img"] else 1)
     menu = [{"id": c, "items": cats[c]} for c in CATS if cats[c]]
     items = [it for c in menu for it in c["items"]]
 
