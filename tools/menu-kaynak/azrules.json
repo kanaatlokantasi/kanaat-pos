@@ -92,7 +92,9 @@
  "Terbiyeli Kereviz": {
   "az": 160
  },
- "Etli Kabak Dolma": {"after": "Etli Biber Dolması"},
+ "Etli Kabak Dolma": {
+  "after": "Etli Biber Dolması"
+ },
  "Etli Biber Dolması": {
   "az": 260
  },
@@ -247,7 +249,8 @@
   "g": 220
  },
  "Gül Tatlısı (Cevizli)": {
-  "az": 135
+  "az": 135,
+  "g": 180
  },
  "Cevizli Kabak Tatlısı": {
   "az": 135,
