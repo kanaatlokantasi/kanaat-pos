@@ -206,6 +206,7 @@ eaadecbb1d	Etli Kabak Dolma
 ed66ce5f82	Bir kiloluk kaymaklı incir tatlısı.
 f278527de1	Hünkar Beğendi
 f2c0d65722	Kuzu Keşkek
+f2c1dab635	Bir kiloluk amerikan salatası.
 f3bf4dba10	Çoban Salata
 f43a5d1d9f	Bir kiloluk ekmek kadayıfı.
 f5ba404fb7	Izgara Bonfile
