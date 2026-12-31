@@ -527,13 +527,17 @@
  },
  "Kaymaklı Kayısı Tatlısı (1 kg)": {
   "after": "Kaymaklı İncir Tatlısı (1 kg)",
-  "k100": 250
+  "k100": 280
  },
  "Kadayıf Sarma (1 kg)": {
   "after": "Tel Kadayıf (1 kg)",
   "k100": 340
  },
  "Kadayıf Sarma": {
-  "after": "Tel Kadayıf"
+  "after": "Tel Kadayıf",
+  "g": 170
+ },
+ "Kaymaklı Kayısı Tatlısı": {
+  "g": 160
  }
 }
