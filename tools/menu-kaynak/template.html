@@ -894,7 +894,7 @@ function filter(){if(window.fcountPaint)fcountPaint();if(window.fsVis)fsVis();if
     for(const el of sec.querySelectorAll(".item")){
       const it=BYID[el.dataset.id];
       let ok=fOK(it);
-      if(ok&&q){const hay=norm(it.tr+" "+(lang==="tr"?"":it.t[LI[lang]-1])+" "+it.t[0]);ok=hay.includes(q)}
+      if(ok&&q){const hay=norm(it.tr+" "+(lang==="tr"?"":it.t[LI[lang]-1])+" "+it.t[0]+" "+it.meat.map(m=>MEAT[m][1]+" "+MEAT[m][2]+" "+Lt(MEAT[m])+(m==="c"?" piliç":"")).join(" "));ok=hay.includes(q)}
       el.classList.toggle("hide",!ok); if(ok)vis++;
     }
     sec.classList.toggle("hide",!vis);
