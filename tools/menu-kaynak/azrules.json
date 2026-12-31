@@ -524,5 +524,13 @@
  },
  "Dana Nuar Söğüş": {
   "after": "Kuzu Etli Talaş Böreği"
+ },
+ "Kaymaklı Kayısı Tatlısı (1 kg)": {
+  "after": "Kaymaklı İncir Tatlısı (1 kg)",
+  "k100": 250
+ },
+ "Kadayıf Sarma (1 kg)": {
+  "after": "Tel Kadayıf (1 kg)",
+  "k100": 340
  }
 }

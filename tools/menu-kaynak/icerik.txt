@@ -172,7 +172,7 @@ Vişneli Ekmek Kadayıfı (Sade)||**Buğday unu**, **yumurta**, yaş hamur mayas
 Porsiyon Dondurma||**Koyun sütü**, mevsim meyveleri, şeker, salep.
 Reçel - Kaymak||Meyve, şeker, su, limon tuzu, **manda sütü**.
 Sakızlı Muhallebi||**İnek sütü**, **koyun sütü**, çam sakızı, pirinç, şeker.
-Kaymaklı Kayısı Tatlısı||Kuru kayısı, şeker, su, limon, **manda sütü**.
+Kaymaklı Kayısı Tatlısı||Kayısı, **kaymak**, su, şeker.
 Güllaç||Mısır nişastası, su, **buğday nişastası**, **buğday unu**, **inek sütü**, **koyun sütü**, **ceviz**, şeker.
 Büyük Aşure (1 kg)||**Buğday**, nohut, kuru fasulye, kuru incir, kuru kayısı, kuru üzüm, pirinç, şeker, su, gül suyu, **fındık**, **ceviz**, nar.
 Büyük Keşkül (1 kg)||**İnek sütü**, **koyun sütü**, şeker, **yumurta**, pirinç, vanilya, hindistan cevizi, **antep fıstığı**.
@@ -206,3 +206,5 @@ Zeytinyağlı Kereviz||**Kereviz**, patates, havuç, soğan, bezelye, zeytinyağ
 Etli Kabak Dolma||%70 dana kıyma, %30 kuzu kıyma, kabak, pirinç, **un**, **yumurta**, bitkisel yağ, tuz, nane, kekik, karabiber, dereotu, **yoğurt (isteğe göre)**.
 Humus||Nohut, **tahin (susam)**, zeytinyağı, limon suyu, sarımsak, kimyon, tuz.
 Dana Nuar Söğüş||Dana nuar, havuç, domates, sivri biber, su, tuz, karabiber.
+Kaymaklı Kayısı Tatlısı (1 kg)||Kayısı, **kaymak**, su, şeker.
+Kadayıf Sarma (1 kg)||**Tel kadayıf (un)**, **ceviz**, **hamur (un)**, **tereyağı**, şeker, su.
