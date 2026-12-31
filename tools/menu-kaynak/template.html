@@ -598,6 +598,7 @@ function kartLoad(){if(lang==="tr"){const b=document.getElementById("kfab");if(b
 function likeMark(){document.querySelectorAll(".item[data-id]").forEach(e=>e.classList.toggle("liked",lang!=="tr"&&LK.has(e.dataset.id)))}
 function likeBtn(it){if(lang==="tr")return "";const on=LK.has(it.id);return `<button type="button" class="plike${on?" on":""}" data-like="${it.id}" aria-pressed="${on}">${on?"❤️":"🤍"} ${esc(L(LIKE))}</button>`}
 const popB=it=>it.notes.includes("pop")?`<span class="popb">⭐ ${esc(L(POP))}</span>`:"";
+const COLD1=["Soğuk servis edilir","Served cold","يُقدَّم باردًا","Подаётся холодным","Se sirve frío","Servi froid","冷食","Wird kalt serviert","冷たいままお出しします","차갑게 제공됩니다","Pasniedz aukstu","Tarjoillaan kylmänä","Servido frio","Servito freddo","Σερβίρεται κρύο","Se serveix fred","سرد سرو می‌شود","Wordt koud geserveerd","Se servește rece","Podawane na zimno","מוגש קר","Сервира се студено","Shërbehet i ftohtë","ठंडा परोसा जाता है","سرد سرو می‌شود","冷食","เสิร์ฟแบบเย็น","Dùng lạnh","Disajikan dingin","Inihahain nang malamig","Подається холодним","Hidegen tálaljuk","Podává se studené","Podáva sa studené","Servira se hladno","Patiekiama šalta","Serveras kall","Serveres kold","Sovuq holda tortiladi","Sowuk berilýär","Хүйтэнээр нь үйлчилнэ","Суық күйінде беріледі","Servira se hladno"];
 const NOTE={
  fistik:["Fıstıklı dondurma kuruyemiş (Antep fıstığı) içerir", "Pistachio ice cream contains nuts (pistachio)", "آيس كريم الفستق يحتوي على المكسرات (الفستق الحلبي)", "Фисташковое мороженое содержит орехи (фисташки)", "El helado de pistacho contiene frutos secos (pistacho)", "La glace à la pistache contient des fruits à coque (pistache)", "开心果冰淇淋含坚果（开心果）", "Pistazieneis enthält Schalenfrüchte (Pistazien)", "ピスタチオアイスにはナッツ（ピスタチオ）が含まれます", "피스타치오 아이스크림에는 견과류(피스타치오)가 들어 있습니다", "Pistāciju saldējums satur riekstus (pistācijas)", "Pistaasijäätelö sisältää pähkinöitä (pistaasi)", "O gelado de pistácio contém frutos de casca rija (pistácio)", "Il gelato al pistacchio contiene frutta a guscio (pistacchio)", "Το παγωτό φιστίκι περιέχει ξηρούς καρπούς (φιστίκι Αιγίνης)", "El gelat de festuc conté fruits secs (festuc)", "بستنی پسته حاوی مغزها (پسته) است", "Pistache-ijs bevat noten (pistache)", "Înghețata de fistic conține fructe cu coajă (fistic)", "Lody pistacjowe zawierają orzechy (pistacje)", "גלידת פיסטוק מכילה אגוזים (פיסטוק)", "Сладоледът с шам-фъстък съдържа ядки (шам-фъстък)", "Akullorja me fistik përmban arra (fistik)", "पिस्ता आइसक्रीम में मेवे (पिस्ता) होते हैं", "بستنی پسته دارای مغز (پسته) است", "開心果冰淇淋含堅果（開心果）", "ไอศกรีมพิสตาชิโอมีถั่ว (พิสตาชิโอ)", "Kem hạt dẻ cười có chứa các loại hạt (hạt dẻ cười)", "Es krim pistachio mengandung kacang (pistachio)", "Ang pistachio ice cream ay may mani (pistachio)", "Фісташкове морозиво містить горіхи (фісташки)", "A pisztáciafagylalt diófélét (pisztácia) tartalmaz", "Pistáciová zmrzlina obsahuje ořechy (pistácie)", "Pistáciová zmrzlina obsahuje orechy (pistácie)", "Sladoled od pistacija sadrži orašaste plodove (pistacije)", "Pistacijų leduose yra riešutų (pistacijų)", "Pistageglass innehåller nötter (pistage)", "Pistacieis indeholder nødder (pistacie)", "Pista muzqaymog‘ida yong‘oq (pista) bor", "Pisse doňdurmasynda hoz (pisse) bar", "Пистачио зайрмаг самар (пистачио) агуулдаг", "Пісте балмұздағында жаңғақ (пісте) бар", "Sladoled od pistacija sadrži orašaste plodove (pistacije)"],
  tahin:["Tahinli dondurma susam içerir", "Tahini ice cream contains sesame", "آيس كريم الطحينة يحتوي على السمسم", "Мороженое с тахини содержит кунжут", "El helado de tahini contiene sésamo", "La glace au tahini contient du sésame", "芝麻酱冰淇淋含芝麻", "Tahini-Eis enthält Sesam", "タヒニアイスにはごまが含まれます", "타히니 아이스크림에는 참깨가 들어 있습니다", "Tahini saldējums satur sezamu", "Tahinijäätelö sisältää seesamia", "O gelado de tahini contém sésamo", "Il gelato al tahini contiene sesamo", "Το παγωτό ταχίνι περιέχει σουσάμι", "El gelat de tahina conté sèsam", "بستنی ارده حاوی کنجد است", "Tahini-ijs bevat sesam", "Înghețata cu tahini conține susan"],
@@ -782,7 +783,7 @@ function headHTML(it){
 function itemDesc(it){
   const parts=[];
   if(lang==="tr"){ if(it.trn)parts.push(it.trn) }
-  for(const n of it.notes)if(n!=="tahin"&&n!=="fistik"&&n!=="pop")parts.push(L(NOTE[n]));
+  for(const n of it.notes)if(n!=="tahin"&&n!=="fistik"&&n!=="pop"&&n!=="cold")parts.push(L(NOTE[n]));
   if(it.tek!=null&&typeof CART_UI!=="undefined")parts.push(L(CART_UI.p3));
   return parts;
 }
@@ -819,6 +820,7 @@ function render(){ingLoad();
       if(notes.length)html+=`<p class="sub">${notes.map(esc).join(" · ")}</p>`;
       html+=ingCard(it);
       if(c.id==="olive")html+=`<p class="cold">❄️ ${esc(L(CNOTE.olive))}</p>`;
+      else if(it.notes.includes("cold"))html+=`<p class="cold">❄️ ${esc(L(COLD1))}</p>`;
       html+=tags(it)+`</div></article>`;
     }
     html+=`</div></section>`;
@@ -1431,6 +1433,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){if($("cart").classList.conta
 function crowIcons(it,cat){let h=it.meat.map(m=>MEAT[m][0]).join("");
   if(!it.meat.length&&(it.diet.includes("v")||it.diet.includes("V")))h+="🌱";
   if(cat==="olive")h+=(h?" ":"")+"❄️ "+esc(L(CNOTE.olive));
+  else if(it.notes.includes("cold"))h+=(h?" ":"")+"❄️ "+esc(L(COLD1));
   return h?`<small class="cic">${h}</small>`:""}
 function calcRender(){
   $("calctitle").textContent="🧾 "+CL(CHAT.calc);
