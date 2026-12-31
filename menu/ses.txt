@@ -172,6 +172,7 @@ c9fe1191b8	Bulgur Pilavı
 cb2a0b9177	Ekmek Kadayıfı, Sade
 ccca8c2935	Bir kiloluk tel kadayıf.
 cd5b20a749	Bir kiloluk dondurma.
+ceb15e861a	Kadayıf Sarma
 cfe0cf0e35	Etli Lahana Sarma
 d05e8b8867	Pırasalı Kereviz
 d264dfe963	Kuru Fasulye

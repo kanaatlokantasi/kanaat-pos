@@ -532,5 +532,8 @@
  "Kadayıf Sarma (1 kg)": {
   "after": "Tel Kadayıf (1 kg)",
   "k100": 340
+ },
+ "Kadayıf Sarma": {
+  "after": "Tel Kadayıf"
  }
 }
