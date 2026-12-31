@@ -34,6 +34,7 @@
 2ab0801089	Kuzu Haşlama
 2be53875f2	Bardak Su
 30c00fc2fe	Ayva Reçeli
+325ba6bf21	Dana Nuar Söğüş
 34884f7762	Sebzeli Kebap
 34c2db3f41	Piyaz
 34f373e61f	Türk Kahvesi
@@ -195,6 +196,7 @@ e57b598df0	Kaymaçina
 e5b81c3348	Tas Kebabı
 e5bd8c6a5f	Bir kiloluk kadayıf dolması.
 e80526917f	Krem Şokola
+e83b3a8527	Humus
 e9eb78be3b	Sultani Bezelye
 eaadecbb1d	Etli Kabak Dolma
 ed66ce5f82	Bir kiloluk kaymaklı incir tatlısı.

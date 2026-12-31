@@ -518,5 +518,11 @@
  },
  "Çömlekte Koyun Yoğurdu (1 kg)": {
   "k100": 120
+ },
+ "Humus": {
+  "after": "Çalı Fasulye"
+ },
+ "Dana Nuar Söğüş": {
+  "after": "Kuzu Etli Talaş Böreği"
  }
 }
