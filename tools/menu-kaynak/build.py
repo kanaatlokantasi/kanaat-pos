@@ -212,6 +212,13 @@ def main():
         _ix = next((k for k, x in enumerate(cats[cat]) if x["tr"] == _af), None) if _af else None
         if _ix is None: cats[cat].append(it)
         else: cats[cat].insert(_ix + 1, it)
+    # Elle belirlenen sıra (sira.json, QR menü sıralama sayfasından): listede olmayanlar sonda, kendi sıralarıyla
+    _sp = os.path.join(B, "sira.json")
+    if os.path.exists(_sp):
+        for c, names in json.load(open(_sp, encoding="utf-8")).items():
+            if c in cats:
+                pos = {n: i for i, n in enumerate(names)}
+                cats[c].sort(key=lambda x: pos.get(x["tr"], len(pos)))
     # Fotoğrafı olmayan ürünler kendi kategorisinin sonunda (fotoğraf gelince eski yerine döner)
     for c in cats: cats[c].sort(key=lambda x: 0 if x["img"] else 1)
     menu = [{"id": c, "items": cats[c]} for c in CATS if cats[c]]
