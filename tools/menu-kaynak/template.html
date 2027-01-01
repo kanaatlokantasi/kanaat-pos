@@ -550,6 +550,7 @@ if(document.body)B().addEventListener("scroll",()=>window.dispatchEvent(new Even
 <script>
 const REMOTE="__REMOTE__";
 const MENU=__DATA__;
+const BOLUM=new URLSearchParams(location.search).get("bolum");const BOLUM_C={tatli:["dessert","togo"]}[BOLUM]||null;const FULLMENU=["Tüm menüyü gör", "See the full menu", "عرض القائمة كاملة", "Всё меню", "Ver el menú completo", "Voir tout le menu", "查看完整菜单", "Ganze Speisekarte ansehen", "メニュー全体を見る", "전체 메뉴 보기", "Skatīt visu ēdienkarti", "Näytä koko ruokalista", "Ver o menu completo", "Vedi il menù completo", "Δείτε όλο το μενού", "Veure tot el menú", "دیدن منوی کامل", "Bekijk het volledige menu", "Vezi tot meniul", "Zobacz całe menu", "לתפריט המלא", "Вижте цялото меню", "Shiko menunë e plotë", "पूरा मेन्यू देखें", "دیدن مینوی کامل", "查看完整菜單", "ดูเมนูทั้งหมด", "Xem toàn bộ thực đơn", "Lihat menu lengkap", "Tingnan ang buong menu", "Усе меню", "Teljes étlap", "Celé menu", "Celé menu", "Cijeli jelovnik", "Visas meniu", "Se hela menyn", "Se hele menuen", "Toʻliq menyu", "Doly menýu", "Бүтэн цэс", "Толық мәзір", "Cijeli jelovnik"];
 const LANGS=[["tr","Türkçe","Turkish"],["en","English","English"],["ar","العربية","Arabic"],["ru","Русский","Russian"],["es","Español","Spanish"],["fr","Français","French"],["zh","中文","Chinese"],["de","Deutsch","German"],["ja","日本語","Japanese"],["ko","한국어","Korean"],["lv","Latviešu","Latvian"],["fi","Suomi","Finnish"],["pt","Português","Portuguese"],["it","Italiano","Italian"],["el","Ελληνικά","Greek"],["ca","Català","Catalan"],["fa","فارسی","Persian"],["nl","Nederlands","Dutch"],["ro","Română","Romanian"],["pl","Polski","Polish"],["he","עברית","Hebrew"],["bg","Български","Bulgarian"],["sq","Shqip","Albanian"],["hi","हिन्दी","Hindi"],["prs","دری","Dari"],["zh-TW","繁體中文","Chinese (Traditional)"],["th","ไทย","Thai"],["vi","Tiếng Việt","Vietnamese"],["id","Bahasa Indonesia","Indonesian"],["fil","Filipino","Filipino"],["uk","Українська","Ukrainian"],["hu","Magyar","Hungarian"],["cs","Čeština","Czech"],["sk","Slovenčina","Slovak"],["hr","Hrvatski","Croatian"],["lt","Lietuvių","Lithuanian"],["sv","Svenska","Swedish"],["da","Dansk","Danish"],["uz","Oʻzbekcha","Uzbek"],["tk","Türkmençe","Turkmen"],["mn","Монгол","Mongolian"],["kk","Қазақша","Kazakh"],["bs","Bosanski","Bosnian"]];
 const LI={tr:0,en:1,ar:2,ru:3,es:4,fr:5,zh:6,de:7,ja:8,ko:9,lv:10,fi:11,pt:12,it:13,el:14,ca:15,fa:16,nl:17,ro:18,pl:19,he:20,bg:21,sq:22,hi:23,prs:24,"zh-TW":25,th:26,vi:27,id:28,fil:29,uk:30,hu:31,cs:32,sk:33,hr:34,lt:35,sv:36,da:37,uz:38,tk:39,mn:40,kk:41,bs:42};
 const SEASON_OFF={"Çoban Salata":[10,11,12,1,2,3,4],"Söğüş Salata":[10,11,12,1,2,3,4],"Mevsim Salata":[5,6,7,8,9],"İlave Dondurma":[12,1,2,3,4],"Porsiyon Dondurma":[12,1,2,3,4],"Dondurma (1 kg)":[12,1,2,3,4],"Hindi İç Pilavlı Kestaneli":[3,4,5,6,7,8,9,10,11]};
@@ -808,7 +809,7 @@ function render(){ingLoad();
   $("legend").innerHTML=LEGEND_ALG.map(a=>`<span class="t a">${ALG[a][0]} ${esc(Lt(ALG[a]))}</span>`).join("")+
     ["V","v"].map(d=>`<span class="t d">${DIET[d][0]} ${esc(Lt(DIET[d]))}</span>`).join("");
   let nav="",html="";
-  for(const c of MENU){
+  for(const c of (BOLUM_C?MENU.filter(x=>BOLUM_C.includes(x.id)):MENU)){
     const ci=catImg(c);
     nav+=`<a href="#c-${c.id}" data-c="${c.id}">${ci?`<i class="ci" style="background-image:url('${ci}')"></i>`:""}<span>${esc(L(CAT[c.id]))}</span></a>`;
     const cb=catBanner(c);html+=`<section class="cat" id="c-${c.id}"><h2${cb?` style="--ci:url('${cb}');--cp:${CAT_POS[c.id]||"center"}"`:""}><span>${esc(L(CAT[c.id]))}</span></h2>`;if(CAT_VID[c.id])html+=`<div class="catvid"><video muted loop playsinline preload="none" poster="${CAT_VID[c.id]}.jpg" data-src="${CAT_VID[c.id].replace("img/","vid/")}.mp4" aria-hidden="true"></video></div>`;
@@ -825,8 +826,9 @@ function render(){ingLoad();
     }
     html+=`</div></section>`;
   }
+  if(BOLUM_C)html+=`<p class="cnote" style="text-align:center;margin:28px 0"><a href="./" style="font-weight:600">${esc(L(FULLMENU))} ›</a></p>`;
   $("cats").innerHTML=nav;
-  $("menu").innerHTML=halalHTML()+`<p class="avail">ℹ️ ${esc(availTxt())}</p>`+html;
+  $("menu").innerHTML=halalHTML()+(BOLUM_C?"":`<p class="avail">ℹ️ ${esc(availTxt())}</p>`)+html;
   likeMark();kartLoad();
   $("langsheet").innerHTML=`<h3>${esc(L(UI.lang))}</h3>`+LANGS.map(([c,n,e])=>`<button type="button" data-lang="${c}" aria-current="${c===lang}"><span><span class="flag" aria-hidden="true">${FLAG[c]}</span>${n}</span>${c===lang?"✓":`<span class="en">${e}</span>`}</button>`).join("")+(lang!=="tr"?`<div class="curpick">${[["auto","Auto"],["GBP","£ GBP"],["USD","$ USD"],["EUR","€ EUR"],["none","×"]].map(([v,t])=>`<button type="button" data-cur="${v}" aria-pressed="${CUR_PICK===v}"${v==="none"?` aria-label="Hide"`:""}>${t}</button>`).join("")}</div>`:"");
   filter();
@@ -989,7 +991,7 @@ const CHEF_UI={title:["Şefin Tavsiyesi","Chef's Recommendation","توصية ا�
 const CHEF_DAYS=["Zeytinyağlı Enginar","Hünkar Beğendi","Elbasan Tava","Kadınbudu Köfte","Kuzu Haşlama","Tas Kebabı","Kuzu Kaburga Dolması"];
 const CL=a=>a[LI[lang]];
 const CHEF_LATE={4:{h:17,n:"Hünkar Beğendi"}}; // Perşembe 17:00'den sonra Kuzu Haşlama bitmiş olur
-function chefItem(){const t=ST.day(),wd=new Date(t.d+"T12:00:00Z").getUTCDay(),late=CHEF_LATE[wd];const n=late&&+t.h>=late.h?late.n:CHEF_DAYS[wd];for(const c of MENU)for(const it of c.items)if(it.tr===n)return it;return null}
+function chefItem(){if(BOLUM_C)return null;const t=ST.day(),wd=new Date(t.d+"T12:00:00Z").getUTCDay(),late=CHEF_LATE[wd];const n=late&&+t.h>=late.h?late.n:CHEF_DAYS[wd];for(const c of MENU)for(const it of c.items)if(it.tr===n)return it;return null}
 const CHEF_REC=["Bu {d} şefin tavsiyesi", "This {d}, the chef recommends", "توصية الشيف ليوم {d}", "Рекомендация шефа на {d}", "Este {d}, el chef recomienda", "Ce {d}, le chef vous recommande", "本{d}主厨推荐", "Empfehlung des Küchenchefs für diesen {d}", "今週{d}のシェフのおすすめ", "이번 {d} 셰프 추천", "Šefpavāra ieteikums {d}", "Keittiömestarin suositus {d}", "Sugestão do chef para {d}", "Il consiglio dello chef per {d}"];
 const CHEF_WD={"ru": ["воскресенье", "понедельник", "вторник", "среду", "четверг", "пятницу", "субботу"], "lv": ["svētdienā", "pirmdienā", "otrdienā", "trešdienā", "ceturtdienā", "piektdienā", "sestdienā"], "fi": ["sunnuntaina", "maanantaina", "tiistaina", "keskiviikkona", "torstaina", "perjantaina", "lauantaina"]};
 const VOICE_LANG={tr:"tr-TR",en:"en-GB",ar:"ar-SA",ru:"ru-RU",es:"es-ES",fr:"fr-FR",zh:"zh-CN",de:"de-DE",ja:"ja-JP",ko:"ko-KR",lv:"lv-LV",fi:"fi-FI",pt:"pt-PT",it:"it-IT",el:"el-GR",ca:"ca-ES",fa:"fa-IR",nl:"nl-NL",ro:"ro-RO",pl:"pl-PL",he:"he-IL",bg:"bg-BG",sq:"sq-AL",hi:"hi-IN",prs:"fa-IR","zh-TW":"zh-TW",th:"th-TH",vi:"vi-VN",id:"id-ID",fil:"fil-PH",uk:"uk-UA",hu:"hu-HU",cs:"cs-CZ",sk:"sk-SK",hr:"hr-HR",lt:"lt-LT",sv:"sv-SE",da:"da-DK",uz:"uz-UZ",tk:"tk-TM",mn:"mn-MN",kk:"kk-KZ"};
