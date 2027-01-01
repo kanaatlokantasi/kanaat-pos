@@ -152,7 +152,6 @@ b25cc1effe	Bamya
 b36742aa72	Kıymalı Yumurta
 b3ce961f91	Türlü
 b3f6dbe7c2	Zeytinyağlı Domates Dolması
-b53aea447f	Bütün Piliç Çevirme
 b67df035e0	Kuzu Ciğer Sarma
 b6b9d073f3	Bir kiloluk gül tatlısı.
 b7a7caa34c	Mercimek
