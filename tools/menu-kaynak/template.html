@@ -795,6 +795,7 @@ function render(){ingLoad();
   $("langname").textContent=FLAG[lang]+" "+LANGS[LI[lang]][1];
   $("t-sub").textContent=L(UI.sub);
   if(typeof CHAT!=="undefined")$("calcbtn").textContent="🧾 "+L(CHAT.calc);
+  if(BOLUM_C&&$("calcbtn"))$("calcbtn").style.display="none";
   if(typeof calcRender==="function"&&$("calc").classList.contains("open"))calcRender();
   $("q").placeholder=L(UI.search);
   $("empty").textContent=L(UI.empty);
